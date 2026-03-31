@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - danis</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Page-specific embedded CSS (min 5 rules required) -->
+    <style>
+        /* Gallery grid layout */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+        /* Gallery item hover effect */
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .gallery-item:hover {
+            transform: scale(1.03);
+        }
+        /* Cards grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+        /* List styling inside cards */
+        .card ul {
+            padding-left: 18px;
+            margin-top: 8px;
+        }
+        /* Gallery item label */
+        .gallery-item .label {
+            position: absolute;
+            bottom: 0;
+            background: rgba(26,107,60,0.8);
+            color: #fff;
+            width: 100%;
+            padding: 8px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER - DO NOT MODIFY STRUCTURE ===== -->
+    <header>
+        <a href="home.html" class="logo">danis | SDG</a>
+        <nav>
+            <ul>
+                <li><a href="home.html" class="active">Home</a></li>
+                <li><a href="ais.html">Action Simulator</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="profile.html">User Profile</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="sitemap.html">Sitemap</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main>
+        <h1>Act Now: Climate Action</h1>
+        <p>SDG 13 asks us to take urgent action on climate change. That sounds big — and it is — but it starts with what we do day to day. This site is built by students, for students, to make that clearer.</p>
+
+        <!-- Mission Cards (min 3 required) -->
+        <section class="cards-grid">
+            <div class="card">
+                <h2>Why It Matters Now</h2>
+                <img src="images/climate-overview.jpg" alt="Heatwave affecting a dry landscape">
+                <p>The last decade was the hottest on record. Floods, wildfires, and droughts are no longer edge cases — they are happening to real people in real cities, including ours. SDG 13 exists because waiting is not a neutral choice.</p>
+                <ul>
+                    <li>Cut your single-use plastic this week</li>
+                    <li>Walk or cycle for journeys under 2 miles</li>
+                    <li>Talk to one person about what you learned here</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h2>What Students Can Do</h2>
+                <img src="images/students-action.jpg" alt="Students taking part in a campus sustainability event">
+                <p>You do not need to be a policymaker to make a difference. Students account for a significant chunk of urban energy and food consumption. Small shifts at scale add up fast — and universities are actually one of the easier places to start.</p>
+                <ul>
+                    <li>Switch to a plant-heavy diet a few days a week</li>
+                    <li>Pressure your university to divest from fossil fuels</li>
+                    <li>Join or start a sustainability society on campus</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h2>If Everyone Acted</h2>
+                <img src="images/clean-city.jpg" alt="A city with green spaces and solar panels">
+                <p>Individual action is not the whole answer — but it is part of it, and it changes what feels normal. If every student in the UK made three sustainable swaps today, the collective carbon saving would be roughly equivalent to taking 200,000 cars off the road for a year.</p>
+                <ul>
+                    <li>Lower urban heat island effects</li>
+                    <li>Reduced pressure on waste and energy infrastructure</li>
+                    <li>A culture shift that influences policy faster than petitions alone</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Interactive Gallery linking to Content Pages -->
+        <h2>Explore Our Topics</h2>
+        <section class="gallery-grid">
+            <a href="content_danis.html" class="gallery-item">
+                <img src="images/topic-science.jpg" alt="Graph showing rising global temperatures">
+                <span class="label">Dani — The Science Behind Climate Change</span>
+            </a>
+            <a href="content_swornim.html" class="gallery-item">
+                <img src="images/topic-energy.jpg" alt="Solar panels on a rooftop">
+                <span class="label">Swornim — Clean Energy in Everyday Life</span>
+            </a>
+            <a href="content_jayan.html" class="gallery-item">
+                <img src="images/topic-campus.jpg" alt="Students cycling on a university campus">
+                <span class="label">Jayan — Sustainable Student Living</span>
+            </a>
+            <a href="content_nirjal.html" class="gallery-item">
+                <img src="images/topic-community.jpg" alt="Community planting trees in a local park">
+                <span class="label">Nirjal — Local Action, Global Impact</span>
+            </a>
+        </section>
+    </main>
+
+    <!-- ===== FOOTER - Update your own details only ===== -->
+    <footer>
+        <p>danis | Web Design &amp; Development Coursework 2025/26</p>
+        <p>
+            <a href="pageEditor_danis.html">Page Editor - Dani</a> |
+            <a href="validation_danis.html">Validation</a> |
+            <a href="#">Accessibility</a>
+        </p>
+        <p>Student: Dani | Role: Template &amp; Home Page</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,145 @@
+/* ============================================
+   Global CSS - danis team
+   Shared by all team members - DO NOT modify
+   page-specific styles here
+   ============================================ */
+
+/* --- Reset & Base --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* --- Header --- */
+header {
+    background-color: #1a6b3c;
+    color: #fff;
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+header .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #fff;
+    text-decoration: none;
+}
+
+/* --- Navigation --- */
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+nav ul li a:hover {
+    background-color: #145c32;
+}
+
+nav ul li a.active {
+    background-color: #0d3d22;
+    font-weight: bold;
+}
+
+/* --- Main Content --- */
+main {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* --- Footer --- */
+footer {
+    background-color: #1a6b3c;
+    color: #fff;
+    text-align: center;
+    padding: 20px 30px;
+    margin-top: 40px;
+    font-size: 0.9rem;
+}
+
+footer a {
+    color: #a8e6c1;
+    text-decoration: none;
+    margin: 0 8px;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* --- Cards --- */
+.card {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.card h2, .card h3 {
+    margin-bottom: 10px;
+    color: #1a6b3c;
+}
+
+.card img {
+    width: 100%;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+}
+
+/* --- Buttons --- */
+button, .btn {
+    background-color: #1a6b3c;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s;
+}
+
+button:hover, .btn:hover {
+    background-color: #145c32;
+}
+
+/* --- Images --- */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* --- Headings --- */
+h1 { font-size: 2rem; margin-bottom: 15px; color: #1a6b3c; }
+h2 { font-size: 1.5rem; margin-bottom: 12px; }
+h3 { font-size: 1.2rem; margin-bottom: 10px; }
+
+/* --- Links --- */
+a {
+    color: #1a6b3c;
+}
+
+a:hover {
+    color: #0d3d22;
+}

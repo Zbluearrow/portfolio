@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Action Impact Simulator - danis</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Action cards grid */
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 20px;
+        }
+        /* Individual action card */
+        .action-card {
+            background: #fff;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 16px;
+            cursor: pointer;
+            transition: border-color 0.3s, background-color 0.3s;
+        }
+        /* Selected card style */
+        .action-card.selected {
+            border-color: #1a6b3c;
+            background-color: #e8f5ee;
+        }
+        /* Card image */
+        .action-card img {
+            width: 100%;
+            border-radius: 4px;
+            margin-bottom: 8px;
+        }
+        /* Impact points badge */
+        .points {
+            font-weight: bold;
+            color: #1a6b3c;
+        }
+        /* Feedback summary area */
+        #feedback-area {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 8px;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="home.html" class="logo">danis | SDG</a>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="ais.html" class="active">Action Simulator</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="profile.html">User Profile</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="sitemap.html">Sitemap</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Climate Action Impact Simulator</h1>
+        <p>Pick the actions you already do — or are willing to try. There are no wrong answers here. The score just shows how much collective difference these habits can make.</p>
+        <!-- Impact levels: Low = 0–5 pts, Medium = 6–10 pts, High = 11+ pts -->
+
+        <div class="action-grid" id="action-grid">
+            <!-- Action Card 1 -->
+            <div class="action-card" data-points="3" onclick="toggleAction(this)">
+                <img src="images/action-transport.jpg" alt="Person cycling to work instead of driving">
+                <h3>Swap One Car Trip a Week</h3>
+                <p>Walk, cycle, or take the bus for a journey you'd normally drive. Transport is the UK's biggest source of carbon emissions — even small shifts help.</p>
+                <p class="points">Impact: 3 points</p>
+            </div>
+            <!-- Action Card 2 -->
+            <div class="action-card" data-points="2" onclick="toggleAction(this)">
+                <img src="images/action-diet.jpg" alt="A plate with vegetables and no meat">
+                <h3>Go Meat-Free Two Days a Week</h3>
+                <p>Livestock farming generates roughly 14.5% of global greenhouse gas emissions. Cutting meat a couple of days a week is one of the most effective personal changes you can make.</p>
+                <p class="points">Impact: 2 points</p>
+            </div>
+            <!-- Action Card 3 -->
+            <div class="action-card" data-points="4" onclick="toggleAction(this)">
+                <img src="images/action-energy.jpg" alt="Person switching off lights when leaving a room">
+                <h3>Cut Home Energy Waste</h3>
+                <p>Turn off devices on standby, drop your thermostat by 1°C, and switch to LED bulbs. These three habits together can reduce a household's energy use by up to 10%.</p>
+                <p class="points">Impact: 4 points</p>
+            </div>
+            <!-- Action Card 4 -->
+            <div class="action-card" data-points="5" onclick="toggleAction(this)">
+                <img src="images/action-secondhand.jpg" alt="A charity shop clothing rail">
+                <h3>Buy Second-Hand First</h3>
+                <p>Fast fashion is one of the most polluting industries on the planet. Choosing second-hand — even just for one purchase a month — directly reduces demand for new production.</p>
+                <p class="points">Impact: 5 points</p>
+            </div>
+            <!-- Action Card 5 -->
+            <div class="action-card" data-points="1" onclick="toggleAction(this)">
+                <img src="images/action-share.jpg" alt="Person sharing a climate article on a phone">
+                <h3>Share What You Know</h3>
+                <p>Talking about climate change — with friends, family, or online — normalises it as a topic and can shift attitudes around you. Awareness is underrated as a climate tool.</p>
+                <p class="points">Impact: 1 point</p>
+            </div>
+            <!-- Action Card 6 -->
+            <div class="action-card" data-points="3" onclick="toggleAction(this)">
+                <img src="images/action-volunteer.jpg" alt="Group of volunteers planting trees in a park">
+                <h3>Volunteer Locally</h3>
+                <p>Tree planting, litter picks, community gardens — local environmental volunteering connects you to people doing real work, and has a measurable impact on local biodiversity and air quality.</p>
+                <p class="points">Impact: 3 points</p>
+            </div>
+        </div>
+
+        <!-- Feedback Summary -->
+        <div id="feedback-area">
+            <p>Selected actions: <strong id="selected-count">0</strong></p>
+            <p>Impact score: <strong id="impact-score">0</strong></p>
+            <p>Impact level: <strong id="impact-level">-</strong></p>
+            <p id="impact-message"></p>
+            <button onclick="resetActions()">Reset</button>
+        </div>
+    </main>
+
+    <footer>
+        <p>danis | Web Design &amp; Development Coursework 2025/26</p>
+        <p>
+            <a href="pageEditor_swornim.html">Page Editor - Swornim</a> |
+            <a href="validation_swornim.html">Validation</a> |
+            <a href="#">Accessibility</a>
+        </p>
+        <p>Student: Swornim | Role: Action Impact Simulator</p>
+    </footer>
+
+    <script src="js/ais.js"></script>
+</body>
+</html>

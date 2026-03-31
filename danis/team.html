@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team - danis</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .member-block {
+            text-align: center;
+            position: relative;
+            cursor: pointer;
+        }
+        .member-block img {
+            width: 100%;
+            border-radius: 50%;
+            border: 3px solid #1a6b3c;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .member-block:hover img {
+            transform: scale(1.05);
+            box-shadow: 0 4px 16px rgba(26,107,60,0.4);
+        }
+        .member-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            background: #e8f5ee;
+            border-radius: 6px;
+            padding: 0 10px;
+            text-align: left;
+        }
+        .member-block:hover .member-details,
+        .member-block:focus .member-details {
+            max-height: 200px;
+            padding: 10px;
+        }
+        .member-block p { margin-top: 8px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="home.html" class="logo">danis | SDG</a>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="ais.html">Action Simulator</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="profile.html">User Profile</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="team.html" class="active">Team</a></li>
+                <li><a href="sitemap.html">Sitemap</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Our Team</h1>
+        <p>Hover over a team member to learn more about their role and contributions.</p>
+
+        <div class="team-grid">
+            <!-- Member 1: Dani -->
+            <div class="member-block" tabindex="0">
+                <img src="images/placeholder.jpg" alt="Photo of Dani">
+                <p>Dani</p>
+                <span>Template &amp; Home Page</span>
+                <div class="member-details">
+                    <strong>Dani</strong>
+                    <p>Role: Student 1 — Template &amp; Home Page, Gallery</p>
+                    <p>Pages: home.html, gallery.html, content_danis.html</p>
+                    <p>Built the shared template and global CSS used by the whole team.</p>
+                </div>
+            </div>
+            <!-- Member 2: Swornim -->
+            <div class="member-block" tabindex="0">
+                <img src="images/placeholder.jpg" alt="Photo of Swornim">
+                <p>Swornim</p>
+                <span>Splash &amp; AIS</span>
+                <div class="member-details">
+                    <strong>Swornim</strong>
+                    <p>Role: Student 2 — Splash Screen, Action Impact Simulator</p>
+                    <p>Pages: splash.html, ais.html, content_swornim.html</p>
+                    <p>Designed the splash screen and built the interactive AIS feature.</p>
+                </div>
+            </div>
+            <!-- Member 3: Jayan -->
+            <div class="member-block" tabindex="0">
+                <img src="images/placeholder.jpg" alt="Photo of Jayan">
+                <p>Jayan</p>
+                <span>Feedback &amp; Team</span>
+                <div class="member-details">
+                    <strong>Jayan</strong>
+                    <p>Role: Student 3 — Feedback &amp; Program Directory, Team Page</p>
+                    <p>Pages: feedback.html, team.html, content_jayan.html</p>
+                    <p>Created the feedback form and team page interactions.</p>
+                </div>
+            </div>
+            <!-- Member 4: Nirjal -->
+            <div class="member-block" tabindex="0">
+                <img src="images/placeholder.jpg" alt="Photo of Nirjal">
+                <p>Nirjal</p>
+                <span>Profile &amp; Sitemap</span>
+                <div class="member-details">
+                    <strong>Nirjal</strong>
+                    <p>Role: Student 4 — User Profile, Sitemap</p>
+                    <p>Pages: profile.html, sitemap.html, content_nirjal.html</p>
+                    <p>Built the progressive user profile and SVG sitemap.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>danis | Web Design &amp; Development Coursework 2025/26</p>
+        <p>
+            <a href="pageEditor_jayan.html">Page Editor - Jayan</a> |
+            <a href="validation_jayan.html">Validation</a> |
+            <a href="#">Accessibility</a>
+        </p>
+        <p>Student: Jayan | Role: Team Page</p>
+    </footer>
+
+</body>
+</html>
