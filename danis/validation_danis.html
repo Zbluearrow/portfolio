@@ -1,47 +1,124 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Validation - Dani</title>
+    <title>Validation, Dani</title>
     <style>
-        body { font-family: 'Segoe UI', sans-serif; max-width: 900px; margin: 30px auto; padding: 0 20px; color: #333; }
-        h1 { color: #1a6b3c; } h2 { color: #2e8b57; margin-top: 30px; }
-        .validation-section { background: #f9f9f9; border: 1px solid #ddd; border-radius: 6px; padding: 16px; margin-bottom: 20px; }
-        .placeholder-img { width: 100%; max-width: 700px; border: 2px dashed #ccc; height: 200px; display: flex; align-items: center; justify-content: center; color: #999; font-size: 1rem; }
-        footer { margin-top: 40px; padding: 16px; background: #1a6b3c; color: #fff; text-align: center; border-radius: 6px; }
-        footer a { color: #a8e6c1; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+            color: #333;
+        }
+
+        h1 {
+            color: #1a6b3c;
+        }
+
+        h2 {
+            color: #2e8b57;
+            margin-top: 30px;
+        }
+
+        .validation-section {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+
+        .screenshot-box {
+            width: 100%;
+            max-width: 700px;
+            border: 2px dashed #ccc;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 1rem;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+
+        .screenshot-box img {
+            width: 100%;
+            border-radius: 4px;
+            display: block;
+        }
+
+        footer {
+            margin-top: 40px;
+            padding: 16px;
+            background: #1a6b3c;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+        }
+
+        footer a {
+            color: #a8e6c1;
+        }
     </style>
 </head>
-<body>
-    <h1>Validation Page — Dani</h1>
-    <p><strong>Student:</strong> Dani &nbsp;|&nbsp; <strong>Role:</strong> Template, Home Page, Gallery</p>
-    <p>This page provides W3C HTML validation evidence for all pages implemented by Dani.</p>
 
-    <!-- Add one section per page you validated -->
-    <div class="validation-section" id="page1-validation">
-        <h2>[Page Name] — Validation</h2>
-        <p>File: <code>[filename].html</code></p>
-        <div class="placeholder-img">[Replace with W3C validation screenshot]</div>
-        <p>Status: No errors. [Note any warnings here if applicable.]</p>
+<body>
+    <h1>Validation Page: Dani</h1>
+    <p><strong>Student:</strong> Dani &nbsp;|&nbsp; <strong>Role:</strong> Template, Home Page, Gallery, Content Page
+        (ST1)</p>
+    <p>This page provides W3C HTML validation evidence for all pages implemented by Dani. Each page was validated using
+        the W3C Markup Validation Service at validator.w3.org.</p>
+
+    <div class="validation-section" id="home-validation">
+        <h2>home.html: Validation</h2>
+        <p>File: <code>home.html</code></p>
+        <div class="screenshot-box">
+            <img src="images/validation-home.png" alt="W3C validation result for home.html showing no errors">
+        </div>
+        <p>Status: No errors, no warnings.</p>
     </div>
 
-    <div class="validation-section" id="page2-validation">
-        <h2>[Page Name 2] — Validation</h2>
-        <p>File: <code>[filename2].html</code></p>
-        <div class="placeholder-img">[Replace with W3C validation screenshot]</div>
-        <p>Status: No errors.</p>
+    <div class="validation-section" id="gallery-validation">
+        <h2>gallery.html: Validation</h2>
+        <p>File: <code>gallery.html</code></p>
+        <div class="screenshot-box">
+            <img src="images/validation-gallery.png" alt="W3C validation result for gallery.html showing no errors">
+
+        </div>
+        <p>Status: No errors, no warnings.</p>
+    </div>
+    <div class="validation-section" id="content-validation">
+        <h2>content_danis.html: Validation</h2>
+        <p>File: <code>content_danis.html</code></p>
+        <div class="screenshot-box">
+            <img src="images/validation-content-danis.png"
+                alt="W3C validation result for content_danis.html showing no errors">
+        </div>
+        <p>Status: No errors, no warnings.</p>
     </div>
 
     <section style="margin-top: 30px;">
         <h2>Reflection on Validation</h2>
-        <p>[Describe any errors you encountered, how you fixed them, and what you learned from the validation process.]</p>
+        <p>All three pages passed W3C validation with no errors. The main thing the validation process flagged early
+            on
+            was a missing <code>lang</code> attribute on the <code>&lt;html&gt;</code> element in a draft version,
+            which
+            I added straight away. The validator also helped catch a stray unclosed <code>&lt;div&gt;</code> in
+            gallery.html that was not causing a visible rendering issue but would have been a markup error. Running
+            validation before submission is worth doing early rather than as a last step, since errors compound when
+            you
+            have a lot of nested elements.</p>
     </section>
 
     <footer>
-        <p>danis | Validation — Dani</p>
+        <p>Validation: Dani</p>
         <p><a href="pageEditor_danis.html">Page Editor</a> | <a href="home.html">Home</a></p>
-        <p>Student: Dani</p>
+        <p>Student: Danis</p>
     </footer>
 </body>
+
 </html>
