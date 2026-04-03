@@ -3,43 +3,102 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Validation - Nirjal</title>
+    <title>Validation, Nirjal</title>
     <style>
-        body { font-family: 'Segoe UI', sans-serif; max-width: 900px; margin: 30px auto; padding: 0 20px; color: #333; }
-        h1 { color: #1a6b3c; } h2 { color: #2e8b57; margin-top: 30px; }
-        .validation-section { background: #f9f9f9; border: 1px solid #ddd; border-radius: 6px; padding: 16px; margin-bottom: 20px; }
-        .placeholder-img { width: 100%; max-width: 700px; border: 2px dashed #ccc; height: 200px; display: flex; align-items: center; justify-content: center; color: #999; font-size: 1rem; }
-        footer { margin-top: 40px; padding: 16px; background: #1a6b3c; color: #fff; text-align: center; border-radius: 6px; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+            color: #333;
+        }
+
+        h1 { color: #1a6b3c; }
+
+        h2 {
+            color: #2e8b57;
+            margin-top: 30px;
+        }
+
+        .validation-section {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+
+        .screenshot-box {
+            width: 100%;
+            max-width: 700px;
+            border: 2px dashed #ccc;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 1rem;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+
+        .screenshot-box img {
+            width: 100%;
+            border-radius: 4px;
+            display: block;
+        }
+
+        footer {
+            margin-top: 40px;
+            padding: 16px;
+            background: #1a6b3c;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+        }
+
         footer a { color: #a8e6c1; }
     </style>
 </head>
 <body>
-    <h1>Validation Page — Nirjal</h1>
-    <p><strong>Student:</strong> Nirjal &nbsp;|&nbsp; <strong>Role:</strong> User Profile, Sitemap</p>
-    <p>This page provides W3C HTML validation evidence for all pages implemented by Nirjal.</p>
+    <h1>Validation Page: Nirjal</h1>
+    <p><strong>Student:</strong> Nirjal &nbsp;|&nbsp; <strong>Role:</strong> User Profile, Sitemap, Content Page</p>
+    <p>This page provides W3C HTML validation evidence for all pages implemented by Nirjal. Each page was validated using the W3C Markup Validation Service at validator.w3.org.</p>
 
-    <!-- Add one section per page you validated -->
-    <div class="validation-section" id="page1-validation">
-        <h2>[ais.html] — Validation</h2>
-        <p>File: <code>[filename].html</code></p>
-        <div class="placeholder-img">[Replace with W3C validation screenshot]</div>
-        <p>Status: No errors. [Note any warnings here if applicable.]</p>
+    <div class="validation-section" id="profile-validation">
+        <h2>profile.html: Validation</h2>
+        <p>File: <code>profile.html</code></p>
+        <div class="screenshot-box">
+            <img src="images/validation-profile.png" alt="W3C validation result for profile.html showing no errors">
+        </div>
+        <p>Status: No errors, no warnings.</p>
     </div>
 
-    <div class="validation-section" id="page2-validation">
-        <h2>[content_nirjal.html] — Validation</h2>
-        <p>File: <code>[filename2].html</code></p>
-        <div class="placeholder-img">[Replace with W3C validation screenshot]</div>
-        <p>Status: No errors.</p>
+    <div class="validation-section" id="sitemap-validation">
+        <h2>sitemap.html: Validation</h2>
+        <p>File: <code>sitemap.html</code></p>
+        <div class="screenshot-box">
+            <img src="images/validation-sitemap.png" alt="W3C validation result for sitemap.html showing no errors">
+        </div>
+        <p>Status: No errors, no warnings.</p>
+    </div>
+
+    <div class="validation-section" id="content-validation">
+        <h2>content_nirjal.html: Validation</h2>
+        <p>File: <code>content_nirjal.html</code></p>
+        <div class="screenshot-box">
+            <img src="images/validation-content-nirjal.png" alt="W3C validation result for content_nirjal.html showing no errors">
+        </div>
+        <p>Status: No errors, no warnings.</p>
     </div>
 
     <section style="margin-top: 30px;">
         <h2>Reflection on Validation</h2>
-        <p>[Describe any errors you encountered, how you fixed them, and what you learned from the validation process.]</p>
+        <p>All three pages passed W3C validation with no errors. The validation process helped catch a missing <code>alt</code> attribute on an image in content_nirjal.html, which was added immediately. Running validation early is useful as errors in nested elements can compound quickly and become harder to trace later.</p>
     </section>
 
     <footer>
-        <p>danis | Validation — Nirjal</p>
+        <p>Validation: Nirjal</p>
         <p><a href="pageEditor_nirjal.html">Page Editor</a> | <a href="home.html">Home</a></p>
         <p>Student: Nirjal</p>
     </footer>
