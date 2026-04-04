@@ -4,121 +4,450 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Validation, Dani</title>
+    <title>Validation — Dani | danis</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
     <style>
         body {
-            font-family: 'Segoe UI', sans-serif;
-            max-width: 900px;
-            margin: 30px auto;
-            padding: 0 20px;
-            color: #333;
+            font-family: 'DM Sans', sans-serif;
+            background: #f7f4ee;
+            color: #1c1c1c;
+            margin: 0;
         }
 
-        h1 {
+        h1,
+        h2,
+        h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* ---- Header ---- */
+        header {
+            background: #0d1f10;
+            padding: 18px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(200, 241, 53, 0.15);
+        }
+
+        header .logo {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 500;
+            font-size: 1rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #c8f135;
+        }
+
+        nav ul li a {
+            font-size: 0.82rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 6px 12px;
+            border-radius: 2px;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        nav ul li a:hover {
+            background: rgba(200, 241, 53, 0.12);
+            color: #c8f135;
+        }
+
+        /* ---- Page header ---- */
+        .page-header {
+            background: #0d1f10;
+            padding: 72px 60px 64px;
+        }
+
+        .page-header-eyebrow {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #c8f135;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .page-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.4rem, 5vw, 4.2rem);
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            max-width: 760px;
+            margin-bottom: 20px;
+        }
+
+        .page-header h1 em {
+            font-style: italic;
+            color: #c8f135;
+        }
+
+        .page-header p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.05rem;
+            font-weight: 300;
+            line-height: 1.75;
+            max-width: 560px;
+            margin: 0;
+        }
+
+        /* ---- Layout ---- */
+        main {
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        .validation-layout {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 0;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 64px 60px;
+            align-items: start;
+        }
+
+        /* ---- Sidebar nav ---- */
+        .internal-nav {
+            background: transparent;
+            padding: 0;
+            border-radius: 0;
+            margin-bottom: 0;
+            position: sticky;
+            top: 88px;
+        }
+
+        .internal-nav p {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.68rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #999;
+            margin-bottom: 16px;
+        }
+
+        .internal-nav ul {
+            padding-left: 0;
+            list-style: none;
+        }
+
+        .internal-nav ul li {
+            margin-bottom: 4px;
+        }
+
+        .internal-nav ul li a {
+            display: block;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.82rem;
+            color: #555;
+            text-decoration: none;
+            padding: 8px 0;
+            border-left: 2px solid #e5e0d8;
+            padding-left: 14px;
+            transition: border-color 0.2s, color 0.2s;
+            line-height: 1.4;
+        }
+
+        .internal-nav ul li a:hover {
+            border-left-color: #1a6b3c;
             color: #1a6b3c;
         }
 
-        h2 {
-            color: #2e8b57;
-            margin-top: 30px;
+        /* ---- Validation body ---- */
+        .validation-body {
+            padding-left: 56px;
+            border-left: 1px solid #e5e0d8;
         }
 
+        /* ---- Validation section ---- */
         .validation-section {
-            background: #f9f9f9;
-            border: 1px solid #ddd;
-            border-radius: 6px;
-            padding: 16px;
+            margin-bottom: 72px;
+            padding-bottom: 72px;
+            border-bottom: 1px solid #e5e0d8;
+        }
+
+        .section-number {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.68rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #1a6b3c;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .validation-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #0d1f10;
+            line-height: 1.2;
+            margin-bottom: 12px;
+            letter-spacing: -0.01em;
+        }
+
+        .file-label {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.78rem;
+            letter-spacing: 0.06em;
+            color: #888;
             margin-bottom: 20px;
+        }
+
+        .file-label code {
+            background: #ede9e1;
+            padding: 3px 8px;
+            border-radius: 2px;
+            color: #1a6b3c;
+            font-size: 0.82rem;
         }
 
         .screenshot-box {
             width: 100%;
-            max-width: 700px;
-            border: 2px dashed #ccc;
-            min-height: 200px;
+            border: 1px solid #e5e0d8;
+            min-height: 220px;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #999;
-            font-size: 1rem;
-            border-radius: 4px;
-            margin: 10px 0;
+            color: #bbb;
+            font-size: 0.78rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin: 20px 0 16px;
+            background: #faf8f4;
+            overflow: hidden;
         }
 
         .screenshot-box img {
             width: 100%;
-            border-radius: 4px;
             display: block;
         }
 
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.72rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #1a6b3c;
+            border: 1px solid rgba(26, 107, 60, 0.3);
+            padding: 5px 12px;
+            border-radius: 2px;
+        }
+
+        .status-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: #c8f135;
+            border-radius: 50%;
+            display: block;
+        }
+
+        /* ---- Reflection ---- */
+        .reflection-section {
+            margin-top: 0;
+            padding-top: 0;
+        }
+
+        .reflection-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #0d1f10;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            letter-spacing: -0.01em;
+        }
+
+        .reflection-section p {
+            font-size: 1rem;
+            line-height: 1.85;
+            color: #3d3d3d;
+            font-weight: 300;
+            max-width: 640px;
+        }
+
+        .reflection-section p code {
+            background: #ede9e1;
+            padding: 2px 6px;
+            border-radius: 2px;
+            color: #1a6b3c;
+            font-size: 0.88em;
+        }
+
+        /* ---- Footer ---- */
         footer {
-            margin-top: 40px;
-            padding: 16px;
-            background: #1a6b3c;
-            color: #fff;
-            text-align: center;
-            border-radius: 6px;
+            background: #0a1508;
+            color: rgba(255, 255, 255, 0.5);
+            padding: 32px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 0;
+            font-size: 0.78rem;
+            letter-spacing: 0.04em;
+        }
+
+        footer p {
+            margin: 0;
         }
 
         footer a {
-            color: #a8e6c1;
+            color: rgba(200, 241, 53, 0.7);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #c8f135;
+        }
+
+        /* ---- Responsive ---- */
+        @media (max-width: 760px) {
+            .validation-layout {
+                grid-template-columns: 1fr;
+                padding: 40px 24px;
+            }
+
+            .internal-nav {
+                position: static;
+                margin-bottom: 40px;
+                border-bottom: 1px solid #e5e0d8;
+                padding-bottom: 32px;
+            }
+
+            .validation-body {
+                padding-left: 0;
+                border-left: none;
+            }
+
+            .page-header {
+                padding: 48px 24px;
+            }
+
+            footer {
+                padding: 24px;
+                flex-direction: column;
+                text-align: center;
+            }
         }
     </style>
 </head>
 
 <body>
-    <h1>Validation Page: Dani</h1>
-    <p><strong>Student:</strong> Dani &nbsp;|&nbsp; <strong>Role:</strong> Template, Home Page, Gallery, Content Page
-        (ST1)</p>
-    <p>This page provides W3C HTML validation evidence for all pages implemented by Dani. Each page was validated using
-        the W3C Markup Validation Service at validator.w3.org.</p>
 
-    <div class="validation-section" id="home-validation">
-        <h2>home.html: Validation</h2>
-        <p>File: <code>home.html</code></p>
-        <div class="screenshot-box">
-            <img src="images/validation-home.png" alt="W3C validation result for home.html showing no errors">
-        </div>
-        <p>Status: No errors, no warnings.</p>
+    <header>
+        <a href="home.html" class="logo">danis | Climate Action</a>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="ais.html">Action Simulator</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="profile.html">User Profile</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="sitemap.html">Sitemap</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="page-header">
+        <p class="page-header-eyebrow">Student: Danis : Template, Home, Gallery, Content</p>
+        <h1>W3C <em>Validation</em></h1>
+        <p>HTML validation evidence for all pages implemented by Dani, verified using the W3C Markup Validation Service
+            at validator.w3.org.</p>
     </div>
 
-    <div class="validation-section" id="gallery-validation">
-        <h2>gallery.html: Validation</h2>
-        <p>File: <code>gallery.html</code></p>
-        <div class="screenshot-box">
-            <img src="images/validation-gallery.png" alt="W3C validation result for gallery.html showing no errors">
+    <main>
+        <div class="validation-layout">
 
-        </div>
-        <p>Status: No errors, no warnings.</p>
-    </div>
-    <div class="validation-section" id="content-validation">
-        <h2>content_danis.html: Validation</h2>
-        <p>File: <code>content_danis.html</code></p>
-        <div class="screenshot-box">
-            <img src="images/validation-content-danis.png"
-                alt="W3C validation result for content_danis.html showing no errors">
-        </div>
-        <p>Status: No errors, no warnings.</p>
-    </div>
+            <!-- Sidebar nav -->
+            <nav class="internal-nav" aria-label="Page sections">
+                <p>Pages</p>
+                <ul>
+                    <li><a href="#home-validation">01 : home.html</a></li>
+                    <li><a href="#gallery-validation">02 : gallery.html</a></li>
+                    <li><a href="#content-validation">03 : content_danis.html</a></li>
+                    <li><a href="#reflection">04 : Reflection</a></li>
+                </ul>
+            </nav>
 
-    <section style="margin-top: 30px;">
-        <h2>Reflection on Validation</h2>
-        <p>All three pages passed W3C validation with no errors. The main thing the validation process flagged early
-            on
-            was a missing <code>lang</code> attribute on the <code>&lt;html&gt;</code> element in a draft version,
-            which
-            I added straight away. The validator also helped catch a stray unclosed <code>&lt;div&gt;</code> in
-            gallery.html that was not causing a visible rendering issue but would have been a markup error. Running
-            validation before submission is worth doing early rather than as a last step, since errors compound when
-            you
-            have a lot of nested elements.</p>
-    </section>
+            <!-- Validation content -->
+            <div class="validation-body">
+
+                <div class="validation-section" id="home-validation">
+                    <span class="section-number">01</span>
+                    <h2>home.html</h2>
+                    <p class="file-label">File: <code>home.html</code></p>
+                    <div class="screenshot-box">
+                        <img src="images/validation-home.png"
+                            alt="W3C validation result for home.html showing no errors">
+                    </div>
+                    <p class="status-badge">No errors, no warnings</p>
+                </div>
+
+                <div class="validation-section" id="gallery-validation">
+                    <span class="section-number">02</span>
+                    <h2>gallery.html</h2>
+                    <p class="file-label">File: <code>gallery.html</code></p>
+                    <div class="screenshot-box">
+                        <img src="images/validation-gallery.png"
+                            alt="W3C validation result for gallery.html showing no errors">
+                    </div>
+                    <p class="status-badge">No errors, no warnings</p>
+                </div>
+
+                <div class="validation-section" id="content-validation">
+                    <span class="section-number">03</span>
+                    <h2>content_danis.html</h2>
+                    <p class="file-label">File: <code>content_danis.html</code></p>
+                    <div class="screenshot-box">
+                        <img src="images/validation-content-danis.png"
+                            alt="W3C validation result for content_danis.html showing no errors">
+                    </div>
+                    <p class="status-badge">No errors, no warnings</p>
+                </div>
+
+                <div class="reflection-section" id="reflection">
+                    <span class="section-number">04</span>
+                    <h2>Reflection on Validation</h2>
+                    <p>All three pages passed W3C validation with no errors. The main thing the validation process
+                        flagged early on was a missing <code>lang</code> attribute on the <code>&lt;html&gt;</code>
+                        element in a draft version, which I added straight away. The validator also helped catch a stray
+                        unclosed <code>&lt;div&gt;</code> in gallery.html that was not causing a visible rendering issue
+                        but would have been a markup error. Running validation before submission is worth doing early
+                        rather than as a last step, since errors compound when you have a lot of nested elements.</p>
+                </div>
+
+            </div>
+        </div>
+    </main>
 
     <footer>
-        <p>Validation: Dani</p>
-        <p><a href="pageEditor_danis.html">Page Editor</a> | <a href="home.html">Home</a></p>
-        <p>Student: Danis</p>
+        <p>danis : Web Design &amp; Development Coursework 2025/26</p>
+        <p>
+            <a href="pageEditor_danis.html">Page Editor</a> &nbsp;|&nbsp;
+            <a href="validation_danis.html">Validation</a> &nbsp;|&nbsp;
+            <a href="#">Accessibility</a>
+        </p>
+        <p>Student: Danis : Validation</p>
     </footer>
+
 </body>
 
 </html>
