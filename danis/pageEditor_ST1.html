@@ -11,71 +11,6 @@
         href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap"
         rel="stylesheet">
     <style>
-        *,
-        *::before,
-        *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: 'DM Sans', sans-serif;
-            background: #f7f4ee;
-            color: #1c1c1c;
-        }
-
-        h1,
-        h2,
-        h3 {
-            font-family: 'Playfair Display', serif;
-        }
-
-        /* ---- Header ---- */
-        header {
-            background: #0d1f10;
-            padding: 18px 40px;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid rgba(200, 241, 53, 0.15);
-        }
-
-        .logo {
-            font-family: 'DM Sans', sans-serif;
-            font-weight: 500;
-            font-size: 1rem;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: #c8f135;
-            text-decoration: none;
-        }
-
-        header nav ul {
-            list-style: none;
-            display: flex;
-            gap: 4px;
-        }
-
-        nav ul li a {
-            font-size: 0.82rem;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            padding: 6px 12px;
-            border-radius: 2px;
-            color: rgba(255, 255, 255, 0.75);
-            text-decoration: none;
-            transition: background 0.2s, color 0.2s;
-        }
-
-        nav ul li a:hover {
-            background: rgba(200, 241, 53, 0.12);
-            color: #c8f135;
-        }
-
         /* ---- Article header ---- */
         .article-header {
             background: #0d1f10;
@@ -121,12 +56,6 @@
         }
 
         /* ---- Layout ---- */
-        main {
-            max-width: 100%;
-            margin: 0;
-            padding: 0;
-        }
-
         .article-layout {
             display: grid;
             grid-template-columns: 220px 1fr;
@@ -135,46 +64,6 @@
             margin: 0 auto;
             padding: 64px 60px;
             align-items: start;
-        }
-
-        /* ---- Sidebar ---- */
-        .internal-nav {
-            position: sticky;
-            top: 80px;
-            padding: 0;
-        }
-
-        .internal-nav p {
-            font-size: 0.68rem;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: #999;
-            margin-bottom: 16px;
-        }
-
-        .internal-nav ul {
-            padding-left: 0;
-            list-style: none;
-        }
-
-        .internal-nav ul li {
-            margin-bottom: 4px;
-        }
-
-        .internal-nav ul li a {
-            display: block;
-            font-size: 0.82rem;
-            color: #555;
-            text-decoration: none;
-            padding: 8px 0 8px 14px;
-            border-left: 2px solid #e5e0d8;
-            transition: border-color 0.2s, color 0.2s;
-            line-height: 1.4;
-        }
-
-        .internal-nav ul li a:hover {
-            border-left-color: #1a6b3c;
-            color: #1a6b3c;
         }
 
         /* ---- Article body ---- */
@@ -323,68 +212,11 @@
             top: 14px;
         }
 
-        /* ---- Go to top ---- */
-        #go-top {
-            position: fixed;
-            bottom: 32px;
-            right: 32px;
-            background: #0d1f10;
-            color: #c8f135;
-            padding: 12px 18px;
-            border-radius: 2px;
-            text-decoration: none;
-            font-size: 0.78rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            border: 1px solid rgba(200, 241, 53, 0.3);
-            transition: background 0.2s, border-color 0.2s;
-        }
-
-        #go-top:hover {
-            background: #1a6b3c;
-            border-color: #c8f135;
-            color: #c8f135;
-        }
-
-        /* ---- Footer ---- */
-        footer {
-            background: #0a1508;
-            color: rgba(255, 255, 255, 0.5);
-            padding: 32px 60px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            font-size: 0.78rem;
-            letter-spacing: 0.04em;
-        }
-
-        footer p {
-            margin: 0;
-        }
-
-        footer a {
-            color: rgba(200, 241, 53, 0.7);
-            text-decoration: none;
-        }
-
-        footer a:hover {
-            color: #c8f135;
-        }
-
         /* ---- Responsive ---- */
         @media (max-width: 760px) {
             .article-layout {
                 grid-template-columns: 1fr;
                 padding: 40px 24px;
-            }
-
-            .internal-nav {
-                position: static;
-                margin-bottom: 40px;
-                border-bottom: 1px solid #e5e0d8;
-                padding-bottom: 32px;
             }
 
             .article-body {
@@ -394,16 +226,6 @@
 
             .article-header {
                 padding: 48px 24px;
-            }
-
-            header {
-                padding: 16px 24px;
-            }
-
-            footer {
-                padding: 24px;
-                flex-direction: column;
-                text-align: center;
             }
         }
     </style>
@@ -430,7 +252,7 @@
         <p class="article-meta">Coursework 2025/26 <span>|</span> Student Documentation</p>
         <h1>Page Editor:<br><em>Dani</em></h1>
         <p class="article-intro">Role: Template, Home Page, Gallery, Content Page (ST1). Pages: home.html, gallery.html,
-            content_danis.html, splash.html.</p>
+            content_ST1.html.</p>
     </div>
 
     <main>
@@ -462,7 +284,7 @@
                         hero section
                         contains a heading and a short mission statement for SDG 13. Below it, three content cards are
                         laid out
-                        using CSS Flexbox, each card holding a heading, a paragraph of factual content, and a short
+                        using CSS Grid (<code>grid-template-columns: repeat(3, 1fr)</code>), each card holding a heading, a paragraph of factual content, and a short
                         unordered list
                         of student actions. A fourth section presents links to the four content pages using a CSS grid
                         of anchor
@@ -471,7 +293,7 @@
                         external stylesheet (<code>style.css</code>).
                     </p>
                     <p>Link to live page: <a href="home.html" target="_blank">home.html</a> | <a
-                            href="validation_danis.html">Validation evidence</a></p>
+                            href="validation_ST1.html#home-validation">Validation evidence</a></p>
 
                     <h3>gallery.html: Gallery Page</h3>
                     <p>The gallery uses a CSS Grid with <code>repeat(auto-fill, minmax(200px, 1fr))</code> to create a
@@ -487,9 +309,9 @@
                         JavaScript DOM manipulation without a page reload.
                     </p>
                     <p>Link to live page: <a href="gallery.html" target="_blank">gallery.html</a> | <a
-                            href="validation_danis.html">Validation evidence</a></p>
+                            href="validation_ST1.html#gallery-validation">Validation evidence</a></p>
 
-                    <h3>content_danis.html: The Science Behind Climate Change</h3>
+                    <h3>content_ST1.html: The Science Behind Climate Change</h3>
                     <p>This content page follows the shared template structure. An internal navigation block at the top
                         links to
                         four named anchors (<code>id="section1"</code> through <code>id="section4"</code>), allowing
@@ -497,12 +319,12 @@
                         to any section without scrolling. The page uses a fixed "Go to Top" button positioned via
                         <code>position: fixed</code> CSS. Images use the <code>.content-img</code> class, which
                         constrains width
-                        to 500px maximum and applies a subtle box shadow. All text is factual and sourced from IPCC
-                        reports, NASA
-                        climate data, and the UN SDG 13 page.
+                        to 500px maximum and applies a subtle box shadow. All text is factual and sourced from <a href="#ref-ipcc">IPCC
+                        reports</a>, <a href="#ref-nasa">NASA
+                        climate data</a>, and the <a href="#ref-un">UN SDG 13 page</a>.
                     </p>
-                    <p>Link to live page: <a href="content_danis.html" target="_blank">content_danis.html</a> | <a
-                            href="validation_danis.html">Validation evidence</a></p>
+                    <p>Link to live page: <a href="content_ST1.html" target="_blank">content_ST1.html</a> | <a
+                            href="validation_ST1.html#content-validation">Validation evidence</a></p>
                 </div>
 
                 <div class="article-section" id="challenges">
@@ -561,12 +383,12 @@
                     <h2>JANET Compliance</h2>
                     <p>All content on my pages is appropriate for an educational context. The climate data cited comes
                         from
-                        publicly available scientific sources (IPCC, NASA, UN) and is used for informational purposes
+                        publicly available scientific sources (<a href="#ref-ipcc">IPCC</a>, <a href="#ref-nasa">NASA</a>, <a href="#ref-un">UN</a>) and is used for informational purposes
                         only. No
                         copyrighted text has been reproduced without attribution.</p>
                     <p>Images used on the site are either sourced from royalty-free providers (such as Unsplash or
                         Pexels) or
-                        created specifically for this project. Image credits are listed in the References section below.
+                        created specifically for this project. Image credits are listed in the <a href="#references">References section</a> below.
                     </p>
                     <p>No personal data is collected on any of the pages I built. The gallery page stores no user
                         information.
@@ -656,15 +478,15 @@
                     <span class="section-number">06</span>
                     <h2>References</h2>
                     <ul class="ref-list">
-                        <li>Intergovernmental Panel on Climate Change (2023). <em>AR6 Synthesis Report: Climate Change
+                        <li id="ref-ipcc">Intergovernmental Panel on Climate Change (2023). <em>AR6 Synthesis Report: Climate Change
                                 2023.</em> IPCC. Available at: https://www.ipcc.ch/report/ar6/syr/</li>
-                        <li>NASA Earth Observatory (2024). <em>Global Temperature.</em> Available at:
+                        <li id="ref-nasa">NASA Earth Observatory (2024). <em>Global Temperature.</em> Available at:
                             https://earthobservatory.nasa.gov/global-maps/MOD_LSTD_M</li>
-                        <li>United Nations (2015). <em>SDG 13: Take urgent action to combat climate change and its
+                        <li id="ref-un">United Nations (2015). <em>SDG 13: Take urgent action to combat climate change and its
                                 impacts.</em> Available at: https://sdgs.un.org/goals/goal13</li>
-                        <li>NOAA (2024). <em>Trends in Atmospheric Carbon Dioxide.</em> Available at:
+                        <li id="ref-noaa">NOAA (2024). <em>Trends in Atmospheric Carbon Dioxide.</em> Available at:
                             https://gml.noaa.gov/ccgg/trends/</li>
-                        <li>University of Westminster (2025/26). <em>4COSC011W Web Design and Development, Coursework
+                        <li id="ref-uow">University of Westminster (2025/26). <em>4COSC011W Web Design and Development, Coursework
                                 Brief.</em> Lecture notes and module materials.</li>
                     </ul>
                 </div>
@@ -678,7 +500,7 @@
     <footer>
         <p>danis, Web Design &amp; Development Coursework 2025/26</p>
         <p>
-            <a href="validation_danis.html">Validation Page</a> &nbsp;|&nbsp;
+            <a href="validation_ST1.html">Validation Page</a> &nbsp;|&nbsp;
             <a href="home.html">Home</a>
         </p>
         <p>Student: Dani, Page Editor</p>

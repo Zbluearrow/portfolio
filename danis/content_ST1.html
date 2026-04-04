@@ -12,51 +12,6 @@
         href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap"
         rel="stylesheet">
     <style>
-        body {
-            font-family: 'DM Sans', sans-serif;
-            background: #f7f4ee;
-            color: #1c1c1c;
-        }
-
-        h1,
-        h2,
-        h3 {
-            font-family: 'Playfair Display', serif;
-        }
-
-        /* ---- Header ---- */
-        header {
-            background: #0d1f10;
-            padding: 18px 40px;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            border-bottom: 1px solid rgba(200, 241, 53, 0.15);
-        }
-
-        header .logo {
-            font-family: 'DM Sans', sans-serif;
-            font-weight: 500;
-            font-size: 1rem;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: #c8f135;
-        }
-
-        nav ul li a {
-            font-size: 0.82rem;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            padding: 6px 12px;
-            border-radius: 2px;
-            color: rgba(255, 255, 255, 0.75);
-        }
-
-        nav ul li a:hover {
-            background: rgba(200, 241, 53, 0.12);
-            color: #c8f135;
-        }
-
         /* ---- Article header ---- */
         .article-header {
             background: #0d1f10;
@@ -104,12 +59,6 @@
         }
 
         /* ---- Layout ---- */
-        main {
-            max-width: 100%;
-            margin: 0;
-            padding: 0;
-        }
-
         .article-layout {
             display: grid;
             grid-template-columns: 220px 1fr;
@@ -118,52 +67,6 @@
             margin: 0 auto;
             padding: 64px 60px;
             align-items: start;
-        }
-
-        /* ---- Internal nav / sidebar ---- */
-        .internal-nav {
-            background: transparent;
-            padding: 0;
-            border-radius: 0;
-            margin-bottom: 0;
-            position: sticky;
-            top: 88px;
-        }
-
-        .internal-nav p {
-            font-family: 'DM Sans', sans-serif;
-            font-size: 0.68rem;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: #999;
-            margin-bottom: 16px;
-        }
-
-        .internal-nav ul {
-            padding-left: 0;
-            list-style: none;
-        }
-
-        .internal-nav ul li {
-            margin-bottom: 4px;
-        }
-
-        .internal-nav ul li a {
-            display: block;
-            font-family: 'DM Sans', sans-serif;
-            font-size: 0.82rem;
-            color: #555;
-            text-decoration: none;
-            padding: 8px 0;
-            border-left: 2px solid #e5e0d8;
-            padding-left: 14px;
-            transition: border-color 0.2s, color 0.2s;
-            line-height: 1.4;
-        }
-
-        .internal-nav ul li a:hover {
-            border-left-color: #1a6b3c;
-            color: #1a6b3c;
         }
 
         /* ---- Article body ---- */
@@ -253,58 +156,6 @@
             letter-spacing: 0.02em;
         }
 
-        /* ---- Go to top ---- */
-        #go-top {
-            position: fixed;
-            bottom: 32px;
-            right: 32px;
-            background: #0d1f10;
-            color: #c8f135;
-            padding: 12px 18px;
-            border-radius: 2px;
-            text-decoration: none;
-            font-family: 'DM Sans', sans-serif;
-            font-size: 0.78rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            border: 1px solid rgba(200, 241, 53, 0.3);
-            transition: background 0.2s, border-color 0.2s;
-        }
-
-        #go-top:hover {
-            background: #1a6b3c;
-            border-color: #c8f135;
-            color: #c8f135;
-        }
-
-        /* ---- Footer ---- */
-        footer {
-            background: #0a1508;
-            color: rgba(255, 255, 255, 0.5);
-            padding: 32px 60px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 0;
-            font-size: 0.78rem;
-            letter-spacing: 0.04em;
-        }
-
-        footer p {
-            margin: 0;
-        }
-
-        footer a {
-            color: rgba(200, 241, 53, 0.7);
-            text-decoration: none;
-        }
-
-        footer a:hover {
-            color: #c8f135;
-        }
-
         /* ---- Responsive ---- */
         @media (max-width: 760px) {
             .article-layout {
@@ -312,27 +163,13 @@
                 padding: 40px 24px;
             }
 
-            .internal-nav {
-                position: static;
-                margin-bottom: 40px;
-                border-bottom: 1px solid #e5e0d8;
-                padding-bottom: 32px;
-            }
-
             .article-body {
                 padding-left: 0;
                 border-left: none;
             }
 
-            .article-header,
-            .page-header {
+            .article-header {
                 padding: 48px 24px;
-            }
-
-            footer {
-                padding: 24px;
-                flex-direction: column;
-                text-align: center;
             }
         }
     </style>
@@ -459,8 +296,8 @@
     <footer>
         <p>danis , Web Design &amp; Development Coursework 2025/26</p>
         <p>
-            <a href="pageEditor_danis.html">Page Editor</a> &nbsp;|&nbsp;
-            <a href="validation_danis.html">Validation</a> &nbsp;|&nbsp;
+            <a href="pageEditor_ST1.html">Page Editor</a> &nbsp;|&nbsp;
+            <a href="validation_ST1.html">Validation</a> &nbsp;|&nbsp;
             <a href="#">Accessibility</a>
         </p>
         <p>Student: Danis , Content Page</p>

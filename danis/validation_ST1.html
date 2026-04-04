@@ -12,52 +12,6 @@
         href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap"
         rel="stylesheet">
     <style>
-        body {
-            font-family: 'DM Sans', sans-serif;
-            background: #f7f4ee;
-            color: #1c1c1c;
-            margin: 0;
-        }
-
-        h1,
-        h2,
-        h3 {
-            font-family: 'Playfair Display', serif;
-        }
-
-        /* ---- Header ---- */
-        header {
-            background: #0d1f10;
-            padding: 18px 40px;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            border-bottom: 1px solid rgba(200, 241, 53, 0.15);
-        }
-
-        header .logo {
-            font-family: 'DM Sans', sans-serif;
-            font-weight: 500;
-            font-size: 1rem;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: #c8f135;
-        }
-
-        nav ul li a {
-            font-size: 0.82rem;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            padding: 6px 12px;
-            border-radius: 2px;
-            color: rgba(255, 255, 255, 0.75);
-        }
-
-        nav ul li a:hover {
-            background: rgba(200, 241, 53, 0.12);
-            color: #c8f135;
-        }
-
         /* ---- Page header ---- */
         .page-header {
             background: #0d1f10;
@@ -102,12 +56,6 @@
         }
 
         /* ---- Layout ---- */
-        main {
-            max-width: 100%;
-            margin: 0;
-            padding: 0;
-        }
-
         .validation-layout {
             display: grid;
             grid-template-columns: 220px 1fr;
@@ -116,52 +64,6 @@
             margin: 0 auto;
             padding: 64px 60px;
             align-items: start;
-        }
-
-        /* ---- Sidebar nav ---- */
-        .internal-nav {
-            background: transparent;
-            padding: 0;
-            border-radius: 0;
-            margin-bottom: 0;
-            position: sticky;
-            top: 88px;
-        }
-
-        .internal-nav p {
-            font-family: 'DM Sans', sans-serif;
-            font-size: 0.68rem;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: #999;
-            margin-bottom: 16px;
-        }
-
-        .internal-nav ul {
-            padding-left: 0;
-            list-style: none;
-        }
-
-        .internal-nav ul li {
-            margin-bottom: 4px;
-        }
-
-        .internal-nav ul li a {
-            display: block;
-            font-family: 'DM Sans', sans-serif;
-            font-size: 0.82rem;
-            color: #555;
-            text-decoration: none;
-            padding: 8px 0;
-            border-left: 2px solid #e5e0d8;
-            padding-left: 14px;
-            transition: border-color 0.2s, color 0.2s;
-            line-height: 1.4;
-        }
-
-        .internal-nav ul li a:hover {
-            border-left-color: #1a6b3c;
-            color: #1a6b3c;
         }
 
         /* ---- Validation body ---- */
@@ -289,46 +191,11 @@
             font-size: 0.88em;
         }
 
-        /* ---- Footer ---- */
-        footer {
-            background: #0a1508;
-            color: rgba(255, 255, 255, 0.5);
-            padding: 32px 60px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 0;
-            font-size: 0.78rem;
-            letter-spacing: 0.04em;
-        }
-
-        footer p {
-            margin: 0;
-        }
-
-        footer a {
-            color: rgba(200, 241, 53, 0.7);
-            text-decoration: none;
-        }
-
-        footer a:hover {
-            color: #c8f135;
-        }
-
         /* ---- Responsive ---- */
         @media (max-width: 760px) {
             .validation-layout {
                 grid-template-columns: 1fr;
                 padding: 40px 24px;
-            }
-
-            .internal-nav {
-                position: static;
-                margin-bottom: 40px;
-                border-bottom: 1px solid #e5e0d8;
-                padding-bottom: 32px;
             }
 
             .validation-body {
@@ -338,12 +205,6 @@
 
             .page-header {
                 padding: 48px 24px;
-            }
-
-            footer {
-                padding: 24px;
-                flex-direction: column;
-                text-align: center;
             }
         }
     </style>
@@ -382,7 +243,7 @@
                 <ul>
                     <li><a href="#home-validation">01 : home.html</a></li>
                     <li><a href="#gallery-validation">02 : gallery.html</a></li>
-                    <li><a href="#content-validation">03 : content_danis.html</a></li>
+                    <li><a href="#content-validation">03 : content_ST1.html</a></li>
                     <li><a href="#reflection">04 : Reflection</a></li>
                 </ul>
             </nav>
@@ -414,11 +275,11 @@
 
                 <div class="validation-section" id="content-validation">
                     <span class="section-number">03</span>
-                    <h2>content_danis.html</h2>
-                    <p class="file-label">File: <code>content_danis.html</code></p>
+                    <h2>content_ST1.html</h2>
+                    <p class="file-label">File: <code>content_ST1.html</code></p>
                     <div class="screenshot-box">
                         <img src="images/validation-content-danis.png"
-                            alt="W3C validation result for content_danis.html showing no errors">
+                            alt="W3C validation result for content_ST1.html showing no errors">
                     </div>
                     <p class="status-badge">No errors, no warnings</p>
                 </div>
@@ -441,8 +302,8 @@
     <footer>
         <p>danis : Web Design &amp; Development Coursework 2025/26</p>
         <p>
-            <a href="pageEditor_danis.html">Page Editor</a> &nbsp;|&nbsp;
-            <a href="validation_danis.html">Validation</a> &nbsp;|&nbsp;
+            <a href="pageEditor_ST1.html">Page Editor</a> &nbsp;|&nbsp;
+            <a href="validation_ST1.html">Validation</a> &nbsp;|&nbsp;
             <a href="#">Accessibility</a>
         </p>
         <p>Student: Danis : Validation</p>

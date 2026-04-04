@@ -78,3 +78,9 @@ function changeColour(scheme) {
 function changeFont(font) {
     document.getElementById('modal-content').style.fontFamily = font;
 }
+
+// Attach customisation button listeners (no inline onclick needed)
+document.getElementById('btn-light').addEventListener('click', () => changeColour('light'));
+document.getElementById('btn-dark').addEventListener('click',  () => changeColour('dark'));
+document.getElementById('btn-serif').addEventListener('click', () => changeFont('serif'));
+document.getElementById('btn-sans').addEventListener('click',  () => changeFont('sans-serif'));
