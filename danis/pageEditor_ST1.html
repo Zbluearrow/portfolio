@@ -11,6 +11,71 @@
         href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap"
         rel="stylesheet">
     <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f7f4ee;
+            color: #1c1c1c;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* ---- Header ---- */
+        header {
+            background: #0d1f10;
+            padding: 18px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(200, 241, 53, 0.15);
+        }
+
+        .logo {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 500;
+            font-size: 1rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #c8f135;
+            text-decoration: none;
+        }
+
+        header nav ul {
+            list-style: none;
+            display: flex;
+            gap: 4px;
+        }
+
+        nav ul li a {
+            font-size: 0.82rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 6px 12px;
+            border-radius: 2px;
+            color: rgba(255, 255, 255, 0.75);
+            text-decoration: none;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        nav ul li a:hover {
+            background: rgba(200, 241, 53, 0.12);
+            color: #c8f135;
+        }
+
         /* ---- Article header ---- */
         .article-header {
             background: #0d1f10;
@@ -56,6 +121,12 @@
         }
 
         /* ---- Layout ---- */
+        main {
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
         .article-layout {
             display: grid;
             grid-template-columns: 220px 1fr;
@@ -64,6 +135,46 @@
             margin: 0 auto;
             padding: 64px 60px;
             align-items: start;
+        }
+
+        /* ---- Sidebar ---- */
+        .internal-nav {
+            position: sticky;
+            top: 80px;
+            padding: 0;
+        }
+
+        .internal-nav p {
+            font-size: 0.68rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #999;
+            margin-bottom: 16px;
+        }
+
+        .internal-nav ul {
+            padding-left: 0;
+            list-style: none;
+        }
+
+        .internal-nav ul li {
+            margin-bottom: 4px;
+        }
+
+        .internal-nav ul li a {
+            display: block;
+            font-size: 0.82rem;
+            color: #555;
+            text-decoration: none;
+            padding: 8px 0 8px 14px;
+            border-left: 2px solid #e5e0d8;
+            transition: border-color 0.2s, color 0.2s;
+            line-height: 1.4;
+        }
+
+        .internal-nav ul li a:hover {
+            border-left-color: #1a6b3c;
+            color: #1a6b3c;
         }
 
         /* ---- Article body ---- */
@@ -212,11 +323,68 @@
             top: 14px;
         }
 
+        /* ---- Go to top ---- */
+        #go-top {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            background: #0d1f10;
+            color: #c8f135;
+            padding: 12px 18px;
+            border-radius: 2px;
+            text-decoration: none;
+            font-size: 0.78rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            border: 1px solid rgba(200, 241, 53, 0.3);
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        #go-top:hover {
+            background: #1a6b3c;
+            border-color: #c8f135;
+            color: #c8f135;
+        }
+
+        /* ---- Footer ---- */
+        footer {
+            background: #0a1508;
+            color: rgba(255, 255, 255, 0.5);
+            padding: 32px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.78rem;
+            letter-spacing: 0.04em;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        footer a {
+            color: rgba(200, 241, 53, 0.7);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #c8f135;
+        }
+
         /* ---- Responsive ---- */
         @media (max-width: 760px) {
             .article-layout {
                 grid-template-columns: 1fr;
                 padding: 40px 24px;
+            }
+
+            .internal-nav {
+                position: static;
+                margin-bottom: 40px;
+                border-bottom: 1px solid #e5e0d8;
+                padding-bottom: 32px;
             }
 
             .article-body {
@@ -227,6 +395,16 @@
             .article-header {
                 padding: 48px 24px;
             }
+
+            header {
+                padding: 16px 24px;
+            }
+
+            footer {
+                padding: 24px;
+                flex-direction: column;
+                text-align: center;
+            }
         }
     </style>
 </head>
@@ -234,7 +412,7 @@
 <body id="top">
 
     <header>
-        <a href="home.html" class="logo">danis | Climate Action</a>
+        <a href="home.html" class="logo">Climate Action</a>
         <nav>
             <ul>
                 <li><a href="home.html">Home</a></li>
@@ -250,11 +428,9 @@
 
     <div class="article-header">
         <p class="article-meta">Coursework 2025/26 <span>|</span> Student Documentation</p>
-        <h1>Page Editor:<br><em>Dani</em></h1>
-        <p class="article-intro">
-            Role: Template, Home Page, Gallery, Content Page (ST1).
-            Pages: home.html, gallery.html, content_ST1.html.
-        </p>
+        <h1>Page Editor:<br><em>Danis</em></h1>
+        <p class="article-intro">Role: Template, Home Page, Gallery, Content Page (ST1). Pages: home.html, gallery.html,
+            content_ST1.html, splash.html.</p>
     </div>
 
     <main>
@@ -280,133 +456,142 @@
                     <span class="section-number">01</span>
                     <h2>Technical Description of Implemented Pages</h2>
 
+                    <h3>splash.html: Splash / Welcome Page</h3>
+                    <p>The splash page is a full-viewport entry screen that auto-redirects to <code>home.html</code>
+                        after
+                        6 seconds using a <code>&lt;meta http-equiv="refresh"&gt;</code> tag as a fallback, with a
+                        JavaScript countdown taking precedence. A CSS <code>@keyframes</code> animation
+                        (<code>rise</code>)
+                        staggers the entrance of the headline, strapline, team list, and countdown block using
+                        <code>animation-delay</code>, so elements appear sequentially rather than all at once. The large
+                        countdown number uses a brief <code>scale</code> and <code>opacity</code> transition on each
+                        tick
+                        to give tactile feedback. A CSS linear-gradient progress bar fills over the full duration. The
+                        skip button uses <code>addEventListener('click')</code> to clear the interval and redirect
+                        immediately. The page uses CSS custom properties (<code>:root</code> variables) and Playfair
+                        Display with DM Sans, consistent with the site-wide type system.
+                    </p>
+                    <p>Link to live page: <a href="splash.html" target="_blank">splash.html</a> | <a
+                            href="validation_ST1.html">Validation evidence</a></p>
+
                     <h3>home.html: Home Page</h3>
-                    <p>
-                        The home page uses semantic HTML5 elements throughout:
-                        <code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>,
-                        <code>&lt;section&gt;</code>, and <code>&lt;footer&gt;</code>.
-                        The hero section contains a heading and a short mission statement for SDG 13. Below it,
-                        three content cards are laid out using CSS Grid
-                        (<code>grid-template-columns: repeat(3, 1fr)</code>), each card holding a heading,
-                        a paragraph of factual content, and a short unordered list of student actions. A fourth
-                        section presents links to the four content pages using a CSS grid of anchor elements
-                        styled as tiles. The navigation bar is shared across all pages via the same HTML structure
-                        and the external stylesheet (<code>style.css</code>).
+                    <p>The home page uses semantic HTML5 elements throughout: <code>&lt;header&gt;</code>,
+                        <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, and <code>&lt;footer&gt;</code>. The
+                        hero section
+                        contains a heading and a short mission statement for SDG 13. Below it, three content cards are
+                        laid out
+                        using CSS Flexbox, each card holding a heading, a paragraph of factual content, and a short
+                        unordered list
+                        of student actions. A fourth section presents links to the four content pages using a CSS grid
+                        of anchor
+                        elements styled as tiles. The navigation bar is shared across all pages via the same HTML
+                        structure and the
+                        external stylesheet (<code>style.css</code>).
                     </p>
-                    <p>
-                        Link to live page: <a href="home.html" target="_blank">home.html</a> |
-                        <a href="validation_ST1.html#home-validation">Validation evidence</a>
-                    </p>
+                    <p>Link to live page: <a href="home.html" target="_blank">home.html</a> | <a
+                            href="validation_ST1.html">Validation evidence</a></p>
 
                     <h3>gallery.html: Gallery Page</h3>
-                    <p>
-                        The gallery uses a CSS Grid with
-                        <code>repeat(auto-fill, minmax(200px, 1fr))</code> to create a responsive thumbnail
-                        grid that reflows at any screen width. Each thumbnail is a <code>&lt;div&gt;</code>
-                        with a <code>data-index</code> attribute read by <code>js/gallery.js</code> to populate
-                        the modal on click. The modal is a fixed-position overlay with a close button, a
-                        full-size image, a title, and a description paragraph. Two user customisation buttons
-                        (light/dark theme and serif/sans-serif font) demonstrate dynamic JavaScript DOM
-                        manipulation without a page reload.
+                    <p>The gallery uses a CSS Grid with <code>repeat(auto-fill, minmax(200px, 1fr))</code> to create a
+                        responsive
+                        thumbnail grid that reflows at any screen width. Each thumbnail is a <code>&lt;div&gt;</code>
+                        with a
+                        <code>data-index</code> attribute read by <code>js/gallery.js</code> to populate the modal on
+                        click. The
+                        modal is a fixed-position overlay with a close button, a full-size image, a title, and a
+                        description
+                        paragraph. Two user customisation buttons (light/dark theme and serif/sans-serif font)
+                        demonstrate dynamic
+                        JavaScript DOM manipulation without a page reload.
                     </p>
-                    <p>
-                        Link to live page: <a href="gallery.html" target="_blank">gallery.html</a> |
-                        <a href="validation_ST1.html#gallery-validation">Validation evidence</a>
-                    </p>
+                    <p>Link to live page: <a href="gallery.html" target="_blank">gallery.html</a> | <a
+                            href="validation_ST1.html">Validation evidence</a></p>
 
                     <h3>content_ST1.html: The Science Behind Climate Change</h3>
-                    <p>
-                        This content page follows the shared template structure. An internal navigation block at
-                        the top links to four named anchors (<code>id="section1"</code> through
-                        <code>id="section4"</code>), allowing users to jump to any section without scrolling.
-                        The page uses a fixed "Go to Top" button positioned via <code>position: fixed</code> CSS.
-                        Images use the <code>.content-img</code> class, which constrains width to 500px maximum
-                        and applies a subtle box shadow. All text is factual and sourced from
-                        <a href="#ref-ipcc">IPCC reports</a>,
-                        <a href="#ref-nasa">NASA climate data</a>, and the
-                        <a href="#ref-un">UN SDG 13 page</a>.
+                    <p>This content page follows the shared template structure. An internal navigation block at the top
+                        links to
+                        four named anchors (<code>id="section1"</code> through <code>id="section4"</code>), allowing
+                        users to jump
+                        to any section without scrolling. The page uses a fixed "Go to Top" button positioned via
+                        <code>position: fixed</code> CSS. Images use the <code>.content-img</code> class, which
+                        constrains width
+                        to 500px maximum and applies a subtle box shadow. All text is factual and sourced from IPCC
+                        reports, NASA
+                        climate data, and the UN SDG 13 page.
                     </p>
-                    <p>
-                        Link to live page:
-                        <a href="content_ST1.html" target="_blank">content_ST1.html</a> |
-                        <a href="validation_ST1.html#content-validation">Validation evidence</a>
-                    </p>
+                    <p>Link to live page: <a href="content_ST1.html" target="_blank">content_ST1.html</a> | <a
+                            href="validation_ST1.html">Validation evidence</a></p>
                 </div>
 
                 <div class="article-section" id="challenges">
                     <span class="section-number">02</span>
                     <h2>Challenges &amp; Lessons Learned</h2>
-                    <p>
-                        The main challenge in building the shared template was ensuring the navigation bar worked
-                        consistently across all eight pages without duplicating CSS. I resolved this by keeping all
-                        layout rules in a single <code>style.css</code> file and only adding page-specific
-                        overrides in <code>&lt;style&gt;</code> blocks within individual files when needed.
+                    <p>The main challenge in building the shared template was ensuring the navigation bar worked
+                        consistently
+                        across all eight pages without duplicating CSS. I resolved this by keeping all layout rules in a
+                        single
+                        <code>style.css</code> file and only adding page-specific overrides in
+                        <code>&lt;style&gt;</code> blocks
+                        within individual files when needed.
                     </p>
-                    <p>
-                        The gallery modal took a few attempts to get right. The initial version used inline
-                        <code>onclick</code> attributes, but I moved event handling into <code>gallery.js</code>
-                        to keep the HTML clean and make the behaviour easier to test. One lesson from this:
-                        attaching event listeners in JS after the DOM loads is more predictable than inline
-                        handlers when the script tag is at the bottom of the page.
+                    <p>The gallery modal took a few attempts to get right. The initial version used inline
+                        <code>onclick</code>
+                        attributes, but I moved event handling into <code>gallery.js</code> to keep the HTML clean and
+                        make the
+                        behaviour easier to test. One lesson from this: attaching event listeners in JS after the DOM
+                        loads is more
+                        predictable than inline handlers when the script tag is at the bottom of the page.
                     </p>
-                    <p>
-                        For the content page, keeping the writing factual and appropriately concise was harder
-                        than expected. Climate data is dense, and translating it into readable paragraphs without
-                        oversimplifying took several drafts.
-                    </p>
+                    <p>For the content page, keeping the writing factual and appropriately concise was harder than
+                        expected.
+                        Climate data is dense, and translating it into readable paragraphs without oversimplifying took
+                        several
+                        drafts.</p>
                 </div>
 
                 <div class="article-section" id="accessibility">
                     <span class="section-number">03</span>
                     <h2>Accessibility Considerations</h2>
-                    <p>
-                        All images across my pages include descriptive <code>alt</code> attributes. The gallery
-                        thumbnails describe what is visible in each image, and modal images inherit the same alt
-                        text. For decorative images, an empty alt (<code>alt=""</code>) would be used, though
-                        there are none on these pages since all images carry informational content.
+                    <p>All images across my pages include descriptive <code>alt</code> attributes. The gallery
+                        thumbnails describe
+                        what is visible in each image, and modal images inherit the same alt text. For decorative
+                        images, an empty
+                        alt (<code>alt=""</code>) would be used, though there are none on these pages since all images
+                        carry
+                        informational content.</p>
+                    <p>The gallery modal uses <code>role="dialog"</code>, <code>aria-modal="true"</code>, and
+                        <code>aria-labelledby</code> pointing to the modal title, which means screen readers announce
+                        the modal
+                        correctly when it opens. The close button has an explicit <code>aria-label="Close"</code>.
                     </p>
-                    <p>
-                        The gallery modal uses <code>role="dialog"</code>, <code>aria-modal="true"</code>, and
-                        <code>aria-labelledby</code> pointing to the modal title, which means screen readers
-                        announce the modal correctly when it opens. The close button has an explicit
-                        <code>aria-label="Close"</code>.
-                    </p>
-                    <p>
-                        Colour contrast across my pages meets WCAG AA. The green (#1a6b3c) on white background
-                        has a contrast ratio above 4.5:1. The navigation uses <code>&lt;nav&gt;</code> with an
-                        <code>aria-label</code> on the internal contents nav to distinguish it from the main
-                        site nav.
-                    </p>
-                    <p>
-                        The "Go to Top" button is keyboard-accessible as a standard anchor element. Tab order
-                        follows the visual reading order throughout.
-                    </p>
+                    <p>Colour contrast across my pages meets WCAG AA. The green (#1a6b3c) on white background has a
+                        contrast ratio
+                        above 4.5:1. The navigation uses <code>&lt;nav&gt;</code> with an <code>aria-label</code> on the
+                        internal
+                        contents nav to distinguish it from the main site nav.</p>
+                    <p>The "Go to Top" button is keyboard-accessible as a standard anchor element. Tab order follows the
+                        visual
+                        reading order throughout.</p>
                 </div>
 
                 <div class="article-section" id="compliance">
                     <span class="section-number">04</span>
                     <h2>JANET Compliance</h2>
-                    <p>
-                        All content on my pages is appropriate for an educational context. The climate data cited
-                        comes from publicly available scientific sources
-                        (<a href="#ref-ipcc">IPCC</a>, <a href="#ref-nasa">NASA</a>,
-                        <a href="#ref-un">UN</a>) and is used for informational purposes only. No copyrighted
-                        text has been reproduced without attribution.
+                    <p>All content on my pages is appropriate for an educational context. The climate data cited comes
+                        from
+                        publicly available scientific sources (IPCC, NASA, UN) and is used for informational purposes
+                        only. No
+                        copyrighted text has been reproduced without attribution.</p>
+                    <p>Images used on the site are either sourced from royalty-free providers (such as Unsplash or
+                        Pexels) or
+                        created specifically for this project. Image credits are listed in the References section below.
                     </p>
-                    <p>
-                        Images used on the site are either sourced from royalty-free providers (such as Unsplash
-                        or Pexels) or created specifically for this project. Image credits are listed in the
-                        <a href="#references">References section</a> below.
-                    </p>
-                    <p>
-                        No personal data is collected on any of the pages I built. The gallery page stores no
-                        user information. The site does not use tracking scripts, third-party cookies, or
-                        analytics services.
-                    </p>
-                    <p>
-                        This work is submitted as original coursework. All group contributions are attributed
-                        correctly on the Team page and in individual Page Editor reports.
-                    </p>
+                    <p>No personal data is collected on any of the pages I built. The gallery page stores no user
+                        information.
+                        The site does not use tracking scripts, third-party cookies, or analytics services.</p>
+                    <p>This work is submitted as original coursework. All group contributions are attributed correctly
+                        on the
+                        Team page and in individual Page Editor reports.</p>
                 </div>
 
                 <div class="article-section" id="meetings">
@@ -440,8 +625,8 @@
                                     <td>Online (Teams)</td>
                                     <td>Review brief requirements and agree on site structure and navigation</td>
                                     <td>Yes</td>
-                                    <td>Created initial HTML template and shared style.css with the team;
-                                        set up the shared nav structure</td>
+                                    <td>Created initial HTML template and shared style.css with the team; set up the
+                                        shared nav structure</td>
                                 </tr>
                                 <tr>
                                     <td>3</td>
@@ -449,8 +634,8 @@
                                     <td>Face-to-face</td>
                                     <td>Review template draft and agree on colour scheme and typography</td>
                                     <td>Yes</td>
-                                    <td>Presented the green (#1a6b3c) colour scheme; got team feedback and
-                                        updated CSS accordingly</td>
+                                    <td>Presented the green (#1a6b3c) colour scheme; got team feedback and updated CSS
+                                        accordingly</td>
                                 </tr>
                                 <tr>
                                     <td>4</td>
@@ -458,8 +643,8 @@
                                     <td>Online (Teams)</td>
                                     <td>Progress check, each member shows their pages in draft</td>
                                     <td>Yes</td>
-                                    <td>Showed home.html and gallery.html drafts; gave feedback on
-                                        Swornim's AIS layout</td>
+                                    <td>Showed home.html and gallery.html drafts; gave feedback on Swornim's AIS layout
+                                    </td>
                                 </tr>
                                 <tr>
                                     <td>5</td>
@@ -467,18 +652,18 @@
                                     <td>Face-to-face</td>
                                     <td>Accessibility and validation review before final submission</td>
                                     <td>Yes</td>
-                                    <td>Ran W3C validation on home.html and gallery.html; fixed two stray
-                                        attribute errors</td>
+                                    <td>Ran W3C validation on home.html and gallery.html; fixed two stray attribute
+                                        errors</td>
                                 </tr>
                                 <tr>
                                     <td>6</td>
                                     <td>10/03/2026, 15:00</td>
                                     <td>Online (Teams)</td>
-                                    <td>Final review of all pages, upload to university server, and confirm
-                                        links work</td>
+                                    <td>Final review of all pages, upload to university server, and confirm links work
+                                    </td>
                                     <td>Yes</td>
-                                    <td>Uploaded all files to the server; checked cross-page navigation and
-                                        confirmed all internal links resolved correctly</td>
+                                    <td>Uploaded all files to the server; checked cross-page navigation and confirmed
+                                        all internal links resolved correctly</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -489,29 +674,16 @@
                     <span class="section-number">06</span>
                     <h2>References</h2>
                     <ul class="ref-list">
-                        <li id="ref-ipcc">
-                            Intergovernmental Panel on Climate Change (2023).
-                            <em>AR6 Synthesis Report: Climate Change 2023.</em>
-                            IPCC. Available at: https://www.ipcc.ch/report/ar6/syr/
-                        </li>
-                        <li id="ref-nasa">
-                            NASA Earth Observatory (2024). <em>Global Temperature.</em>
-                            Available at: https://earthobservatory.nasa.gov/global-maps/MOD_LSTD_M
-                        </li>
-                        <li id="ref-un">
-                            United Nations (2015).
-                            <em>SDG 13: Take urgent action to combat climate change and its impacts.</em>
-                            Available at: https://sdgs.un.org/goals/goal13
-                        </li>
-                        <li id="ref-noaa">
-                            NOAA (2024). <em>Trends in Atmospheric Carbon Dioxide.</em>
-                            Available at: https://gml.noaa.gov/ccgg/trends/
-                        </li>
-                        <li id="ref-uow">
-                            University of Westminster (2025/26).
-                            <em>4COSC011W Web Design and Development, Coursework Brief.</em>
-                            Lecture notes and module materials.
-                        </li>
+                        <li>Intergovernmental Panel on Climate Change (2023). <em>AR6 Synthesis Report: Climate Change
+                                2023.</em> IPCC. Available at: https://www.ipcc.ch/report/ar6/syr/</li>
+                        <li>NASA Earth Observatory (2024). <em>Global Temperature.</em> Available at:
+                            https://earthobservatory.nasa.gov/global-maps/MOD_LSTD_M</li>
+                        <li>United Nations (2015). <em>SDG 13: Take urgent action to combat climate change and its
+                                impacts.</em> Available at: https://sdgs.un.org/goals/goal13</li>
+                        <li>NOAA (2024). <em>Trends in Atmospheric Carbon Dioxide.</em> Available at:
+                            https://gml.noaa.gov/ccgg/trends/</li>
+                        <li>University of Westminster (2025/26). <em>4COSC011W Web Design and Development, Coursework
+                                Brief.</em> Lecture notes and module materials.</li>
                     </ul>
                 </div>
 
@@ -522,12 +694,12 @@
     <a href="#top" id="go-top">&#8679; Top</a>
 
     <footer>
-        <p>danis, Web Design &amp; Development Coursework 2025/26</p>
+        <p>Web Design &amp; Development Coursework 2025/26</p>
         <p>
             <a href="validation_ST1.html">Validation Page</a> &nbsp;|&nbsp;
             <a href="home.html">Home</a>
         </p>
-        <p>Student: Dani, Page Editor</p>
+        <p>Student: Danis, Page Editor</p>
     </footer>
 
 </body>
