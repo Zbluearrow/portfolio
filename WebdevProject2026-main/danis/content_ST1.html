@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Science Behind Climate Change | danis</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ---- Article header ---- */
+        .article-header {
+            background: #0d1f10;
+            padding: 72px 60px 64px;
+        }
+
+        .article-meta {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #c8f135;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .article-meta span {
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        .article-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.4rem, 5vw, 4.2rem);
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            max-width: 760px;
+            margin-bottom: 28px;
+        }
+
+        .article-header h1 em {
+            font-style: italic;
+            color: #c8f135;
+        }
+
+        .article-intro {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.05rem;
+            font-weight: 300;
+            line-height: 1.75;
+            max-width: 600px;
+        }
+
+        /* ---- Layout ---- */
+        .article-layout {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 0;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 64px 60px;
+            align-items: start;
+        }
+
+        /* ---- Article body ---- */
+        .article-body {
+            padding-left: 56px;
+            border-left: 1px solid #e5e0d8;
+        }
+
+        .article-section {
+            margin-bottom: 72px;
+            padding-bottom: 72px;
+            border-bottom: 1px solid #e5e0d8;
+        }
+
+        .article-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .section-number {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.68rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #1a6b3c;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .article-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #0d1f10;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            letter-spacing: -0.01em;
+        }
+
+        .article-section p {
+            font-size: 1rem;
+            line-height: 1.85;
+            color: #3d3d3d;
+            margin-bottom: 18px;
+            font-weight: 300;
+        }
+
+        .article-section p:last-of-type {
+            margin-bottom: 0;
+        }
+
+        /* ---- Pull quote ---- */
+        .pull-quote {
+            border-left: 3px solid #c8f135;
+            margin: 32px 0;
+            padding: 16px 24px;
+            background: #f0ece4;
+        }
+
+        .pull-quote p {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #0d1f10;
+            line-height: 1.5;
+            margin: 0;
+            font-weight: 700;
+        }
+
+        /* ---- Images ---- */
+        .content-img {
+            width: 100%;
+            max-width: 100%;
+            border-radius: 0;
+            margin: 28px 0;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+            display: block;
+        }
+
+        .img-caption {
+            font-size: 0.78rem;
+            color: #888;
+            margin-top: -20px;
+            margin-bottom: 28px;
+            font-style: italic;
+            letter-spacing: 0.02em;
+        }
+
+        /* ---- Responsive ---- */
+        @media (max-width: 760px) {
+            .article-layout {
+                grid-template-columns: 1fr;
+                padding: 40px 24px;
+            }
+
+            .article-body {
+                padding-left: 0;
+                border-left: none;
+            }
+
+            .article-header {
+                padding: 48px 24px;
+            }
+        }
+    </style>
+</head>
+
+<body id="top">
+
+    <header>
+        <a href="home.html" class="logo">danis | Climate Action</a>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="ais.html">Action Simulator</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="profile.html">User Profile</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="sitemap.html">Sitemap</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="article-header">
+        <p class="article-meta">SDG 13: Climate Action <span>|</span> Written by Dani</p>
+        <h1>The Science Behind<br><em>Climate Change</em></h1>
+        <p class="article-intro">
+            From the greenhouse effect to 420 ppm of CO2 in our atmosphere today, what the
+            data actually shows, and why SDG 13 exists.
+        </p>
+    </div>
+
+    <main>
+        <div class="article-layout">
+
+            <!-- Sidebar nav -->
+            <nav class="internal-nav" aria-label="Page sections">
+                <p>Contents</p>
+                <ul>
+                    <li><a href="#section1">01: The Greenhouse Effect</a></li>
+                    <li><a href="#section2">02: How Humans Changed It</a></li>
+                    <li><a href="#section3">03: What the Data Shows</a></li>
+                    <li><a href="#section4">04: Why SDG 13 Exists</a></li>
+                </ul>
+            </nav>
+
+            <!-- Article content -->
+            <div class="article-body">
+
+                <div class="article-section" id="section1">
+                    <span class="section-number">01</span>
+                    <h2>What Is the Greenhouse Effect?</h2>
+                    <p>
+                        The greenhouse effect is not a problem in itself , it is what keeps Earth warm enough to live
+                        on. Certain gases in the atmosphere, mainly water vapour, carbon dioxide, and methane, trap
+                        some of the sun's heat instead of letting it all escape back into space. Without them, the
+                        average surface temperature would be around -18&deg;C.
+                    </p>
+                    <p>
+                        The issue is the word "some." For most of human history, that balance held. Carbon dioxide
+                        levels stayed between roughly 180 and 280 parts per million for hundreds of thousands of years.
+                        Then, starting around 1750, they began climbing , and they have not stopped.
+                    </p>
+                    <div class="pull-quote">
+                        <p>
+                            "CO2 levels stayed between 180 and 280 ppm for hundreds of thousands of years.
+                            Since 1750, we have pushed them past 420 ppm."
+                        </p>
+                    </div>
+                    <img
+                        class="content-img"
+                        src="images/greenhouse-effect.jpg"
+                        alt="Diagram showing the greenhouse effect, sunlight entering the atmosphere and heat being trapped by greenhouse gases">
+                    <p class="img-caption">The greenhouse effect , essential for life, dangerous when amplified.</p>
+                </div>
+
+                <div class="article-section" id="section2">
+                    <span class="section-number">02</span>
+                    <h2>How Humans Changed the Balance</h2>
+                    <p>
+                        Burning coal, oil, and gas releases carbon that was locked underground for millions of years.
+                        Deforestation removes the trees that absorb CO2. Industrial farming , particularly cattle ,
+                        produces methane at scale. These are not minor tweaks to the natural system. They have shifted
+                        atmospheric CO2 from around 280 ppm in 1750 to over 420 ppm today.
+                    </p>
+                    <p>
+                        That number matters because CO2 stays in the atmosphere for a very long time. Even if we
+                        stopped all emissions tomorrow, much of the warming already baked in would continue for decades.
+                        This is what scientists mean when they say we are "committed" to a certain amount of warming
+                        regardless of what happens next.
+                    </p>
+                    <img
+                        class="content-img"
+                        src="images/co2-graph.jpg"
+                        alt="Graph showing atmospheric CO2 concentration rising steeply from 1950 to the present day">
+                    <p class="img-caption">
+                        Atmospheric CO2 concentration since 1950 , the sharp upward curve is known as the Keeling Curve.
+                    </p>
+                </div>
+
+                <div class="article-section" id="section3">
+                    <span class="section-number">03</span>
+                    <h2>What the Data Actually Shows</h2>
+                    <p>
+                        The last decade (2014&ndash;2023) was the hottest on record. Global average surface temperature
+                        has risen by about 1.1&deg;C above pre-industrial levels. That might sound modest, but averages
+                        hide a lot , some regions are warming three to four times faster, particularly the Arctic.
+                    </p>
+                    <p>
+                        Sea levels have risen roughly 20 cm since 1900, and the rate is accelerating. Arctic sea ice is
+                        shrinking by around 13% per decade. Extreme weather events , heatwaves, floods, wildfires , are
+                        becoming more frequent and more severe. The science on all of this is well-established and comes
+                        from thousands of independent researchers across dozens of countries.
+                    </p>
+                    <img
+                        class="content-img"
+                        src="images/climate-data.jpg"
+                        alt="Maps showing global temperature anomalies, with the warmest regions highlighted in red">
+                    <p class="img-caption">
+                        NASA global temperature anomaly maps showing warming concentrated at the poles.
+                    </p>
+                </div>
+
+                <div class="article-section" id="section4">
+                    <span class="section-number">04</span>
+                    <h2>Why SDG 13 Exists</h2>
+                    <p>
+                        SDG 13 , Climate Action , was adopted by UN member states in 2015 as part of the 2030 Agenda
+                        for Sustainable Development. Its core targets are: strengthening resilience to climate-related
+                        hazards, integrating climate measures into national policy, and improving education and
+                        awareness on climate change.
+                    </p>
+                    <p>
+                        The reason it exists as its own goal, rather than being folded into energy or environment goals,
+                        is that climate change cuts across everything else. Poverty, health, food security, biodiversity
+                        , all of these are harder to address if the climate continues to destabilise. SDG 13 is
+                        essentially an acknowledgement that none of the other goals are achievable without it.
+                    </p>
+                    <p>
+                        For students, the relevance is direct. The actions we normalise now , in how we travel, eat,
+                        consume, and vote , will shape whether those targets are met. That is not pressure, just
+                        context.
+                    </p>
+                    <img
+                        class="content-img"
+                        src="images/sdg13-goal.jpg"
+                        alt="The UN SDG 13 Climate Action logo, a dark green background with a white cloud icon">
+                    <p class="img-caption">SDG 13 is one of 17 global goals adopted by UN member states in 2015.</p>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <a href="#top" id="go-top">&#8679; Top</a>
+
+    <footer>
+        <p>danis , Web Design &amp; Development Coursework 2025/26</p>
+        <p>
+            <a href="pageEditor_ST1.html">Page Editor</a> &nbsp;|&nbsp;
+            <a href="validation_ST1.html">Validation</a> &nbsp;|&nbsp;
+            <a href="#">Accessibility</a>
+        </p>
+        <p>Student: Danis , Content Page</p>
+    </footer>
+
+</body>
+
+</html>

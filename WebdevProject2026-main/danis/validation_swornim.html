@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validation, Swornim</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+            color: #333;
+        }
+
+        h1 {
+            color: #1a6b3c;
+        }
+
+        h2 {
+            color: #2e8b57;
+            margin-top: 30px;
+        }
+
+        .validation-section {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+
+        .screenshot-box {
+            width: 100%;
+            max-width: 700px;
+            border: 2px dashed #ccc;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 1rem;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+
+        .screenshot-box img {
+            width: 100%;
+            border-radius: 4px;
+            display: block;
+        }
+
+        footer {
+            margin-top: 40px;
+            padding: 16px;
+            background: #1a6b3c;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+        }
+
+        footer a {
+            color: #a8e6c1;
+        }
+    </style>
+</head>
+<body>
+    <h1>Validation Page - Swornim</h1>
+    <p><strong>Student:</strong> Swornim &nbsp;|&nbsp; <strong>Role:</strong> Splash Screen, AIS</p>
+    <p>This page provides W3C HTML validation evidence for all pages implemented by Swornim.</p>
+
+    <!-- Add one section per page you validated -->
+    <div class="validation-section" id="page1-validation">
+        <h2>Ais — Validation</h2>
+        <p>File: <code>ais.html</code></p>
+        <div class="placeholder-img"><img src="images/validation-ais.jpg" width="100%" height="100%"></div>
+        <p>Status: No errors. [Note any warnings here if applicable.]</p>
+    </div>
+
+    <div class="validation-section" id="page2-validation">
+        <h2>Splash — Validation</h2>
+        <p>File: <code>Splash.html</code></p>
+        <div class="placeholder-img"><img src="images/validation-splash.jpg" width="100%" height="100%"></div>
+        <p>Status: No errors.</p>
+    </div>
+
+    <section style="margin-top: 30px;">
+        <h2>Reflection on Validation</h2>
+        <p>All three pages passed W3C validation with no errors. The AIS page had the most markup to validate given the number of action cards. The validator caught one instance where a <code>data-points</code> attribute value was missing quotes, which was easy to fix. The splash page was the simplest to validate as it has minimal HTML. Running validation early helped avoid accumulating errors across multiple cards.</p>
+    </section>
+
+    <footer>
+        <p>Validation - Swornim</p>
+        <p><a href="pageEditor_swornim.html">Page Editor</a> | <a href="home.html">Home</a></p>
+        <p>Student: Swornim</p>
+    </footer>
+</body>
+</html>
