@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swornim Shrestha | Portfolio</title>
+  <link rel="stylesheet" href="portfolio-style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Particle Canvas Background -->
+  <canvas id="particles"></canvas>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <div class="nav-logo">&lt;SS /&gt;</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <p class="hero-greeting">Hello, World! I'm</p>
+      <h1 class="hero-name">Swornim Shrestha</h1>
+      <p class="hero-tagline">
+        <span class="typed-text"></span><span class="cursor">|</span>
+      </p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn btn-primary">Get In Touch</a>
+        <a href="#about" class="btn btn-outline">Learn More</a>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="section">
+    <div class="container">
+      <h2 class="section-title"><span class="accent">01.</span> About Me</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            I'm a <span class="accent">Computer Science</span> student at
+            <span class="accent">Westminster College</span>, passionate about technology
+            and building things that make an impact.
+          </p>
+          <p>
+            Beyond the classroom, I run my own
+            <span class="accent">marketing agency</span> &mdash; helping businesses grow
+            their digital presence and reach the right audience. It's where creativity
+            meets strategy.
+          </p>
+          <p>
+            I'm at the beginning of my coding journey, driven by curiosity and a
+            hunger to turn ideas into reality. Every line of code is a step forward.
+          </p>
+        </div>
+        <div class="about-card">
+          <div class="card-inner">
+            <div class="card-line"><span class="key">name</span><span class="colon"> : </span><span class="str">"Swornim Shrestha"</span></div>
+            <div class="card-line"><span class="key">role</span><span class="colon"> : </span><span class="str">"CS Student"</span></div>
+            <div class="card-line"><span class="key">college</span><span class="colon"> : </span><span class="str">"Westminster College"</span></div>
+            <div class="card-line"><span class="key">agency</span><span class="colon"> : </span><span class="bool">true</span></div>
+            <div class="card-line"><span class="key">available</span><span class="colon"> : </span><span class="bool blink">true</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="section section-alt">
+    <div class="container">
+      <h2 class="section-title"><span class="accent">02.</span> Skills</h2>
+      <p class="section-sub">Currently leveling up &mdash; here's where I'm headed.</p>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-icon">&#60;/&#62;</div>
+          <h3>Web Development</h3>
+          <p>Learning HTML, CSS &amp; JavaScript &mdash; the foundations of the web.</p>
+          <div class="progress-bar"><div class="progress" data-width="35"></div></div>
+          <span class="progress-label">Learning</span>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">&#128200;</div>
+          <h3>Digital Marketing</h3>
+          <p>Running campaigns, growing brands &amp; driving real results for clients.</p>
+          <div class="progress-bar"><div class="progress" data-width="80"></div></div>
+          <span class="progress-label">Proficient</span>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">&#128161;</div>
+          <h3>Problem Solving</h3>
+          <p>Breaking down complex challenges and finding creative solutions.</p>
+          <div class="progress-bar"><div class="progress" data-width="65"></div></div>
+          <span class="progress-label">Intermediate</span>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">&#128101;</div>
+          <h3>Business Strategy</h3>
+          <p>Entrepreneurial mindset built from running a real-world agency.</p>
+          <div class="progress-bar"><div class="progress" data-width="70"></div></div>
+          <span class="progress-label">Intermediate</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="section">
+    <div class="container">
+      <h2 class="section-title"><span class="accent">03.</span> Projects</h2>
+      <p class="section-sub">Projects loading&hellip; stay tuned.</p>
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-badge in-progress">In Progress</div>
+          <div class="project-icon">&#128187;</div>
+          <h3>Web Dev Portfolio</h3>
+          <p>Built as part of my CS coursework at Westminster College &mdash; my very first website.</p>
+          <div class="tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JS</span>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-badge planned">Planned</div>
+          <div class="project-icon">&#128640;</div>
+          <h3>Agency Website</h3>
+          <p>A full website for my marketing agency &mdash; where strategy meets design.</p>
+          <div class="tags">
+            <span class="tag">Branding</span>
+            <span class="tag">Web</span>
+            <span class="tag">Strategy</span>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-badge soon">Coming Soon</div>
+          <div class="project-icon">&#128302;</div>
+          <h3>More To Come</h3>
+          <p>Big ideas in the pipeline. This space will fill up soon.</p>
+          <div class="tags">
+            <span class="tag">???</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section section-alt">
+    <div class="container">
+      <h2 class="section-title"><span class="accent">04.</span> Contact</h2>
+      <p class="section-sub">Let's connect &mdash; whether it's a project, collab, or just a hello.</p>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-item">
+            <span class="contact-icon">&#9993;</span>
+            <div>
+              <p class="contact-label">Email</p>
+              <a href="mailto:Swornim.uchiha@gmail.com" class="contact-value">Swornim.uchiha@gmail.com</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">&#128222;</span>
+            <div>
+              <p class="contact-label">Phone</p>
+              <a href="tel:+9779761799800" class="contact-value">+977 9761799800</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">&#127979;</span>
+            <div>
+              <p class="contact-label">College</p>
+              <p class="contact-value">Westminster College</p>
+            </div>
+          </div>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label for="fname">Name</label>
+            <input type="text" id="fname" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label for="femail">Email</label>
+            <input type="email" id="femail" placeholder="your@email.com" required />
+          </div>
+          <div class="form-group">
+            <label for="fmessage">Message</label>
+            <textarea id="fmessage" rows="4" placeholder="What's on your mind?" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary full-width">Send Message</button>
+          <p class="form-note" id="formNote"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>Designed &amp; Built by <span class="accent">Swornim Shrestha</span></p>
+    <p class="footer-sub">CS Student @ Westminster College &middot; Marketing Agency Owner</p>
+  </footer>
+
+  <script src="portfolio-script.js"></script>
+</body>
+</html>
