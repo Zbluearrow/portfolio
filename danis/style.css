@@ -1,3 +1,25 @@
+/*
+ * =============================================================
+ * SHARED TEMPLATE STYLESHEET — style.css
+ * Student: Danis | Role: Template Author
+ * =============================================================
+ *
+ * THIS FILE IS THE SHARED TEMPLATE. DO NOT MODIFY:
+ *   - The colour palette (--green: #1a6b3c, --lime: #c8f135,
+ *     --dark: #0d1f10, --bg: #f7f4ee)
+ *   - The header, nav, or footer rules
+ *   - The .card, .btn-primary, .btn-outline, .internal-nav,
+ *     #go-top rules
+ *   - Font families (Playfair Display, DM Sans)
+ *
+ * YOU MAY:
+ *   - Add page-specific styles inside a <style> block in your
+ *     own HTML file (do NOT add them here)
+ *   - Use any class defined here on your page elements
+ *
+ * =============================================================
+ */
+
 *,
 *::before,
 *::after {
