@@ -3,7 +3,17 @@
     "allow": [
       "Read(//c/Users/Dani_/Downloads/**)",
       "Bash(grep -hoP 'href=\"[^\"#][^\"]*\\\\.html[^\"]*\"' *.html)",
-      "Bash(grep -ho 'href=\"[^\"#][^\"]*\\\\.html[^\"]*\"' *.html)"
+      "Bash(grep -ho 'href=\"[^\"#][^\"]*\\\\.html[^\"]*\"' *.html)",
+      "Bash(mv danis/validation_nirjal.html danis/validation_ST4.html)",
+      "Bash(mv danis/content_nirjal.html danis/content_ST4.html)",
+      "Bash(mv danis/pageEditor_nirjal.html danis/pageEditor_ST4.html)",
+      "Bash(mv \"danis/images/validation-content-nirjal.png\" \"danis/images/validation-content-ST4.png\")",
+      "Bash(mv \"danis/images/nirjal.jpeg\" \"danis/images/ST4.jpeg\")",
+      "Bash(mv danis/validation_danis.html danis/validation_S2.html)",
+      "Bash(mv danis/content_danis.html danis/content_S2.html)",
+      "Bash(mv danis/pageEditor_danis.html danis/pageEditor_S2.html)",
+      "Bash(mv \"danis/images/validation-content-danis.png\" \"danis/images/validation-content-S2.png\")",
+      "Bash(mv \"danis/images/danis.jpg\" \"danis/images/S2.jpg\")"
     ],
     "additionalDirectories": [
       "c:\\Users\\Dani_\\OneDrive - University of Westminster\\Desktop\\WebDev\\WebdevProject2026\\danis"
