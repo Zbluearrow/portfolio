@@ -1,7 +1,12 @@
 {
   "permissions": {
     "allow": [
-      "Read(//c/Users/Dani_/Downloads/**)"
+      "Read(//c/Users/Dani_/Downloads/**)",
+      "Bash(grep -hoP 'href=\"[^\"#][^\"]*\\\\.html[^\"]*\"' *.html)",
+      "Bash(grep -ho 'href=\"[^\"#][^\"]*\\\\.html[^\"]*\"' *.html)"
+    ],
+    "additionalDirectories": [
+      "c:\\Users\\Dani_\\OneDrive - University of Westminster\\Desktop\\WebDev\\WebdevProject2026\\danis"
     ]
   }
 }
