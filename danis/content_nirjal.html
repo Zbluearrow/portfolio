@@ -5,15 +5,195 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Local Action, Global Impact</title>
     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
     <style>
-        #go-top { position: fixed; bottom: 30px; right: 30px; background-color: #1a6b3c; color: #fff; padding: 10px 16px; border-radius: 4px; text-decoration: none; }
-        #go-top:hover { background-color: #145c32; }
-        .internal-nav { background: #e8f5ee; padding: 16px; border-radius: 6px; margin-bottom: 20px; }
-        .internal-nav ul { padding-left: 20px; }
-        .content-img { width: 100%; max-width: 500px; border-radius: 6px; margin: 16px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body { font-family: 'DM Sans', sans-serif; background: #fff; color: #333; }
+
+        /* ---- Header ---- */
+        header {
+            background: #0d1f10;
+            padding: 20px 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: #c8f135;
+            text-decoration: none;
+            letter-spacing: 0.05em;
+        }
+
+        header nav ul {
+            list-style: none;
+            display: flex;
+            gap: 28px;
+        }
+
+        header nav ul li a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            transition: color 0.2s;
+        }
+
+        header nav ul li a:hover { color: #c8f135; }
+
+        /* ---- Page header ---- */
+        .page-header {
+            background: #0d1f10;
+            padding: 72px 60px 64px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .page-header-eyebrow {
+            font-size: 0.75rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #c8f135;
+            margin-bottom: 24px;
+        }
+
+        .page-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.4rem, 5vw, 4.2rem);
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.05;
+            max-width: 760px;
+            margin-bottom: 20px;
+        }
+
+        .page-header h1 em { font-style: italic; color: #c8f135; }
+
+        /* ---- Internal nav ---- */
+        .internal-nav {
+            background: #faf8f4;
+            border: 1px solid #e5e0d8;
+            padding: 24px 32px;
+            margin: 48px 60px 0;
+        }
+
+        .internal-nav p {
+            font-size: 0.72rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: #aaa;
+            margin-bottom: 12px;
+        }
+
+        .internal-nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 32px;
+        }
+
+        .internal-nav ul li a {
+            font-size: 0.9rem;
+            color: #1a6b3c;
+            text-decoration: none;
+        }
+
+        .internal-nav ul li a:hover { text-decoration: underline; }
+
+        /* ---- Content layout ---- */
+        .content-layout {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 64px 60px;
+        }
+
+        .content-layout section {
+            margin-bottom: 80px;
+            padding-bottom: 80px;
+            border-bottom: 1px solid #e5e0d8;
+        }
+
+        .content-layout section:last-child {
+            border-bottom: none;
+        }
+
+        .section-number {
+            font-size: 0.68rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #1a6b3c;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .content-layout h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0d1f10;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .content-layout p {
+            font-size: 1rem;
+            line-height: 1.85;
+            color: #3d3d3d;
+            font-weight: 300;
+            max-width: 680px;
+            margin-bottom: 16px;
+        }
+
+        .content-img {
+            width: 100%;
+            max-width: 600px;
+            margin: 24px 0 0;
+            display: block;
+            border: 1px solid #e5e0d8;
+        }
+
+        /* ---- Go top ---- */
+        #go-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #1a6b3c;
+            color: #fff;
+            padding: 10px 16px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+        }
+
+        #go-top:hover { background: #0d1f10; }
+
+        /* ---- Footer ---- */
+        footer {
+            background: #0d1f10;
+            color: rgba(255,255,255,0.6);
+            text-align: center;
+            padding: 32px;
+            font-size: 0.85rem;
+            line-height: 2;
+        }
+
+        footer a { color: #c8f135; text-decoration: none; }
+
+        /* ---- Responsive ---- */
+        @media (max-width: 760px) {
+            header { padding: 16px 24px; flex-direction: column; gap: 16px; }
+            .page-header { padding: 48px 24px; }
+            .internal-nav { margin: 32px 24px 0; }
+            .content-layout { padding: 40px 24px; }
+            header nav ul { gap: 16px; flex-wrap: wrap; justify-content: center; }
+        }
     </style>
 </head>
 <body id="top">
+
     <header>
         <a href="home.html" class="logo">SDG</a>
         <nav><ul>
@@ -26,19 +206,26 @@
             <li><a href="sitemap.html">Sitemap</a></li>
         </ul></nav>
     </header>
-    <main>
-        <h1>Local Action, Global Impact</h1>
-        <nav class="internal-nav" aria-label="Page sections">
-            <p><strong>Contents:</strong></p>
-            <ul>
-                <li><a href="#section1">Why Local Action Matters</a></li>
-                <li><a href="#section2">Community Projects That Work</a></li>
-                <li><a href="#section3">How to Get Involved Without Burning Out</a></li>
-                <li><a href="#section4">Connecting Local to Global</a></li>
-            </ul>
-        </nav>
+
+    <div class="page-header">
+        <div class="page-header-eyebrow">SDG 13 — Climate Action</div>
+        <h1>Local Action, <em>Global Impact</em></h1>
+    </div>
+
+    <nav class="internal-nav" aria-label="Page sections">
+        <p>Contents</p>
+        <ul>
+            <li><a href="#section1">Why Local Action Matters</a></li>
+            <li><a href="#section2">Community Projects That Work</a></li>
+            <li><a href="#section3">How to Get Involved Without Burning Out</a></li>
+            <li><a href="#section4">Connecting Local to Global</a></li>
+        </ul>
+    </nav>
+
+    <main class="content-layout">
 
         <section id="section1">
+            <span class="section-number">01</span>
             <h2>Why Local Action Matters</h2>
             <p>It is easy to feel like local action is too small to matter — that until governments and corporations change, individual community efforts are just noise. That thinking is understandable, but it misses something important.</p>
             <p>Local action builds the social infrastructure that larger changes depend on. Community gardens, repair cafes, local energy cooperatives — these things create networks of people who know each other and trust each other enough to push for bigger change together. They also demonstrate that alternatives are possible, which shifts what seems normal to everyone who sees them.</p>
@@ -46,6 +233,7 @@
         </section>
 
         <section id="section2">
+            <span class="section-number">02</span>
             <h2>Community Projects That Work</h2>
             <p>Urban tree-planting programmes have expanded green cover in dozens of UK cities, reducing urban heat island effects by measurable amounts. Community energy cooperatives — where neighbourhoods collectively invest in solar panels and share the electricity — have been running successfully in the UK since the early 2000s.</p>
             <p>Transition Town networks, starting in Totnes in 2006, have spread to over 50 countries. They focus on building local food systems, energy resilience, and community economies. They are not radical in an abstract sense — they are practical, and they work in the places they operate.</p>
@@ -54,6 +242,7 @@
         </section>
 
         <section id="section3">
+            <span class="section-number">03</span>
             <h2>How to Get Involved Without Burning Out</h2>
             <p>One of the honest problems with climate activism is that it attracts people who care deeply, and caring deeply about a slow-moving crisis is genuinely hard. Burnout is common. The scale of the problem can make any local effort feel pointless.</p>
             <p>A few things that seem to help: focus on one project rather than trying to engage with everything, build in activities that are fun and social rather than purely instrumental, and measure success in terms of relationships built and habits changed rather than tonnes of carbon reduced (which is hard to measure locally anyway).</p>
@@ -62,18 +251,23 @@
         </section>
 
         <section id="section4">
+            <span class="section-number">04</span>
             <h2>Connecting Local to Global</h2>
             <p>The connection between local action and global outcomes is not direct — it goes through politics. Local projects shift what people think is possible, which changes what they vote for, which changes policy, which changes what corporations can do. That chain is long and slow, but it is real.</p>
             <p>SDG 13 calls on countries to "integrate climate change measures into national policies, strategies, and planning." That does not happen in a vacuum — it happens because enough people, in enough local places, make it politically costly to ignore. Students joining local climate groups, attending council meetings, and writing to their MPs are all part of that process.</p>
             <p>The global goal and the local action are not separate things. One scales from the other.</p>
             <img class="content-img" src="images/local-global.jpg" alt="A map with small local pins connected by lines to a larger global network, showing community-to-world connections">
         </section>
+
     </main>
+
     <a href="#top" id="go-top">&#8679; Top</a>
+
     <footer>
         <p>Web Design &amp; Development Coursework 2025/26</p>
         <p><a href="pageEditor_nirjal.html">Page Editor - Nirjal</a> | <a href="validation_nirjal.html">Validation</a> | <a href="#">Accessibility</a></p>
         <p>Student: Nirjal | Role: Content Page</p>
     </footer>
+
 </body>
 </html>

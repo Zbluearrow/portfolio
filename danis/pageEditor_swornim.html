@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -39,7 +40,8 @@
             margin-top: 10px;
         }
 
-        th, td {
+        th,
+        td {
             border: 1px solid #ccc;
             padding: 8px 12px;
             text-align: left;
@@ -75,9 +77,11 @@
         }
     </style>
 </head>
+
 <body id="top">
     <h1>Page Editor — Swornim</h1>
-    <p><strong>Student:</strong> Swornim &nbsp;|&nbsp; <strong>Role:</strong> Splash Screen, Action Impact Simulator, Content Page (ST2)</p>
+    <p><strong>Student:</strong> Swornim &nbsp;|&nbsp; <strong>Role:</strong> Splash Screen, Action Impact Simulator,
+        Content Page (ST2)</p>
     <p><strong>Completed Pages:</strong> splash.html, ais.html, content_swornim.html</p>
 
     <!-- Contents -->
@@ -97,52 +101,133 @@
         <h2>Technical Description of Implemented Pages</h2>
 
         <h3>splash.html — Splash Screen</h3>
-        <p>The splash screen is a single-page entry point with a full-viewport background, a centred heading, and a short mission statement about SDG 13. It uses <code>min-height: 100vh</code> with CSS Flexbox to vertically centre content. A "Enter Site" button uses an anchor tag linking to <code>home.html</code> — no JavaScript redirect, keeping it accessible. The page intentionally has no navigation bar so it functions as a standalone landing screen.</p>
-        <p>Link to live page: <a href="splash.html" target="_blank">splash.html</a> | <a href="validation_swornim.html">Validation evidence</a></p>
+        <p>The splash screen is a single-page entry point with a full-viewport background, a centred heading, and a
+            short mission statement about SDG 13. It uses <code>min-height: 100vh</code> with CSS Flexbox to vertically
+            centre content. A "Enter Site" button uses an anchor tag linking to <code>home.html</code> — no JavaScript
+            redirect, keeping it accessible. The page intentionally has no navigation bar so it functions as a
+            standalone landing screen.</p>
+        <p>Link to live page: <a href="splash.html" target="_blank">splash.html</a> | <a
+                href="validation_swornim.html">Validation evidence</a></p>
 
         <h3>ais.html — Action Impact Simulator</h3>
-        <p>The AIS page is the most JavaScript-heavy page in the project. Six action cards are presented in a responsive CSS Grid. Each card contains a heading, a description, and a "Take This Action" button. Clicking a button adds the card's <code>data-points</code> value to a running total displayed in a score counter. The counter updates without a page reload using <code>textContent</code> assignment in <code>js/ais.js</code>. A visual progress bar fills proportionally based on a maximum score. Actions cover transport, diet, energy, consumer choices, awareness, and volunteering — all directly relevant to SDG 13.</p>
-        <p>Link to live page: <a href="ais.html" target="_blank">ais.html</a> | <a href="validation_swornim.html">Validation evidence</a></p>
+        <p>The AIS page is the most JavaScript-heavy page in the project. Six action cards are presented in a responsive
+            CSS Grid. Each card contains a heading, a description, and a "Take This Action" button. Clicking a button
+            adds the card's <code>data-points</code> value to a running total displayed in a score counter. The counter
+            updates without a page reload using <code>textContent</code> assignment in <code>js/ais.js</code>. A visual
+            progress bar fills proportionally based on a maximum score. Actions cover transport, diet, energy, consumer
+            choices, awareness, and volunteering — all directly relevant to SDG 13.</p>
+        <p>Link to live page: <a href="ais.html" target="_blank">ais.html</a> | <a
+                href="validation_swornim.html">Validation evidence</a></p>
 
         <h3>content_swornim.html — Clean Energy in Everyday Life</h3>
-        <p>This content page follows the shared template with four sections and an internal navigation block. It covers the definition of clean energy, current renewable capacity statistics, practical student-level actions (switching energy tariff, energy-saving habits), and the bigger policy picture. All statistics are sourced from the IEA and IRENA. Images use the shared <code>.content-img</code> class. The "Go to Top" button uses a fixed anchor pointing to <code>id="top"</code> on the body element.</p>
-        <p>Link to live page: <a href="content_swornim.html" target="_blank">content_swornim.html</a> | <a href="validation_swornim.html">Validation evidence</a></p>
+        <p>This content page follows the shared template with four sections and an internal navigation block. It covers
+            the definition of clean energy, current renewable capacity statistics, practical student-level actions
+            (switching energy tariff, energy-saving habits), and the bigger policy picture. All statistics are sourced
+            from the IEA and IRENA. Images use the shared <code>.content-img</code> class. The "Go to Top" button uses a
+            fixed anchor pointing to <code>id="top"</code> on the body element.</p>
+        <p>Link to live page: <a href="content_swornim.html" target="_blank">content_swornim.html</a> | <a
+                href="validation_swornim.html">Validation evidence</a></p>
     </section>
 
     <section id="challenges">
         <h2>Challenges &amp; Lessons Learned</h2>
-        <p>Building the AIS score counter required careful state management in plain JavaScript — no frameworks. The main issue was that rapid button clicks could add points multiple times for the same action. I fixed this by disabling each button after it is clicked, using <code>button.disabled = true</code> and adding a visual "Done" state via CSS. This also makes it clearer to users which actions they have already taken.</p>
-        <p>The splash screen had a cross-browser issue with <code>min-height: 100vh</code> on mobile, where the address bar causes the viewport to appear shorter than expected. I resolved this by testing on a real device and adjusting the layout to not depend on exact viewport height.</p>
-        <p>Writing the clean energy content concisely was a genuine challenge — the topic is broad and the temptation is to cover everything. I focused on what a student can actually act on rather than cataloguing all renewable technologies.</p>
+        <p>Building the AIS score counter required careful state management in plain JavaScript — no frameworks. The
+            main issue was that rapid button clicks could add points multiple times for the same action. I fixed this by
+            disabling each button after it is clicked, using <code>button.disabled = true</code> and adding a visual
+            "Done" state via CSS. This also makes it clearer to users which actions they have already taken.</p>
+        <p>The splash screen had a cross-browser issue with <code>min-height: 100vh</code> on mobile, where the address
+            bar causes the viewport to appear shorter than expected. I resolved this by testing on a real device and
+            adjusting the layout to not depend on exact viewport height.</p>
+        <p>Writing the clean energy content concisely was a genuine challenge — the topic is broad and the temptation is
+            to cover everything. I focused on what a student can actually act on rather than cataloguing all renewable
+            technologies.</p>
     </section>
 
     <section id="accessibility">
         <h2>Accessibility Considerations</h2>
-        <p>All images on my pages have descriptive <code>alt</code> attributes. The AIS action cards use <code>&lt;button&gt;</code> elements rather than styled divs, which means they are keyboard-focusable and announced correctly by screen readers by default.</p>
-        <p>The score counter area uses <code>aria-live="polite"</code> so screen reader users are notified when their score updates after taking an action — without interrupting other announcements.</p>
-        <p>The splash screen "Enter Site" link is a standard <code>&lt;a&gt;</code> element, so it works with keyboard navigation and screen readers without any additional ARIA. Colour contrast on the splash background meets WCAG AA at minimum.</p>
+        <p>All images on my pages have descriptive <code>alt</code> attributes. The AIS action cards use
+            <code>&lt;button&gt;</code> elements rather than styled divs, which means they are keyboard-focusable and
+            announced correctly by screen readers by default.</p>
+        <p>The score counter area uses <code>aria-live="polite"</code> so screen reader users are notified when their
+            score updates after taking an action — without interrupting other announcements.</p>
+        <p>The splash screen "Enter Site" link is a standard <code>&lt;a&gt;</code> element, so it works with keyboard
+            navigation and screen readers without any additional ARIA. Colour contrast on the splash background meets
+            WCAG AA at minimum.</p>
     </section>
 
     <section id="compliance">
         <h2>JANET Compliance</h2>
-        <p>All content on my pages is appropriate for an educational setting. The climate action data in the AIS is based on publicly available research from peer-reviewed sources. No copyrighted text or images have been reproduced without appropriate licensing.</p>
-        <p>The AIS does not collect, store, or transmit any user data. Points are tracked only in-memory (JavaScript variables) and are cleared on page refresh. No cookies or local storage are used.</p>
-        <p>This work is original. All code was written by me for this coursework, drawing on module lecture materials and MDN Web Docs for reference. No AI-generated code has been submitted as my own without declaration.</p>
+        <p>All content on my pages is appropriate for an educational setting. The climate action data in the AIS is
+            based on publicly available research from peer-reviewed sources. No copyrighted text or images have been
+            reproduced without appropriate licensing.</p>
+        <p>The AIS does not collect, store, or transmit any user data. Points are tracked only in-memory (JavaScript
+            variables) and are cleared on page refresh. No cookies or local storage are used.</p>
+        <p>This work is original. All code was written by me for this coursework, drawing on module lecture materials
+            and MDN Web Docs for reference. No AI-generated code has been submitted as my own without declaration.</p>
     </section>
 
     <section id="meetings">
         <h2>Group Meetings &amp; Individual Contribution Log</h2>
         <table>
             <thead>
-                <tr><th>#</th><th>Date &amp; Time</th><th>Format</th><th>Objective</th><th>Attended</th><th>Your Contribution</th></tr>
+                <tr>
+                    <th>#</th>
+                    <th>Date &amp; Time</th>
+                    <th>Format</th>
+                    <th>Objective</th>
+                    <th>Attended</th>
+                    <th>Your Contribution</th>
+                </tr>
             </thead>
             <tbody>
-                <tr><td>1</td><td>20/01/2026, 14:00</td><td>Face-to-face</td><td>Choose SDG topic and assign page roles</td><td>Yes</td><td>Agreed on SDG 13; took responsibility for splash screen and AIS pages</td></tr>
-                <tr><td>2</td><td>27/01/2026, 15:00</td><td>Online (Teams)</td><td>Review brief and confirm site structure</td><td>Yes</td><td>Reviewed the AIS requirements and sketched initial card layout</td></tr>
-                <tr><td>3</td><td>03/02/2026, 14:00</td><td>Face-to-face</td><td>Review template and agree colour/typography</td><td>Yes</td><td>Confirmed splash screen design fits shared template style</td></tr>
-                <tr><td>4</td><td>10/02/2026, 16:00</td><td>Online (Teams)</td><td>Progress check — show draft pages</td><td>Yes</td><td>Demonstrated working AIS score counter; got feedback on button disabled state</td></tr>
-                <tr><td>5</td><td>24/02/2026, 14:00</td><td>Face-to-face</td><td>Accessibility and validation review</td><td>Yes</td><td>Added aria-live to score counter after accessibility review flagged the issue</td></tr>
-                <tr><td>6</td><td>10/03/2026, 15:00</td><td>Online (Teams)</td><td>Final review and server upload</td><td>Yes</td><td>Confirmed splash → home redirect works on the server; checked AIS on mobile</td></tr>
+                <tr>
+                    <td>1</td>
+                    <td>20/01/2026, 14:00</td>
+                    <td>Face-to-face</td>
+                    <td>Choose SDG topic and assign page roles</td>
+                    <td>Yes</td>
+                    <td>Agreed on SDG 13; took responsibility for splash screen and AIS pages</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>27/01/2026, 15:00</td>
+                    <td>Online (Teams)</td>
+                    <td>Review brief and confirm site structure</td>
+                    <td>Yes</td>
+                    <td>Reviewed the AIS requirements and sketched initial card layout</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>03/02/2026, 14:00</td>
+                    <td>Face-to-face</td>
+                    <td>Review template and agree colour/typography</td>
+                    <td>Yes</td>
+                    <td>Confirmed splash screen design fits shared template style</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>10/02/2026, 16:00</td>
+                    <td>Online (Teams)</td>
+                    <td>Progress check — show draft pages</td>
+                    <td>Yes</td>
+                    <td>Demonstrated working AIS score counter; got feedback on button disabled state</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>24/02/2026, 14:00</td>
+                    <td>Face-to-face</td>
+                    <td>Accessibility and validation review</td>
+                    <td>Yes</td>
+                    <td>Added aria-live to score counter after accessibility review flagged the issue</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>10/03/2026, 15:00</td>
+                    <td>Online (Teams)</td>
+                    <td>Final review and server upload</td>
+                    <td>Yes</td>
+                    <td>Confirmed splash → home redirect works on the server; checked AIS on mobile</td>
+                </tr>
             </tbody>
         </table>
     </section>
@@ -150,19 +235,25 @@
     <section id="references">
         <h2>References</h2>
         <ul>
-            <li>International Energy Agency (2024). <em>Renewables 2023 — Analysis and Forecast to 2028.</em> IEA. Available at: https://www.iea.org/reports/renewables-2023</li>
-            <li>IRENA (2023). <em>Renewable Power Generation Costs in 2022.</em> International Renewable Energy Agency. Available at: https://www.irena.org/Publications/2023/Aug/Renewable-Power-Generation-Costs-in-2022</li>
-            <li>United Nations (2015). <em>SDG 13: Climate Action.</em> Available at: https://sdgs.un.org/goals/goal13</li>
-            <li>MDN Web Docs (2024). <em>ARIA live regions.</em> Mozilla. Available at: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/ARIA_Live_Regions</li>
-            <li>University of Westminster (2025/26). <em>4COSC011W Web Design and Development — Coursework Brief.</em> Module materials.</li>
+            <li>International Energy Agency (2024). <em>Renewables 2023 — Analysis and Forecast to 2028.</em> IEA.
+                Available at: https://www.iea.org/reports/renewables-2023</li>
+            <li>IRENA (2023). <em>Renewable Power Generation Costs in 2022.</em> International Renewable Energy Agency.
+                Available at: https://www.irena.org/Publications/2023/Aug/Renewable-Power-Generation-Costs-in-2022</li>
+            <li>United Nations (2015). <em>SDG 13: Climate Action.</em> Available at: https://sdgs.un.org/goals/goal13
+            </li>
+            <li>MDN Web Docs (2024). <em>ARIA live regions.</em> Mozilla. Available at:
+                https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/ARIA_Live_Regions</li>
+            <li>University of Westminster (2025/26). <em>4COSC011W Web Design and Development — Coursework Brief.</em>
+                Module materials.</li>
         </ul>
     </section>
 
     <a href="#top" id="go-top">&#8679; Top</a>
 
     <footer>
-        <p>danis | Page Editor — Swornim</p>
+        <p>Page Editor — Swornim</p>
         <p><a href="validation_swornim.html">Validation Page</a> | <a href="home.html">Home</a></p>
     </footer>
 </body>
+
 </html>
