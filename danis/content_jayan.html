@@ -4,48 +4,229 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sustainable Student Living | </title>
+    <title>Sustainable Student Living | Climate Action</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
     <style>
-        #go-top {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background-color: #1a6b3c;
+        /* ---- Article header ---- */
+        .article-header {
+            background: #0d1f10;
+            padding: 72px 60px 64px;
+        }
+
+        .article-meta {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #c8f135;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .article-meta span {
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        .article-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.4rem, 5vw, 4.2rem);
+            font-weight: 900;
             color: #fff;
-            padding: 10px 16px;
-            border-radius: 4px;
-            text-decoration: none;
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            max-width: 760px;
+            margin-bottom: 28px;
         }
 
-        #go-top:hover {
-            background-color: #145c32;
+        .article-header h1 em {
+            font-style: italic;
+            color: #c8f135;
         }
 
-        .internal-nav {
-            background: #e8f5ee;
-            padding: 16px;
-            border-radius: 6px;
+        .article-intro {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.05rem;
+            font-weight: 300;
+            line-height: 1.75;
+            max-width: 600px;
+        }
+
+        /* ---- Layout ---- */
+        .article-layout {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 0;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 64px 60px;
+            align-items: start;
+        }
+
+        /* ---- Article body ---- */
+        .article-body {
+            padding-left: 56px;
+            border-left: 1px solid #e5e0d8;
+            min-width: 0;
+        }
+
+        .article-section {
+            margin-bottom: 72px;
+            padding-bottom: 72px;
+            border-bottom: 1px solid #e5e0d8;
+        }
+
+        .article-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .section-number {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.68rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #1a6b3c;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .article-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #0d1f10;
+            line-height: 1.2;
             margin-bottom: 20px;
+            letter-spacing: -0.01em;
         }
 
-        .internal-nav ul {
-            padding-left: 20px;
+        .article-section p {
+            font-size: 1rem;
+            line-height: 1.85;
+            color: #3d3d3d;
+            margin-bottom: 18px;
+            font-weight: 300;
         }
 
+        .article-section p:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .article-section a {
+            color: #1a6b3c;
+            text-underline-offset: 3px;
+        }
+
+        /* ---- Pull quote ---- */
+        .pull-quote {
+            border-left: 3px solid #c8f135;
+            margin: 32px 0;
+            padding: 16px 24px;
+            background: #f0ece4;
+        }
+
+        .pull-quote p {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #0d1f10;
+            line-height: 1.5;
+            margin: 0;
+            font-weight: 700;
+        }
+
+        /* ---- Stat callout ---- */
+        .stat-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin: 32px 0;
+        }
+
+        .stat-box {
+            background: #0d1f10;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .stat-box .stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            font-weight: 900;
+            color: #c8f135;
+            display: block;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .stat-box .stat-label {
+            font-size: 0.78rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.55);
+        }
+
+        /* ---- Images ---- */
         .content-img {
             width: 100%;
-            max-width: 500px;
-            border-radius: 6px;
-            margin: 16px 0;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            max-width: 100%;
+            border-radius: 0;
+            margin: 28px 0;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+            display: block;
+        }
+
+        .img-caption {
+            font-size: 0.78rem;
+            color: #888;
+            margin-top: -20px;
+            margin-bottom: 28px;
+            font-style: italic;
+            letter-spacing: 0.02em;
+        }
+
+        /* ---- Responsive ---- */
+        @media (max-width: 760px) {
+            .article-layout {
+                grid-template-columns: 1fr;
+                padding: 40px 24px;
+            }
+
+            .internal-nav {
+                position: static;
+                margin-bottom: 40px;
+                border-bottom: 1px solid #e5e0d8;
+                padding-bottom: 32px;
+            }
+
+            .article-body {
+                padding-left: 0;
+                border-left: none;
+            }
+
+            .article-header {
+                padding: 48px 24px;
+            }
+
+            .stat-row {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 
 <body id="top">
+
     <header>
-        <a href="home.html" class="logo"> | SDG</a>
+        <a href="home.html" class="logo">Climate Action</a>
         <nav>
             <ul>
                 <li><a href="home.html">Home</a></li>
@@ -58,83 +239,176 @@
             </ul>
         </nav>
     </header>
+
+    <div class="article-header">
+        <p class="article-meta">SDG 13: Climate Action <span>|</span> Written by Jayan</p>
+        <h1>Sustainable<br><em>Student Living</em></h1>
+        <p class="article-intro">
+            From your plate to your commute — practical, evidence-based steps students can take
+            today to cut their carbon footprint, and how to push for bigger change on campus.
+        </p>
+    </div>
+
     <main>
-        <h1>Sustainable Student Living</h1>
-        <nav class="internal-nav" aria-label="Page sections">
-            <p><strong>Contents:</strong></p>
-            <ul>
-                <li><a href="#section1">The Student Carbon Footprint</a></li>
-                <li><a href="#section2">Food: The Biggest Lever</a></li>
-                <li><a href="#section3">Travel and Getting Around</a></li>
-                <li><a href="#section4">Making Your Campus Greener</a></li>
-            </ul>
-        </nav>
+        <div class="article-layout">
 
-        <section id="section1">
-            <h2>The Student Carbon Footprint</h2>
-            <p>The average UK student produces around 3–5 tonnes of CO2 equivalent per year, not counting flights. That
-                is lower than the UK average of about 10 tonnes, but student lifestyles are concentrated in cities,
-                universities, and shared housing — places where collective behaviour changes can spread quickly.</p>
-            <p>University campuses are also unusual in that they are one of the few places where young people have
-                genuine leverage over institutional decisions. Student unions, sustainability committees, and direct
-                action have all successfully pushed universities to change procurement policies, food contracts, and
-                energy suppliers. That is worth knowing.</p>
-            <img class="content-img" src="images/Infographic of carbon footprint.jpg"
-                alt="Infographic showing the main sources of a student's carbon footprint — food, travel, energy, and consumer goods">
-        </section>
+            <!-- Sidebar nav -->
+            <nav class="internal-nav" aria-label="Page sections">
+                <p>Contents</p>
+                <ul>
+                    <li><a href="#section1">01: The Student Footprint</a></li>
+                    <li><a href="#section2">02: Food: The Biggest Lever</a></li>
+                    <li><a href="#section3">03: Travel &amp; Getting Around</a></li>
+                    <li><a href="#section4">04: Making Campus Greener</a></li>
+                </ul>
+            </nav>
 
-        <section id="section2">
-            <h2>Food: The Biggest Lever</h2>
-            <p>Food is responsible for around 25–30% of global greenhouse gas emissions. Within that, meat and dairy are
-                by far the largest contributors. A beef burger produces about 2.5 kg of CO2 equivalent. A veggie burger
-                produces about 0.16 kg. That is not a small difference.</p>
-            <p>You do not need to go fully vegan to make a meaningful change. Research from Oxford University found that
-                people who eat meat once a week or less have roughly half the dietary carbon footprint of daily
-                meat-eaters. Eating less meat, particularly beef and lamb, is one of the single most impactful personal
-                climate actions available.</p>
-            <p>Practically, this means: choose the vegetarian option at the canteen more often, cook more meals from
-                scratch using pulses and vegetables, and when you do buy meat, buy less and make it count.</p>
-            <img class="content-img" src="images/Vegetables and legumes on a surface.jpg"
-                alt="A colourful spread of vegetables, legumes, and grains on a wooden kitchen surface">
-        </section>
+            <!-- Article content -->
+            <div class="article-body">
 
-        <section id="section3">
-            <h2>Travel and Getting Around</h2>
-            <p>For most students, the biggest single-trip carbon cost is flying home or on holiday. A return flight from
-                London to New York produces around 1.7 tonnes of CO2 equivalent — roughly a third of a student's entire
-                annual footprint in one trip. If you can take the train for European travel, the carbon saving is
-                enormous: London to Paris by Eurostar produces about 95% less CO2 than flying.</p>
-            <p>Day to day, the choice is simpler. Cycling is zero-carbon. Public transport produces a fraction of the
-                emissions of a car. If you drive, carpooling halves your per-person footprint immediately. Many
-                universities have cycling loan schemes, discounted bus passes, and electric vehicle charging — worth
-                finding out what yours offers.</p>
-            <img class="content-img" src="images/Students cycling on a campus path.jpg"
-                alt="Students cycling on a tree-lined university campus path">
-        </section>
+                <div class="article-section" id="section1">
+                    <span class="section-number">01</span>
+                    <h2>The Student Carbon Footprint</h2>
+                    <p>
+                        The average UK student produces around 3–5 tonnes of CO2 equivalent per year, not counting
+                        flights. That is lower than the UK average of about 10 tonnes, but student lifestyles are
+                        concentrated in cities, universities, and shared housing — places where collective behaviour
+                        changes can spread quickly.
+                    </p>
+                    <p>
+                        University campuses are also unusual in that they are one of the few places where young people
+                        have genuine leverage over institutional decisions. Student unions, sustainability committees,
+                        and direct action have all successfully pushed universities to change procurement policies,
+                        food contracts, and energy suppliers. That is worth knowing.
+                    </p>
 
-        <section id="section4">
-            <h2>Making Your Campus Greener</h2>
-            <p>Universities are large institutions with large footprints. The University of Westminster, for example,
-                has committed to becoming carbon neutral. Student pressure is part of what drives those commitments —
-                and what holds institutions to them.</p>
-            <p>Practical things you can push for: better recycling infrastructure in accommodation, more vegetarian and
-                vegan options in catering, renewable energy contracts, and divesting the university's endowment from
-                fossil fuel companies. These are all things students at UK universities have already won in the past
-                decade.</p>
-            <p>Start small if needed — raise it at your student union, sign an existing campaign, or just talk to your
-                course rep. The gap between "I care about this" and "I did something about it" is smaller than it feels.
-            </p>
-            <img class="content-img" src="images/Students at a climate noticeboard on campus.jpg"
-                alt="Students gathered around a notice board covered in climate action posters on a university campus">
-        </section>
+                    <div class="stat-row">
+                        <div class="stat-box">
+                            <span class="stat-num">3–5t</span>
+                            <span class="stat-label">CO2e per year, avg. UK student</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-num">10t</span>
+                            <span class="stat-label">CO2e per year, UK average</span>
+                        </div>
+                    </div>
+
+                    <img class="content-img" src="images/Infographic of carbon footprint.jpg"
+                        alt="Infographic showing the main sources of a student's carbon footprint — food, travel, energy, and consumer goods">
+                    <p class="img-caption">Food, travel, energy, and consumer goods make up most of the student carbon footprint — each area offers real room to cut.</p>
+                </div>
+
+                <div class="article-section" id="section2">
+                    <span class="section-number">02</span>
+                    <h2>Food: The Biggest Lever</h2>
+                    <p>
+                        Food is responsible for around 25–30% of global greenhouse gas emissions. Within that, meat
+                        and dairy are by far the largest contributors. A beef burger produces about 2.5 kg of CO2
+                        equivalent. A veggie burger produces about 0.16 kg. That is not a small difference.
+                    </p>
+                    <p>
+                        You do not need to go fully vegan to make a meaningful change. Research from Oxford University
+                        found that people who eat meat once a week or less have roughly half the dietary carbon
+                        footprint of daily meat-eaters. Eating less meat, particularly beef and lamb, is one of the
+                        single most impactful personal climate actions available.
+                    </p>
+
+                    <div class="pull-quote">
+                        <p>
+                            "People who eat meat once a week or less have roughly half the dietary carbon footprint of
+                            daily meat-eaters."
+                        </p>
+                    </div>
+
+                    <p>
+                        Practically, this means: choose the vegetarian option at the canteen more often, cook more
+                        meals from scratch using pulses and vegetables, and when you do buy meat, buy less and make
+                        it count.
+                    </p>
+                    <img class="content-img" src="images/Vegetables and legumes on a surface.jpg"
+                        alt="A colourful spread of vegetables, legumes, and grains on a wooden kitchen surface">
+                    <p class="img-caption">Plant-based staples — legumes, grains, and seasonal vegetables — deliver significant carbon savings compared to meat-heavy meals.</p>
+                </div>
+
+                <div class="article-section" id="section3">
+                    <span class="section-number">03</span>
+                    <h2>Travel and Getting Around</h2>
+                    <p>
+                        For most students, the biggest single-trip carbon cost is flying home or on holiday. A return
+                        flight from London to New York produces around 1.7 tonnes of CO2 equivalent — roughly a third
+                        of a student's entire annual footprint in one trip. If you can take the train for European
+                        travel, the carbon saving is enormous: London to Paris by Eurostar produces about 95% less
+                        CO2 than flying.
+                    </p>
+                    <p>
+                        Day to day, the choice is simpler. Cycling is zero-carbon. Public transport produces a
+                        fraction of the emissions of a car. If you drive, carpooling halves your per-person footprint
+                        immediately. Many universities have cycling loan schemes, discounted bus passes, and electric
+                        vehicle charging — worth finding out what yours offers.
+                    </p>
+
+                    <div class="stat-row">
+                        <div class="stat-box">
+                            <span class="stat-num">−95%</span>
+                            <span class="stat-label">CO2 saving: train vs. flight, London–Paris</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-num">0 kg</span>
+                            <span class="stat-label">Carbon emissions from cycling</span>
+                        </div>
+                    </div>
+
+                    <img class="content-img" src="images/Students cycling on a campus path.jpg"
+                        alt="Students cycling on a tree-lined university campus path">
+                    <p class="img-caption">Cycling to campus produces zero direct emissions and is often faster than the bus in central London.</p>
+                </div>
+
+                <div class="article-section" id="section4">
+                    <span class="section-number">04</span>
+                    <h2>Making Your Campus Greener</h2>
+                    <p>
+                        Universities are large institutions with large footprints. The University of Westminster, for
+                        example, has committed to becoming carbon neutral. Student pressure is part of what drives
+                        those commitments — and what holds institutions to them.
+                    </p>
+                    <p>
+                        Practical things you can push for: better recycling infrastructure in accommodation, more
+                        vegetarian and vegan options in catering, renewable energy contracts, and divesting the
+                        university's endowment from fossil fuel companies. These are all things students at UK
+                        universities have already won in the past decade.
+                    </p>
+
+                    <div class="pull-quote">
+                        <p>
+                            "The gap between 'I care about this' and 'I did something about it' is smaller than it feels."
+                        </p>
+                    </div>
+
+                    <p>
+                        Start small if needed — raise it at your student union, sign an existing campaign, or just
+                        talk to your course rep. Collective student action has a track record of success on campuses
+                        exactly like yours.
+                    </p>
+                    <img class="content-img" src="images/Students at a climate noticeboard on campus.jpg"
+                        alt="Students gathered around a notice board covered in climate action posters on a university campus">
+                    <p class="img-caption">Student-led campaigns on UK campuses have successfully changed energy contracts, catering menus, and investment policies.</p>
+                </div>
+
+            </div><!-- /.article-body -->
+        </div><!-- /.article-layout -->
     </main>
+
     <a href="#top" id="go-top">&#8679; Top</a>
+
     <footer>
-        <p>Web Design &amp; Development Coursework 2025/26</p>
-        <p><a href="pageEditor_jayan.html">Page Editor - Jayan</a> | <a href="validation_jayan.html">Validation</a> | <a
-                href="#">Accessibility</a></p>
-        <p>Student: Jayan | Role: Content Page</p>
+        <p>Web Design &amp; Development Coursework 2025/26 &nbsp;|&nbsp; Student: Jayan</p>
+        <p>
+            <a href="pageEditor_jayan.html">Page Editor</a> &nbsp;|&nbsp;
+            <a href="validation_jayan.html">Validation</a> &nbsp;|&nbsp;
+            <a href="home.html">Home</a>
+        </p>
     </footer>
+
 </body>
 
 </html>

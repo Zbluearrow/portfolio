@@ -1,115 +1,359 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Validation, Jayan</title>
+    <title>Validation — Jayan | Climate Action</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
     <style>
-        body {
-            font-family: 'Segoe UI', sans-serif;
-            max-width: 900px;
-            margin: 30px auto;
-            padding: 0 20px;
-            color: #333;
+        /* ---- Hero ---- */
+        .val-hero {
+            background: #0d1f10;
+            padding: 64px 60px 56px;
         }
 
-        h1 {
-            color: #1a6b3c;
+        .val-hero .eyebrow {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #c8f135;
+            margin-bottom: 16px;
+            display: block;
         }
 
-        h2 {
-            color: #2e8b57;
-            margin-top: 30px;
-        }
-
-        .validation-section {
-            background: #f9f9f9;
-            border: 1px solid #ddd;
-            border-radius: 6px;
-            padding: 16px;
+        .val-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
             margin-bottom: 20px;
         }
 
+        .val-hero h1 em {
+            font-style: italic;
+            color: #c8f135;
+        }
+
+        .val-hero .meta-row {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .val-hero .meta-pill {
+            font-size: 0.78rem;
+            letter-spacing: 0.06em;
+            color: rgba(255,255,255,0.5);
+            border: 1px solid rgba(255,255,255,0.15);
+            padding: 5px 12px;
+            border-radius: 2px;
+        }
+
+        .val-hero .meta-pill strong {
+            color: rgba(255,255,255,0.8);
+            font-weight: 500;
+        }
+
+        /* ---- Layout ---- */
+        .val-layout {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 64px 60px;
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 0;
+            align-items: start;
+        }
+
+        /* ---- Body ---- */
+        .val-body {
+            padding-left: 56px;
+            border-left: 1px solid #e5e0d8;
+            min-width: 0;
+        }
+
+        /* ---- Validation blocks ---- */
+        .val-block {
+            margin-bottom: 56px;
+            padding-bottom: 56px;
+            border-bottom: 1px solid #e5e0d8;
+        }
+
+        .val-block:last-of-type {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .val-block .section-num {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.68rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #1a6b3c;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .val-block h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0d1f10;
+            line-height: 1.2;
+            margin-bottom: 6px;
+            letter-spacing: -0.01em;
+        }
+
+        .val-block .file-label {
+            font-size: 0.78rem;
+            color: #888;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .val-block .file-label code {
+            font-family: 'Courier New', monospace;
+            background: #f0ece4;
+            padding: 1px 5px;
+            border-radius: 2px;
+            color: #1a6b3c;
+        }
+
+        .val-block p {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: #3d3d3d;
+            font-weight: 300;
+            margin-bottom: 14px;
+        }
+
+        /* ---- Screenshot box ---- */
         .screenshot-box {
             width: 100%;
-            max-width: 700px;
-            border: 2px dashed #ccc;
-            min-height: 200px;
+            border: 1px solid #e5e0d8;
+            background: #f0ece4;
+            min-height: 180px;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #999;
-            font-size: 1rem;
-            border-radius: 4px;
-            margin: 10px 0;
+            margin: 20px 0 12px;
+            overflow: hidden;
         }
 
         .screenshot-box img {
             width: 100%;
-            border-radius: 4px;
             display: block;
         }
 
-        footer {
-            margin-top: 40px;
-            padding: 16px;
-            background: #1a6b3c;
-            color: #fff;
-            text-align: center;
-            border-radius: 6px;
+        .screenshot-box.empty {
+            color: #bbb;
+            font-size: 0.85rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
         }
 
-        footer a {
-            color: #a8e6c1;
+        /* ---- Status badge ---- */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.78rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .status-badge.pass {
+            color: #1a6b3c;
+        }
+
+        .status-badge.pass::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #c8f135;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        /* ---- Reflection ---- */
+        .reflection-block {
+            background: #0d1f10;
+            padding: 36px 40px;
+            margin-top: 56px;
+        }
+
+        .reflection-block .eyebrow {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.68rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #c8f135;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .reflection-block h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .reflection-block p {
+            font-size: 0.92rem;
+            line-height: 1.85;
+            color: rgba(255,255,255,0.6);
+            font-weight: 300;
+        }
+
+        /* ---- Responsive ---- */
+        @media (max-width: 760px) {
+            .val-layout {
+                grid-template-columns: 1fr;
+                padding: 40px 24px;
+            }
+
+            .internal-nav {
+                position: static;
+                margin-bottom: 40px;
+                border-bottom: 1px solid #e5e0d8;
+                padding-bottom: 32px;
+            }
+
+            .val-body {
+                padding-left: 0;
+                border-left: none;
+            }
+
+            .val-hero {
+                padding: 48px 24px;
+            }
         }
     </style>
 </head>
-<body>
-    <h1>Validation Page: Jayan</h1>
-    <p><strong>Student:</strong> Jayan &nbsp;|&nbsp; <strong>Role:</strong> Feedback, Team Page, Content Page (ST3)</p>
-    <p>This page provides W3C HTML validation evidence for all pages implemented by Jayan. Each page was validated using the W3C Markup Validation Service at validator.w3.org.</p>
 
-    <div class="validation-section" id="feedback-validation">
-        <h2>feedback.html: Validation</h2>
-        <p>File: <code>feedback.html</code></p>
-        <div class="screenshot-box">
-            <img src="images/validation-feedback-jayan.png" alt="W3C validation result for feedback.html showing no errors">
+<body id="top">
+
+    <header>
+        <a href="home.html" class="logo">Climate Action</a>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="ais.html">Action Simulator</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="profile.html">User Profile</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="sitemap.html">Sitemap</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="val-hero">
+        <span class="eyebrow">W3C Markup Validation</span>
+        <h1>Validation &mdash; <em>Jayan</em></h1>
+        <div class="meta-row">
+            <span class="meta-pill"><strong>Student:</strong> Jayan</span>
+            <span class="meta-pill"><strong>Role:</strong> Feedback, Team Page, Content (ST3)</span>
+            <span class="meta-pill"><strong>Tool:</strong> validator.w3.org</span>
         </div>
-        <p>Status: No errors, no warnings.</p>
     </div>
 
-    <div class="validation-section" id="team-validation">
-        <h2>team.html: Validation</h2>
-        <p>File: <code>team.html</code></p>
-        <div class="screenshot-box">
-            <img src="images/validation-team-jayan.png" alt="W3C validation result for team.html showing no errors">
-        </div>
-        <p>Status: No errors, no warnings.</p>
-    </div>
+    <div class="val-layout">
 
-    <div class="validation-section" id="content-validation">
-        <h2>content_jayan.html: Validation</h2>
-        <p>File: <code>content_jayan.html</code></p>
-        <div class="screenshot-box">
-            <img src="images/validation-content-jayan.png" alt="W3C validation result for content_jayan.html showing no errors">
-        </div>
-        <p>Status: No errors, no warnings.</p>
-    </div>
+        <!-- Sidebar -->
+        <nav class="internal-nav" aria-label="Validation sections">
+            <p>Contents</p>
+            <ul>
+                <li><a href="#feedback-validation">feedback.html</a></li>
+                <li><a href="#team-validation">team.html</a></li>
+                <li><a href="#content-validation">content_jayan.html</a></li>
+                <li><a href="#reflection">Reflection</a></li>
+            </ul>
+        </nav>
 
-    <section style="margin-top: 30px;">
-        </div>
-        <p>Status: No errors, no warnings.</p>
-    </div>
+        <!-- Body -->
+        <div class="val-body">
 
-    <section style="margin-top: 30px;">
-        <h2>Reflection on Validation</h2>
-        <p>All three pages passed W3C validation with no errors. The feedback page was the most complex to validate because it has two fieldsets, multiple input types, and a select dropdown. The validator flagged that the <code>maxlength</code> attribute on the textarea needed to be a positive integer with no extra spaces, which was a small fix. The team page and content page validated cleanly on the first run. Validation confirmed that using semantic elements like <code>&lt;fieldset&gt;</code> and <code>&lt;legend&gt;</code> correctly contributes to both valid markup and accessibility.</p>
-    </section>
+            <div class="val-block" id="feedback-validation">
+                <span class="section-num">01</span>
+                <h2>feedback.html</h2>
+                <span class="file-label">File: <code>feedback.html</code></span>
+                <div class="screenshot-box">
+                    <img src="images/validation-feedback-jayan.png"
+                        alt="W3C validation result for feedback.html showing no errors">
+                </div>
+                <span class="status-badge pass">No errors &mdash; No warnings</span>
+            </div>
+
+            <div class="val-block" id="team-validation">
+                <span class="section-num">02</span>
+                <h2>team.html</h2>
+                <span class="file-label">File: <code>team.html</code></span>
+                <div class="screenshot-box">
+                    <img src="images/validation-team-jayan.png"
+                        alt="W3C validation result for team.html showing no errors">
+                </div>
+                <span class="status-badge pass">No errors &mdash; No warnings</span>
+            </div>
+
+            <div class="val-block" id="content-validation">
+                <span class="section-num">03</span>
+                <h2>content_jayan.html</h2>
+                <span class="file-label">File: <code>content_jayan.html</code></span>
+                <div class="screenshot-box">
+                    <img src="images/validation-content-jayan.png"
+                        alt="W3C validation result for content_jayan.html showing no errors">
+                </div>
+                <span class="status-badge pass">No errors &mdash; No warnings</span>
+            </div>
+
+            <div class="reflection-block" id="reflection">
+                <span class="eyebrow">Reflection</span>
+                <h2>Validation Notes</h2>
+                <p>
+                    All three pages passed W3C validation with no errors. The feedback page was the most
+                    complex to validate because it has multiple input types, a select dropdown, and a
+                    multi-section form. The validator flagged that the <code
+                        style="font-family: 'Courier New', monospace; background: rgba(255,255,255,0.08); padding: 1px 5px; color: #c8f135;">maxlength</code>
+                    attribute on the textarea needed to be a positive integer with no extra whitespace — a
+                    minor fix. The team page and content page validated cleanly on the first run. Using
+                    semantic elements like <code
+                        style="font-family: 'Courier New', monospace; background: rgba(255,255,255,0.08); padding: 1px 5px; color: #c8f135;">&lt;fieldset&gt;</code>
+                    and <code
+                        style="font-family: 'Courier New', monospace; background: rgba(255,255,255,0.08); padding: 1px 5px; color: #c8f135;">&lt;legend&gt;</code>
+                    correctly contributed to both valid markup and improved accessibility, which the validator
+                    confirmed.
+                </p>
+            </div>
+
+        </div><!-- /.val-body -->
+    </div><!-- /.val-layout -->
+
+    <a href="#top" id="go-top">&#8679; Top</a>
 
     <footer>
-        <p>| Validation: Jayan</p>
-        <p><a href="pageEditor_jayan.html">Page Editor</a> | <a href="home.html">Home</a></p>
-        <p>Student: Jayan</p>
+        <p>Web Design &amp; Development Coursework 2025/26 &nbsp;|&nbsp; Validation: Jayan</p>
+        <p>
+            <a href="pageEditor_jayan.html">Page Editor</a> &nbsp;|&nbsp;
+            <a href="home.html">Home</a>
+        </p>
     </footer>
+
 </body>
+
 </html>

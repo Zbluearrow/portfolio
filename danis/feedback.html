@@ -4,14 +4,447 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Feedback &amp;</title>
+    <title>Feedback &amp; Programme Directory | Climate Action</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ---- Page hero ---- */
+        .page-hero {
+            background: #0d1f10;
+            padding: 72px 60px 64px;
+        }
+
+        .page-hero .eyebrow {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #c8f135;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .page-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.08;
+            letter-spacing: -0.02em;
+            max-width: 680px;
+            margin-bottom: 24px;
+        }
+
+        .page-hero h1 em {
+            font-style: italic;
+            color: #c8f135;
+        }
+
+        .page-hero p {
+            color: rgba(255,255,255,0.55);
+            font-size: 1rem;
+            font-weight: 300;
+            line-height: 1.75;
+            max-width: 540px;
+        }
+
+        /* ---- Main layout ---- */
+        .feedback-layout {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 64px 60px;
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 80px;
+            align-items: start;
+        }
+
+        /* ---- Section titles ---- */
+        .section-eyebrow {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.68rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #1a6b3c;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #0d1f10;
+            line-height: 1.2;
+            margin-bottom: 28px;
+            letter-spacing: -0.01em;
+        }
+
+        /* ---- Sort bar ---- */
+        .sort-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .sort-bar label {
+            font-size: 0.78rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #888;
+        }
+
+        .sort-bar select {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.85rem;
+            border: 1px solid #e5e0d8;
+            background: #fff;
+            padding: 8px 12px;
+            color: #0d1f10;
+            cursor: pointer;
+            border-radius: 2px;
+        }
+
+        .sort-bar select:focus {
+            outline: 2px solid #c8f135;
+            outline-offset: 1px;
+        }
+
+        /* ---- Programme cards scroll ---- */
+        .programme-scroll {
+            max-height: 480px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            background: #e5e0d8;
+            border: 1px solid #e5e0d8;
+            scrollbar-width: thin;
+            scrollbar-color: #c8f135 #f0ece4;
+        }
+
+        .programme-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .programme-scroll::-webkit-scrollbar-track {
+            background: #f0ece4;
+        }
+
+        .programme-scroll::-webkit-scrollbar-thumb {
+            background: #c8f135;
+        }
+
+        /* ---- Programme card ---- */
+        .prog-card {
+            background: #fff;
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 0;
+            transition: background 0.2s;
+        }
+
+        .prog-card:hover {
+            background: #f7f4ee;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .prog-card img {
+            width: 120px;
+            height: 100%;
+            min-height: 110px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .prog-card-body {
+            padding: 20px 22px;
+        }
+
+        .prog-card-body h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0d1f10;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .prog-card-body p {
+            font-size: 0.82rem;
+            line-height: 1.65;
+            color: #555;
+            margin-bottom: 14px;
+            font-weight: 300;
+        }
+
+        .prog-card-body .btn {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.72rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            background: #0d1f10;
+            color: #c8f135;
+            border: none;
+            padding: 8px 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+            border-radius: 2px;
+        }
+
+        .prog-card-body .btn:hover {
+            background: #1a6b3c;
+        }
+
+        /* ---- Reviews ---- */
+        .reviews-section {
+            margin-top: 60px;
+        }
+
+        .rating-summary {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .rating-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: #0d1f10;
+            line-height: 1;
+        }
+
+        .rating-label {
+            font-size: 0.82rem;
+            color: #888;
+        }
+
+        .rating-label strong {
+            color: #1a6b3c;
+            font-weight: 500;
+        }
+
+        .review-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .review-card {
+            background: #fff;
+            border: 1px solid #e5e0d8;
+            padding: 24px 28px;
+            position: relative;
+        }
+
+        .review-card::before {
+            content: '\201C';
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: #c8f135;
+            line-height: 0;
+            position: absolute;
+            top: 32px;
+            left: 22px;
+            opacity: 0.6;
+        }
+
+        .review-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0d1f10;
+            margin-bottom: 10px;
+            padding-left: 24px;
+        }
+
+        .review-card p {
+            font-size: 0.88rem;
+            line-height: 1.7;
+            color: #555;
+            font-weight: 300;
+            padding-left: 24px;
+        }
+
+        .review-card p:last-child {
+            margin-top: 14px;
+            font-size: 0.75rem;
+            letter-spacing: 0.04em;
+            color: #999;
+        }
+
+        .review-card a {
+            color: #1a6b3c;
+        }
+
+        .review-score {
+            display: inline-block;
+            background: #0d1f10;
+            color: #c8f135;
+            font-size: 0.7rem;
+            font-family: 'DM Sans', sans-serif;
+            letter-spacing: 0.08em;
+            padding: 3px 8px;
+            margin-left: 4px;
+        }
+
+        /* ---- Feedback form sidebar ---- */
+        .form-sidebar {
+            position: sticky;
+            top: 88px;
+        }
+
+        .form-box {
+            background: #0d1f10;
+            padding: 40px 36px;
+        }
+
+        .form-box .section-eyebrow {
+            color: #c8f135;
+            margin-bottom: 8px;
+        }
+
+        .form-box .section-title {
+            color: #fff;
+            font-size: 1.4rem;
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.45);
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 2px;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255,255,255,0.25);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #c8f135;
+        }
+
+        .form-group select option {
+            background: #0d1f10;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .char-note {
+            font-size: 0.72rem;
+            color: rgba(255,255,255,0.3);
+            margin-top: 4px;
+            text-align: right;
+        }
+
+        .form-divider {
+            border: none;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin: 24px 0;
+        }
+
+        .form-legend {
+            font-size: 0.68rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: rgba(200, 241, 53, 0.5);
+            margin-bottom: 18px;
+            display: block;
+        }
+
+        #form-errors {
+            color: #ff6b6b;
+            font-size: 0.82rem;
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        #form-success {
+            color: #c8f135;
+            font-size: 0.88rem;
+            margin-bottom: 12px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.82rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-weight: 500;
+            background: #c8f135;
+            color: #0d1f10;
+            border: none;
+            padding: 14px;
+            cursor: pointer;
+            border-radius: 2px;
+            transition: background 0.2s, transform 0.15s;
+        }
+
+        .submit-btn:hover {
+            background: #d4f55a;
+            transform: translateY(-1px);
+        }
+
+        /* ---- Responsive ---- */
+        @media (max-width: 900px) {
+            .feedback-layout {
+                grid-template-columns: 1fr;
+                padding: 40px 24px;
+                gap: 48px;
+            }
+
+            .form-sidebar {
+                position: static;
+            }
+
+            .page-hero {
+                padding: 48px 24px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
     <header>
-        <a href="home.html" class="logo"> SDG</a>
+        <a href="home.html" class="logo">Climate Action</a>
         <nav>
             <ul>
                 <li><a href="home.html">Home</a></li>
@@ -25,148 +458,201 @@
         </nav>
     </header>
 
+    <div class="page-hero">
+        <span class="eyebrow">SDG 13: Climate Action</span>
+        <h1>Programme Directory<br>&amp; <em>Feedback</em></h1>
+        <p>Explore student-led climate programmes, read what others have said,
+            and share your own experience.</p>
+    </div>
+
     <main>
-        <h1>Feedback &amp; Program Directory</h1>
+        <div class="feedback-layout">
 
-        <!-- Scrollable Programme Cards Section -->
-        <section>
-            <h2>Programmes &amp; Opportunities</h2>
-            <label for="sort-filter">Sort by:</label>
-            <select id="sort-filter">
-                <option>Most Popular</option>
-                <option>Nearest</option>
-                <option>Student-friendly</option>
-            </select>
+            <!-- Left column: programmes + reviews -->
+            <div class="main-col">
 
-            <div style="max-height: 400px; overflow-y: auto; margin-top: 16px;">
-                <!-- Card 1 -->
-                <div class="card">
-                    <img src="images/Students tending campus garden.jpg" alt="Students tending a campus garden">
-                    <h3>Green Campus Initiative</h3>
-                    <p>A student-led programme at the University of Westminster that organises monthly litter picks,
-                        campus tree planting, and pushes for energy audits of university buildings. No experience needed
-                        — just show up.</p>
-                    <button class="btn">Learn More</button>
+                <!-- Programme directory -->
+                <section>
+                    <span class="section-eyebrow">Browse</span>
+                    <h2 class="section-title">Programmes &amp; Opportunities</h2>
+
+                    <div class="sort-bar">
+                        <label for="sort-filter">Sort by:</label>
+                        <select id="sort-filter">
+                            <option>Most Popular</option>
+                            <option>Nearest</option>
+                            <option>Student-friendly</option>
+                        </select>
+                    </div>
+
+                    <div class="programme-scroll">
+                        <div class="prog-card">
+                            <img src="images/Students tending campus garden.jpg" alt="Students tending a campus garden">
+                            <div class="prog-card-body">
+                                <h3>Green Campus Initiative</h3>
+                                <p>A student-led programme at the University of Westminster that organises monthly
+                                    litter picks, campus tree planting, and pushes for energy audits of university
+                                    buildings. No experience needed — just show up.</p>
+                                <button class="btn">Learn More</button>
+                            </div>
+                        </div>
+
+                        <div class="prog-card">
+                            <img src="images/Fixing a bicycle.jpg" alt="Two people fixing a bicycle together">
+                            <div class="prog-card-body">
+                                <h3>Community Repair Café</h3>
+                                <p>A free local drop-in where volunteers help you fix broken electronics, clothing,
+                                    and household items rather than throwing them away. Runs every second Saturday
+                                    in Marylebone. Fixing one item saves an average of 2.3 kg of CO2.</p>
+                                <button class="btn">Get Involved</button>
+                            </div>
+                        </div>
+
+                        <div class="prog-card">
+                            <img src="images/Volunteers packing food boxes.jpg"
+                                alt="Volunteers packing food boxes at a community hub">
+                            <div class="prog-card-body">
+                                <h3>Food Waste Redistribution Network</h3>
+                                <p>Connects supermarkets, cafes, and university canteens with food banks and
+                                    community fridges. Volunteers collect and redistribute surplus food every Tuesday
+                                    and Friday evening.</p>
+                                <button class="btn">Join</button>
+                            </div>
+                        </div>
+
+                        <div class="prog-card">
+                            <img src="images/Signing an online petition.jpg"
+                                alt="Person signing an online climate petition">
+                            <div class="prog-card-body">
+                                <h3>Students for Climate Policy</h3>
+                                <p>A national student campaigning group pushing for universities to commit to
+                                    net-zero operations by 2035. They run workshops on how to write to your MP,
+                                    read a budget, and argue with a carbon offset salesperson.</p>
+                                <button class="btn">Learn More</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Reviews -->
+                <section class="reviews-section">
+                    <span class="section-eyebrow">Community</span>
+                    <h2 class="section-title">Ratings &amp; Reviews</h2>
+
+                    <div class="rating-summary">
+                        <span class="rating-num">8.6</span>
+                        <div class="rating-label">
+                            <strong>Excellent</strong><br>
+                            Based on 109 reviews
+                        </div>
+                    </div>
+
+                    <div class="review-list">
+                        <div class="review-card">
+                            <h3>Changed how I think about my commute</h3>
+                            <p>I joined the Green Campus Initiative not really expecting much, but ended up
+                                rethinking how I get to uni every day. Now I cycle three days a week. Sounds small
+                                but it adds up. <a href="#">See more</a></p>
+                            <p>— Marcus T. &nbsp;|&nbsp; 14 Feb 2026 <span class="review-score">9/10</span></p>
+                        </div>
+                        <div class="review-card">
+                            <h3>The Repair Café is genuinely fun</h3>
+                            <p>Brought in a toaster I'd had sitting broken for two years. Took 20 minutes to fix
+                                with a volunteer's help. I stayed for two hours just watching other people fix stuff.
+                                It's a weirdly good Saturday morning. <a href="#">See more</a></p>
+                            <p>— Priya S. &nbsp;|&nbsp; 01 Mar 2026 <span class="review-score">10/10</span></p>
+                        </div>
+                        <div class="review-card">
+                            <h3>Food redistribution — more impactful than I expected</h3>
+                            <p>Did one shift with the Food Waste Redistribution Network. We handled about 40 kg of
+                                food that would have gone to landfill. I didn't know food waste was such a big
+                                climate issue until then. <a href="#">See more</a></p>
+                            <p>— Amara O. &nbsp;|&nbsp; 20 Mar 2026 <span class="review-score">8/10</span></p>
+                        </div>
+                    </div>
+                </section>
+
+            </div><!-- /.main-col -->
+
+            <!-- Right column: form -->
+            <aside class="form-sidebar">
+                <div class="form-box">
+                    <span class="section-eyebrow">Have your say</span>
+                    <h2 class="section-title">Submit Feedback</h2>
+
+                    <form id="feedback-form" novalidate>
+
+                        <span class="form-legend">Personal Details</span>
+
+                        <div class="form-group">
+                            <label for="full-name">Full Name</label>
+                            <input type="text" id="full-name" name="full-name" placeholder="Your full name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="your@email.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Telephone</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+44 ...">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="address">Address</label>
+                            <textarea id="address" name="address" rows="2" placeholder="Your address"></textarea>
+                        </div>
+
+                        <hr class="form-divider">
+                        <span class="form-legend">Feedback Details</span>
+
+                        <div class="form-group">
+                            <label for="programme">Programme</label>
+                            <select id="programme" name="programme">
+                                <option value="">Select a programme</option>
+                                <option>Green Campus Initiative</option>
+                                <option>Community Repair Café</option>
+                                <option>Food Waste Redistribution Network</option>
+                                <option>Students for Climate Policy</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="visit-date">Visit Date</label>
+                            <input type="date" id="visit-date" name="visit-date">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="visit-datetime">Date &amp; Time</label>
+                            <input type="datetime-local" id="visit-datetime" name="visit-datetime">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Comment / Message</label>
+                            <textarea id="message" name="message" rows="4" maxlength="300"
+                                placeholder="Your feedback..."></textarea>
+                            <p class="char-note"><span id="char-count">300</span> characters remaining</p>
+                        </div>
+
+                        <div id="form-errors" role="alert"></div>
+                        <div id="form-success" style="display:none;">Thank you for your feedback!</div>
+
+                        <button type="submit" class="submit-btn">Submit Feedback</button>
+                    </form>
                 </div>
-                <!-- Card 2 -->
-                <div class="card">
-                    <img src="images/Fixing a bicycle.jpg" alt="Two people fixing a bicycle together">
-                    <h3>Community Repair Café</h3>
-                    <p>A free local drop-in where volunteers help you fix broken electronics, clothing, and household
-                        items rather than throwing them away. Runs every second Saturday in Marylebone. Fixing one item
-                        saves an average of 2.3 kg of CO2.</p>
-                    <button class="btn">Get Involved</button>
-                </div>
-                <!-- Card 3 -->
-                <div class="card">
-                    <img src="images/Volunteers packing food boxes.jpg"
-                        alt="Volunteers packing food boxes at a community hub">
-                    <h3>Food Waste Redistribution Network</h3>
-                    <p>Connects supermarkets, cafes, and university canteens with food banks and community fridges.
-                        Volunteers collect and redistribute surplus food every Tuesday and Friday evening. Food waste
-                        accounts for around 8% of global emissions.</p>
-                    <button class="btn">Join</button>
-                </div>
-                <!-- Card 4 -->
-                <div class="card">
-                    <img src="images/Signing an online petition.jpg" alt="Person signing an online climate petition">
-                    <h3>Students for Climate Policy</h3>
-                    <p>A national student campaigning group pushing for universities to commit to net-zero operations by
-                        2035. They run workshops on how to write to your MP, read a budget, and argue with a carbon
-                        offset salesperson.</p>
-                    <button class="btn">Learn More</button>
-                </div>
-            </div>
-        </section>
+            </aside>
 
-        <!-- Ratings & Reviews Section -->
-        <section style="margin-top: 30px;">
-            <h2>Ratings &amp; Reviews</h2>
-            <p><strong>8.6/10 Excellent</strong> — Based on 109 reviews</p>
-
-            <div class="card">
-                <h3>Changed how I think about my commute</h3>
-                <p>I joined the Green Campus Initiative not really expecting much, but ended up rethinking how I get to
-                    uni every day. Now I cycle three days a week. Sounds small but it adds up. <a href="#">See more</a>
-                </p>
-                <p>— Marcus T. | 14 Feb 2026 | Rating: 9/10</p>
-            </div>
-            <div class="card">
-                <h3>The Repair Café is genuinely fun</h3>
-                <p>Brought in a toaster I'd had sitting broken for two years. Took 20 minutes to fix with a volunteer's
-                    help. I stayed for two hours just watching other people fix stuff. It's a weirdly good Saturday
-                    morning. <a href="#">See more</a></p>
-                <p>— Priya S. | 01 Mar 2026 | Rating: 10/10</p>
-            </div>
-            <div class="card">
-                <h3>Food redistribution — more impactful than I expected</h3>
-                <p>Did one shift with the Food Waste Redistribution Network. We handled about 40 kg of food that would
-                    have gone to landfill. I didn't know food waste was such a big climate issue until then. Worth
-                    doing. <a href="#">See more</a></p>
-                <p>— Amara O. | 20 Mar 2026 | Rating: 8/10</p>
-            </div>
-        </section>
-
-        <!-- Feedback Form -->
-        <section style="margin-top: 30px;">
-            <h2>Submit Your Feedback</h2>
-            <form id="feedback-form" novalidate>
-
-                <fieldset>
-                    <legend>Personal Details</legend>
-                    <label for="full-name">Full Name:</label>
-                    <input type="text" id="full-name" name="full-name" placeholder="Your full name"><br><br>
-
-                    <label for="email">Email Address:</label>
-                    <input type="email" id="email" name="email" placeholder="your@email.com"><br><br>
-
-                    <label for="phone">Telephone Number:</label>
-                    <input type="tel" id="phone" name="phone" placeholder="+44 ..."><br><br>
-
-                    <label for="address">Address:</label>
-                    <textarea id="address" name="address" rows="3" placeholder="Your address"></textarea>
-                </fieldset>
-
-                <fieldset style="margin-top: 16px;">
-                    <legend>Feedback Details</legend>
-                    <label for="programme">Programme:</label>
-                    <select id="programme" name="programme">
-                        <option value="">Select a programme</option>
-                        <option>Green Campus Initiative</option>
-                        <option>Community Repair Café</option>
-                        <option>Food Waste Redistribution Network</option>
-                        <option>Students for Climate Policy</option>
-                    </select><br><br>
-
-                    <label for="visit-date">Visit Date:</label>
-                    <input type="date" id="visit-date" name="visit-date"><br><br>
-
-                    <label for="visit-datetime">Date &amp; Time:</label>
-                    <input type="datetime-local" id="visit-datetime" name="visit-datetime"><br><br>
-
-                    <label for="message">Comment/Message:</label>
-                    <textarea id="message" name="message" rows="5" maxlength="300"
-                        placeholder="Your feedback..."></textarea>
-                    <p>Characters remaining: <span id="char-count">300</span></p>
-                </fieldset>
-
-                <div id="form-errors" style="color:red; margin-top:10px;"></div>
-                <div id="form-success" style="color:green; margin-top:10px; display:none;">Thank you for your feedback!
-                </div>
-                <br>
-                <button type="submit">Submit Feedback</button>
-            </form>
-        </section>
+        </div><!-- /.feedback-layout -->
     </main>
 
     <footer>
-        <p>Web Design &amp; Development Coursework 2025/26</p>
+        <p>Web Design &amp; Development Coursework 2025/26 &nbsp;|&nbsp; Student: Jayan</p>
         <p>
-            <a href="pageEditor_jayan.html">Page Editor - Jayan</a> |
-            <a href="validation_jayan.html">Validation</a> |
-            <a href="#">Accessibility</a>
+            <a href="pageEditor_jayan.html">Page Editor</a> &nbsp;|&nbsp;
+            <a href="validation_jayan.html">Validation</a> &nbsp;|&nbsp;
+            <a href="home.html">Home</a>
         </p>
-        <p>Student: Jayan | Role: Feedback &amp; Program Directory</p>
     </footer>
 
     <script src="js/feedback.js"></script>
