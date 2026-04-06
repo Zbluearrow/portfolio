@@ -1,76 +1,343 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clean Energy in Everyday Life</title>
+    <title>Clean Energy in Everyday Life | Climate Action</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
     <style>
-        #go-top { position: fixed; bottom: 30px; right: 30px; background-color: #1a6b3c; color: #fff; padding: 10px 16px; border-radius: 4px; text-decoration: none; }
-        #go-top:hover { background-color: #145c32; }
-        .internal-nav { background: #e8f5ee; padding: 16px; border-radius: 6px; margin-bottom: 20px; }
-        .internal-nav ul { padding-left: 20px; }
-        .content-img { width: 100%; max-width: 500px; border-radius: 6px; margin: 16px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+        /* ---- Article header ---- */
+        .article-header {
+            background: #0d1f10;
+            padding: 72px 60px 64px;
+        }
+
+        .article-meta {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #c8f135;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .article-meta span {
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        .article-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.4rem, 5vw, 4.2rem);
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            max-width: 760px;
+            margin-bottom: 28px;
+        }
+
+        .article-header h1 em {
+            font-style: italic;
+            color: #c8f135;
+        }
+
+        .article-intro {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.05rem;
+            font-weight: 300;
+            line-height: 1.75;
+            max-width: 600px;
+        }
+
+        /* ---- Layout ---- */
+        .article-layout {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 0;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 64px 60px;
+            align-items: start;
+        }
+
+        /* ---- Article body ---- */
+        .article-body {
+            padding-left: 56px;
+            border-left: 1px solid #e5e0d8;
+            min-width: 0;
+        }
+
+        .article-section {
+            margin-bottom: 72px;
+            padding-bottom: 72px;
+            border-bottom: 1px solid #e5e0d8;
+        }
+
+        .article-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .section-number {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.68rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #1a6b3c;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .article-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #0d1f10;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            letter-spacing: -0.01em;
+        }
+
+        .article-section p {
+            font-size: 1rem;
+            line-height: 1.85;
+            color: #3d3d3d;
+            margin-bottom: 18px;
+            font-weight: 300;
+        }
+
+        .article-section p:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .article-section a {
+            color: #1a6b3c;
+            text-underline-offset: 3px;
+        }
+
+        /* ---- Pull quote ---- */
+        .pull-quote {
+            border-left: 3px solid #c8f135;
+            margin: 32px 0;
+            padding: 16px 24px;
+            background: #f0ece4;
+        }
+
+        .pull-quote p {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #0d1f10;
+            line-height: 1.5;
+            margin: 0;
+            font-weight: 700;
+        }
+
+        /* ---- Images ---- */
+        .content-img {
+            width: 100%;
+            max-width: 100%;
+            border-radius: 0;
+            margin: 28px 0;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+            display: block;
+        }
+
+        .img-caption {
+            font-size: 0.78rem;
+            color: #888;
+            margin-top: -20px;
+            margin-bottom: 28px;
+            font-style: italic;
+            letter-spacing: 0.02em;
+        }
+
+        /* ---- Responsive ---- */
+        @media (max-width: 760px) {
+            .article-layout {
+                grid-template-columns: 1fr;
+                padding: 40px 24px;
+            }
+
+            .internal-nav {
+                position: static;
+                margin-bottom: 40px;
+                border-bottom: 1px solid #e5e0d8;
+                padding-bottom: 32px;
+            }
+
+            .article-body {
+                padding-left: 0;
+                border-left: none;
+            }
+
+            .article-header {
+                padding: 48px 24px;
+            }
+        }
     </style>
 </head>
+
 <body id="top">
+
     <header>
-        <a href="home.html" class="logo"> | SDG</a>
-        <nav><ul>
-            <li><a href="home.html">Home</a></li>
-            <li><a href="ais.html">Action Simulator</a></li>
-            <li><a href="gallery.html">Gallery</a></li>
-            <li><a href="profile.html">User Profile</a></li>
-            <li><a href="feedback.html">Feedback</a></li>
-            <li><a href="team.html">Team</a></li>
-            <li><a href="sitemap.html">Sitemap</a></li>
-        </ul></nav>
-    </header>
-    <main>
-        <h1>Clean Energy in Everyday Life</h1>
-        <nav class="internal-nav" aria-label="Page sections">
-            <p><strong>Contents:</strong></p>
+        <a href="home.html" class="logo">Climate Action</a>
+        <nav>
             <ul>
-                <li><a href="#section1">What Is Clean Energy?</a></li>
-                <li><a href="#section2">Solar and Wind — Where We Are Now</a></li>
-                <li><a href="#section3">What Students Can Actually Use</a></li>
-                <li><a href="#section4">The Bigger Picture</a></li>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="ais.html">Action Simulator</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="profile.html">User Profile</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="sitemap.html">Sitemap</a></li>
             </ul>
         </nav>
+    </header>
 
-        <section id="section1">
-            <h2>What Is Clean Energy?</h2>
-            <p>Clean energy, sometimes called renewable energy, comes from sources that do not run out and produce little or no greenhouse gas when generating electricity. Solar, wind, hydropower, and geothermal are the main ones. Nuclear is a bit of a separate argument low-carbon but not renewable, and controversial enough to deserve its own page.</p>
-            <p>The thing to understand is that "clean" is not an absolute. Manufacturing solar panels takes energy and materials. Wind turbines have a carbon cost to produce. But over their lifetime, renewables emit dramatically less CO2 per unit of electricity than coal, gas, or oil typically 20 to 50 times less.</p>
-            <img class="content-img" src="images/renewables-overview.jpg" alt="Illustration showing solar panels, wind turbines, and a hydroelectric dam side by side">
-        </section>
+    <div class="article-header">
+        <p class="article-meta">SDG 13: Climate Action <span>|</span> Written by Swornim</p>
+        <h1>Clean Energy in<br><em>Everyday Life</em></h1>
+        <p class="article-intro">
+            From what renewables actually cost to what a student in a flat can do today —
+            the practical case for clean energy and why the transition is already happening.
+        </p>
+    </div>
 
-        <section id="section2">
-            <h2>Solar and Wind: Where We Are Now</h2>
-            <p>In 2023, renewable energy accounted for about 30% of global electricity generation, up from around 20% a decade ago. The cost of solar power has dropped by over 90% since 2010. In many parts of the world, building a new solar or wind farm is now cheaper than running an existing coal plant.</p>
-            <p>The UK gets a significant portion of its electricity from wind on some days over 60%. The challenge is not the technology anymore; it is grid infrastructure, energy storage, and political will to phase out fossil fuel subsidies. Those are slower problems to solve than the engineering ones.</p>
-            <img class="content-img" src="images/wind-farm.jpg" alt="Offshore wind turbines in the North Sea on a clear day">
-        </section>
+    <main>
+        <div class="article-layout">
 
-        <section id="section3">
-            <h2>What Students Can Actually Use</h2>
-            <p>You probably cannot install rooftop solar in a student flat. But you can switch your energy tariff. Several UK suppliers offer 100% renewable electricity tariffs at prices competitive with standard plans. It takes about 10 minutes online and makes a real difference to where your money goes.</p>
-            <p>Beyond that: smaller habits around energy use matter too. Unplugging chargers when not in use, washing clothes at 30°C instead of 60°C, and using a laptop over a desktop PC can each cut your personal electricity consumption noticeably. These are not lifestyle changes they are just habits.</p>
-            <img class="content-img" src="images/energy-habits.jpg" alt="A person unplugging a phone charger from a wall socket">
-        </section>
+            <!-- Sidebar nav -->
+            <nav class="internal-nav" aria-label="Page sections">
+                <p>Contents</p>
+                <ul>
+                    <li><a href="#section1">01: What Is Clean Energy?</a></li>
+                    <li><a href="#section2">02: Solar &amp; Wind Now</a></li>
+                    <li><a href="#section3">03: What Students Can Do</a></li>
+                    <li><a href="#section4">04: The Bigger Picture</a></li>
+                </ul>
+            </nav>
 
-        <section id="section4">
-            <h2>The Bigger Picture</h2>
-            <p>Individual energy choices matter, but the scale of the transition needed is industrial. According to the International Energy Agency, to reach net zero by 2050 we need to triple renewable energy capacity globally by 2030. That requires massive investment, policy changes, and new infrastructure none of which happens without public pressure.</p>
-            <p>Students have historically been effective at shifting public discourse on energy policy. Divestment campaigns, student unions passing renewable energy motions, and direct lobbying of university management have all had real outcomes at UK universities. The energy sector changes when enough people demand it and students are a visible, vocal part of that pressure.</p>
-            <img class="content-img" src="images/solar-future.jpg" alt="A modern city skyline with solar panels integrated into the building facades">
-        </section>
+            <!-- Article content -->
+            <div class="article-body">
+
+                <div class="article-section" id="section1">
+                    <span class="section-number">01</span>
+                    <h2>What Is Clean Energy?</h2>
+                    <p>
+                        Clean energy, sometimes called renewable energy, comes from sources that do not run out and
+                        produce little or no greenhouse gas when generating electricity. Solar, wind, hydropower, and
+                        geothermal are the main ones. Nuclear is a bit of a separate argument — low-carbon but not
+                        renewable, and controversial enough to deserve its own page.
+                    </p>
+                    <p>
+                        The thing to understand is that "clean" is not an absolute. Manufacturing solar panels takes
+                        energy and materials. Wind turbines have a carbon cost to produce. But over their lifetime,
+                        renewables emit dramatically less CO2 per unit of electricity than coal, gas, or oil —
+                        typically 20 to 50 times less.
+                    </p>
+                    <div class="pull-quote">
+                        <p>
+                            "Over their lifetime, renewables emit 20 to 50 times less CO2 per unit of electricity
+                            than coal, gas, or oil."
+                        </p>
+                    </div>
+                    <img class="content-img" src="images/renewables-overview.jpg"
+                        alt="Illustration showing solar panels, wind turbines, and a hydroelectric dam side by side">
+                    <p class="img-caption">The three main renewable sources — solar, wind, and hydro — each suit different geographies and grid needs.</p>
+                </div>
+
+                <div class="article-section" id="section2">
+                    <span class="section-number">02</span>
+                    <h2>Solar and Wind: Where We Are Now</h2>
+                    <p>
+                        In 2023, renewable energy accounted for about 30% of global electricity generation, up from
+                        around 20% a decade ago. The cost of solar power has dropped by over 90% since 2010. In many
+                        parts of the world, building a new solar or wind farm is now cheaper than running an existing
+                        coal plant.
+                    </p>
+                    <p>
+                        The UK gets a significant portion of its electricity from wind — on some days over 60%. The
+                        challenge is not the technology anymore; it is grid infrastructure, energy storage, and
+                        political will to phase out fossil fuel subsidies. Those are slower problems to solve than the
+                        engineering ones.
+                    </p>
+                    <img class="content-img" src="images/wind-farm.jpg"
+                        alt="Offshore wind turbines in the North Sea on a clear day">
+                    <p class="img-caption">The UK's offshore wind capacity is among the largest in the world, supplying over 60% of national electricity on strong wind days.</p>
+                </div>
+
+                <div class="article-section" id="section3">
+                    <span class="section-number">03</span>
+                    <h2>What Students Can Actually Use</h2>
+                    <p>
+                        You probably cannot install rooftop solar in a student flat. But you can switch your energy
+                        tariff. Several UK suppliers offer 100% renewable electricity tariffs at prices competitive
+                        with standard plans. It takes about 10 minutes online and makes a real difference to where
+                        your money goes.
+                    </p>
+                    <p>
+                        Beyond that: smaller habits around energy use matter too. Unplugging chargers when not in use,
+                        washing clothes at 30°C instead of 60°C, and using a laptop over a desktop PC can each cut
+                        your personal electricity consumption noticeably. These are not lifestyle changes — they are
+                        just habits.
+                    </p>
+                    <div class="pull-quote">
+                        <p>
+                            "Switching to a 100% renewable tariff takes 10 minutes online and costs no more than a
+                            standard plan."
+                        </p>
+                    </div>
+                    <img class="content-img" src="images/energy-habits.jpg"
+                        alt="A person unplugging a phone charger from a wall socket">
+                    <p class="img-caption">Small energy habits compound — unplugging idle devices, cooler washes, and preferring a laptop over a desktop can noticeably cut your consumption.</p>
+                </div>
+
+                <div class="article-section" id="section4">
+                    <span class="section-number">04</span>
+                    <h2>The Bigger Picture</h2>
+                    <p>
+                        Individual energy choices matter, but the scale of the transition needed is industrial.
+                        According to the International Energy Agency, to reach net zero by 2050 we need to triple
+                        renewable energy capacity globally by 2030. That requires massive investment, policy changes,
+                        and new infrastructure — none of which happens without public pressure.
+                    </p>
+                    <p>
+                        Students have historically been effective at shifting public discourse on energy policy.
+                        Divestment campaigns, student unions passing renewable energy motions, and direct lobbying of
+                        university management have all had real outcomes at UK universities. The energy sector changes
+                        when enough people demand it — and students are a visible, vocal part of that pressure.
+                    </p>
+                    <img class="content-img" src="images/solar-future.jpg"
+                        alt="A modern city skyline with solar panels integrated into the building facades">
+                    <p class="img-caption">Building-integrated solar is increasingly common in new urban development — clean energy as architecture, not an afterthought.</p>
+                </div>
+
+            </div><!-- /.article-body -->
+        </div><!-- /.article-layout -->
     </main>
+
     <a href="#top" id="go-top">&#8679; Top</a>
+
     <footer>
-        <p>Web Design &amp; Development Coursework 2025/26</p>
-        <p><a href="pageEditor_swornim.html">Page Editor - Swornim</a> | <a href="validation_swornim.html">Validation</a> | <a href="#">Accessibility</a></p>
-        <p>Student: Swornim | Role: Content Page</p>
+        <p>Web Design &amp; Development Coursework 2025/26 &nbsp;|&nbsp; Student: Swornim</p>
+        <p>
+            <a href="pageEditor_swornim.html">Page Editor</a> &nbsp;|&nbsp;
+            <a href="validation_swornim.html">Validation</a> &nbsp;|&nbsp;
+            <a href="home.html">Home</a>
+        </p>
     </footer>
+
 </body>
+
 </html>

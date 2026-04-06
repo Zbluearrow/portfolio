@@ -4,256 +4,637 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Page Editor - Swornim</title>
+    <title>Page Editor — Swornim</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
     <style>
-        body {
-            font-family: 'Segoe UI', sans-serif;
-            max-width: 900px;
-            margin: 30px auto;
-            padding: 0 20px;
-            color: #333;
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
 
-        h1 {
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f7f4ee;
+            color: #1c1c1c;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* ---- Header ---- */
+        header {
+            background: #0d1f10;
+            padding: 18px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(200, 241, 53, 0.15);
+        }
+
+        .logo {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 500;
+            font-size: 1rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #c8f135;
+            text-decoration: none;
+        }
+
+        header nav ul {
+            list-style: none;
+            display: flex;
+            gap: 4px;
+        }
+
+        nav ul li a {
+            font-size: 0.82rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 6px 12px;
+            border-radius: 2px;
+            color: rgba(255, 255, 255, 0.75);
+            text-decoration: none;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        nav ul li a:hover {
+            background: rgba(200, 241, 53, 0.12);
+            color: #c8f135;
+        }
+
+        /* ---- Article header ---- */
+        .article-header {
+            background: #0d1f10;
+            padding: 72px 60px 64px;
+        }
+
+        .article-meta {
+            font-size: 0.75rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #c8f135;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .article-meta span {
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        .article-header h1 {
+            font-size: clamp(2.4rem, 5vw, 4.2rem);
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            max-width: 760px;
+            margin-bottom: 28px;
+        }
+
+        .article-header h1 em {
+            font-style: italic;
+            color: #c8f135;
+        }
+
+        .article-intro {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.05rem;
+            font-weight: 300;
+            line-height: 1.75;
+            max-width: 600px;
+        }
+
+        /* ---- Layout ---- */
+        main {
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        .article-layout {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 0;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 64px 60px;
+            align-items: start;
+        }
+
+        /* ---- Sidebar ---- */
+        .internal-nav {
+            position: sticky;
+            top: 80px;
+            padding: 0;
+        }
+
+        .internal-nav p {
+            font-size: 0.68rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #999;
+            margin-bottom: 16px;
+        }
+
+        .internal-nav ul {
+            padding-left: 0;
+            list-style: none;
+        }
+
+        .internal-nav ul li {
+            margin-bottom: 4px;
+        }
+
+        .internal-nav ul li a {
+            display: block;
+            font-size: 0.82rem;
+            color: #555;
+            text-decoration: none;
+            padding: 8px 0 8px 14px;
+            border-left: 2px solid #e5e0d8;
+            transition: border-color 0.2s, color 0.2s;
+            line-height: 1.4;
+            letter-spacing: 0;
+            text-transform: none;
+        }
+
+        .internal-nav ul li a:hover {
+            border-left-color: #1a6b3c;
             color: #1a6b3c;
         }
 
-        h2 {
-            color: #2e8b57;
-            margin-top: 30px;
+        /* ---- Article body ---- */
+        .article-body {
+            padding-left: 56px;
+            border-left: 1px solid #e5e0d8;
+            min-width: 0;
         }
 
-        nav.contents {
-            background: #e8f5ee;
-            padding: 16px;
-            border-radius: 6px;
-            margin-bottom: 24px;
+        .article-section {
+            margin-bottom: 72px;
+            padding-bottom: 72px;
+            border-bottom: 1px solid #e5e0d8;
         }
 
-        nav.contents ul {
-            padding-left: 20px;
+        .article-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .section-number {
+            font-size: 0.68rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #1a6b3c;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .article-section h2 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #0d1f10;
+            line-height: 1.2;
+            margin-bottom: 28px;
+            letter-spacing: -0.01em;
+        }
+
+        .article-section h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #0d1f10;
+            margin: 32px 0 10px;
+            padding-top: 28px;
+            border-top: 1px solid #e5e0d8;
+        }
+
+        .article-section h3:first-of-type {
+            margin-top: 0;
+            padding-top: 0;
+            border-top: none;
+        }
+
+        .article-section p {
+            font-size: 1rem;
+            line-height: 1.85;
+            color: #3d3d3d;
+            margin-bottom: 14px;
+            font-weight: 300;
+        }
+
+        .article-section p:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .article-section a {
+            color: #1a6b3c;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .article-section a:hover {
+            color: #0d1f10;
+        }
+
+        code {
+            font-family: 'Courier New', monospace;
+            font-size: 0.88em;
+            background: #edeae3;
+            padding: 2px 6px;
+            border-radius: 2px;
+            color: #0d1f10;
+        }
+
+        /* ---- Table ---- */
+        .table-wrap {
+            overflow-x: auto;
+            margin-top: 8px;
         }
 
         table {
             border-collapse: collapse;
             width: 100%;
-            margin-top: 10px;
-        }
-
-        th,
-        td {
-            border: 1px solid #ccc;
-            padding: 8px 12px;
-            text-align: left;
+            font-size: 0.88rem;
         }
 
         th {
-            background: #1a6b3c;
+            background: #0d1f10;
             color: #fff;
+            font-weight: 500;
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 12px 14px;
+            text-align: left;
         }
 
-        footer {
-            margin-top: 40px;
-            padding: 16px;
+        td {
+            border: 1px solid #e5e0d8;
+            padding: 10px 14px;
+            vertical-align: top;
+            line-height: 1.6;
+            color: #3d3d3d;
+        }
+
+        tr:nth-child(even) td {
+            background: #f0ece4;
+        }
+
+        /* ---- Reference list ---- */
+        .ref-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .ref-list li {
+            font-size: 0.97rem;
+            line-height: 1.85;
+            color: #3d3d3d;
+            font-weight: 300;
+            padding: 12px 0 12px 20px;
+            border-bottom: 1px solid #e5e0d8;
+            position: relative;
+        }
+
+        .ref-list li:last-child {
+            border-bottom: none;
+        }
+
+        .ref-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: #c8f135;
+            top: 14px;
+        }
+
+        /* ---- Go to top ---- */
+        #go-top {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            background: #0d1f10;
+            color: #c8f135;
+            padding: 12px 18px;
+            border-radius: 2px;
+            text-decoration: none;
+            font-size: 0.78rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            border: 1px solid rgba(200, 241, 53, 0.3);
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        #go-top:hover {
             background: #1a6b3c;
-            color: #fff;
-            text-align: center;
-            border-radius: 6px;
+            border-color: #c8f135;
+            color: #c8f135;
+        }
+
+        /* ---- Footer ---- */
+        footer {
+            background: #0a1508;
+            color: rgba(255, 255, 255, 0.5);
+            padding: 32px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.78rem;
+            letter-spacing: 0.04em;
+        }
+
+        footer p {
+            margin: 0;
         }
 
         footer a {
-            color: #a8e6c1;
+            color: rgba(200, 241, 53, 0.7);
+            text-decoration: none;
         }
 
-        #go-top {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: #1a6b3c;
-            color: #fff;
-            padding: 10px 16px;
-            border-radius: 4px;
-            text-decoration: none;
+        footer a:hover {
+            color: #c8f135;
+        }
+
+        /* ---- Responsive ---- */
+        @media (max-width: 760px) {
+            .article-layout {
+                grid-template-columns: 1fr;
+                padding: 40px 24px;
+            }
+
+            .internal-nav {
+                position: static;
+                margin-bottom: 40px;
+                border-bottom: 1px solid #e5e0d8;
+                padding-bottom: 32px;
+            }
+
+            .article-body {
+                padding-left: 0;
+                border-left: none;
+            }
+
+            .article-header {
+                padding: 48px 24px;
+            }
+
+            header {
+                padding: 16px 24px;
+            }
+
+            footer {
+                padding: 24px;
+                flex-direction: column;
+                text-align: center;
+            }
         }
     </style>
 </head>
 
 <body id="top">
-    <h1>Page Editor — Swornim</h1>
-    <p><strong>Student:</strong> Swornim &nbsp;|&nbsp; <strong>Role:</strong> Splash Screen, Action Impact Simulator,
-        Content Page (ST2)</p>
-    <p><strong>Completed Pages:</strong> splash.html, ais.html, content_swornim.html</p>
 
-    <!-- Contents -->
-    <nav class="contents" aria-label="Page Editor contents">
-        <strong>Contents:</strong>
-        <ul>
-            <li><a href="#technical">Technical Description</a></li>
-            <li><a href="#challenges">Challenges &amp; Lessons Learned</a></li>
-            <li><a href="#accessibility">Accessibility Considerations</a></li>
-            <li><a href="#compliance">JANET Compliance</a></li>
-            <li><a href="#meetings">Group Meetings Log</a></li>
-            <li><a href="#references">References</a></li>
-        </ul>
-    </nav>
+    <header>
+        <a href="home.html" class="logo">Climate Action</a>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="ais.html">Action Simulator</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="profile.html">User Profile</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="sitemap.html">Sitemap</a></li>
+            </ul>
+        </nav>
+    </header>
 
-    <section id="technical">
-        <h2>Technical Description of Implemented Pages</h2>
+    <div class="article-header">
+        <p class="article-meta">Coursework 2025/26 <span>|</span> Student Documentation</p>
+        <h1>Page Editor:<br><em>Swornim</em></h1>
+        <p class="article-intro">Role: Splash Screen, Action Impact Simulator, Content Page (ST2). Pages:
+            splash.html, ais.html, content_swornim.html.</p>
+    </div>
 
-        <h3>splash.html — Splash Screen</h3>
-        <p>The splash screen is a single-page entry point with a full-viewport background, a centred heading, and a
-            short mission statement about SDG 13. It uses <code>min-height: 100vh</code> with CSS Flexbox to vertically
-            centre content. A "Enter Site" button uses an anchor tag linking to <code>home.html</code> — no JavaScript
-            redirect, keeping it accessible. The page intentionally has no navigation bar so it functions as a
-            standalone landing screen.</p>
-        <p>Link to live page: <a href="splash.html" target="_blank">splash.html</a> | <a
-                href="validation_swornim.html">Validation evidence</a></p>
+    <main>
+        <div class="article-layout">
 
-        <h3>ais.html — Action Impact Simulator</h3>
-        <p>The AIS page is the most JavaScript-heavy page in the project. Six action cards are presented in a responsive
-            CSS Grid. Each card contains a heading, a description, and a "Take This Action" button. Clicking a button
-            adds the card's <code>data-points</code> value to a running total displayed in a score counter. The counter
-            updates without a page reload using <code>textContent</code> assignment in <code>js/ais.js</code>. A visual
-            progress bar fills proportionally based on a maximum score. Actions cover transport, diet, energy, consumer
-            choices, awareness, and volunteering — all directly relevant to SDG 13.</p>
-        <p>Link to live page: <a href="ais.html" target="_blank">ais.html</a> | <a
-                href="validation_swornim.html">Validation evidence</a></p>
+            <!-- Sidebar nav -->
+            <nav class="internal-nav" aria-label="Page sections">
+                <p>Contents</p>
+                <ul>
+                    <li><a href="#technical">01: Technical</a></li>
+                    <li><a href="#challenges">02: Challenges</a></li>
+                    <li><a href="#accessibility">03: Accessibility</a></li>
+                    <li><a href="#compliance">04: JANET</a></li>
+                    <li><a href="#meetings">05: Meetings</a></li>
+                    <li><a href="#references">06: References</a></li>
+                </ul>
+            </nav>
 
-        <h3>content_swornim.html — Clean Energy in Everyday Life</h3>
-        <p>This content page follows the shared template with four sections and an internal navigation block. It covers
-            the definition of clean energy, current renewable capacity statistics, practical student-level actions
-            (switching energy tariff, energy-saving habits), and the bigger policy picture. All statistics are sourced
-            from the IEA and IRENA. Images use the shared <code>.content-img</code> class. The "Go to Top" button uses a
-            fixed anchor pointing to <code>id="top"</code> on the body element.</p>
-        <p>Link to live page: <a href="content_swornim.html" target="_blank">content_swornim.html</a> | <a
-                href="validation_swornim.html">Validation evidence</a></p>
-    </section>
+            <!-- Article body -->
+            <div class="article-body">
 
-    <section id="challenges">
-        <h2>Challenges &amp; Lessons Learned</h2>
-        <p>Building the AIS score counter required careful state management in plain JavaScript — no frameworks. The
-            main issue was that rapid button clicks could add points multiple times for the same action. I fixed this by
-            disabling each button after it is clicked, using <code>button.disabled = true</code> and adding a visual
-            "Done" state via CSS. This also makes it clearer to users which actions they have already taken.</p>
-        <p>The splash screen had a cross-browser issue with <code>min-height: 100vh</code> on mobile, where the address
-            bar causes the viewport to appear shorter than expected. I resolved this by testing on a real device and
-            adjusting the layout to not depend on exact viewport height.</p>
-        <p>Writing the clean energy content concisely was a genuine challenge — the topic is broad and the temptation is
-            to cover everything. I focused on what a student can actually act on rather than cataloguing all renewable
-            technologies.</p>
-    </section>
+                <div class="article-section" id="technical">
+                    <span class="section-number">01</span>
+                    <h2>Technical Description of Implemented Pages</h2>
 
-    <section id="accessibility">
-        <h2>Accessibility Considerations</h2>
-        <p>All images on my pages have descriptive <code>alt</code> attributes. The AIS action cards use
-            <code>&lt;button&gt;</code> elements rather than styled divs, which means they are keyboard-focusable and
-            announced correctly by screen readers by default.</p>
-        <p>The score counter area uses <code>aria-live="polite"</code> so screen reader users are notified when their
-            score updates after taking an action — without interrupting other announcements.</p>
-        <p>The splash screen "Enter Site" link is a standard <code>&lt;a&gt;</code> element, so it works with keyboard
-            navigation and screen readers without any additional ARIA. Colour contrast on the splash background meets
-            WCAG AA at minimum.</p>
-    </section>
+                    <h3>splash.html — Splash Screen</h3>
+                    <p>The splash screen is a single-page entry point with a full-viewport background, a centred
+                        heading, and a short mission statement about SDG 13. It uses <code>min-height: 100vh</code>
+                        with CSS Flexbox to vertically centre content. A "Enter Site" button uses an anchor tag
+                        linking to <code>home.html</code> — no JavaScript redirect, keeping it accessible. The page
+                        intentionally has no navigation bar so it functions as a standalone landing screen.</p>
+                    <p>Link to live page: <a href="splash.html" target="_blank">splash.html</a> | <a
+                            href="validation_swornim.html">Validation evidence</a></p>
 
-    <section id="compliance">
-        <h2>JANET Compliance</h2>
-        <p>All content on my pages is appropriate for an educational setting. The climate action data in the AIS is
-            based on publicly available research from peer-reviewed sources. No copyrighted text or images have been
-            reproduced without appropriate licensing.</p>
-        <p>The AIS does not collect, store, or transmit any user data. Points are tracked only in-memory (JavaScript
-            variables) and are cleared on page refresh. No cookies or local storage are used.</p>
-        <p>This work is original. All code was written by me for this coursework, drawing on module lecture materials
-            and MDN Web Docs for reference. No AI-generated code has been submitted as my own without declaration.</p>
-    </section>
+                    <h3>ais.html — Action Impact Simulator</h3>
+                    <p>The AIS page is the most JavaScript-heavy page in the project. Six action cards are presented
+                        in a responsive CSS Grid. Each card contains a heading, a description, and a "Take This
+                        Action" button. Clicking a button adds the card's <code>data-points</code> value to a running
+                        total displayed in a score counter. The counter updates without a page reload using
+                        <code>textContent</code> assignment in <code>js/ais.js</code>. A visual progress bar fills
+                        proportionally based on a maximum score. Actions cover transport, diet, energy, consumer
+                        choices, awareness, and volunteering — all directly relevant to SDG 13.</p>
+                    <p>Link to live page: <a href="ais.html" target="_blank">ais.html</a> | <a
+                            href="validation_swornim.html">Validation evidence</a></p>
 
-    <section id="meetings">
-        <h2>Group Meetings &amp; Individual Contribution Log</h2>
-        <table>
-            <thead>
-                <tr>
-                    <th>#</th>
-                    <th>Date &amp; Time</th>
-                    <th>Format</th>
-                    <th>Objective</th>
-                    <th>Attended</th>
-                    <th>Your Contribution</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>1</td>
-                    <td>20/01/2026, 14:00</td>
-                    <td>Face-to-face</td>
-                    <td>Choose SDG topic and assign page roles</td>
-                    <td>Yes</td>
-                    <td>Agreed on SDG 13; took responsibility for splash screen and AIS pages</td>
-                </tr>
-                <tr>
-                    <td>2</td>
-                    <td>27/01/2026, 15:00</td>
-                    <td>Online (Teams)</td>
-                    <td>Review brief and confirm site structure</td>
-                    <td>Yes</td>
-                    <td>Reviewed the AIS requirements and sketched initial card layout</td>
-                </tr>
-                <tr>
-                    <td>3</td>
-                    <td>03/02/2026, 14:00</td>
-                    <td>Face-to-face</td>
-                    <td>Review template and agree colour/typography</td>
-                    <td>Yes</td>
-                    <td>Confirmed splash screen design fits shared template style</td>
-                </tr>
-                <tr>
-                    <td>4</td>
-                    <td>10/02/2026, 16:00</td>
-                    <td>Online (Teams)</td>
-                    <td>Progress check — show draft pages</td>
-                    <td>Yes</td>
-                    <td>Demonstrated working AIS score counter; got feedback on button disabled state</td>
-                </tr>
-                <tr>
-                    <td>5</td>
-                    <td>24/02/2026, 14:00</td>
-                    <td>Face-to-face</td>
-                    <td>Accessibility and validation review</td>
-                    <td>Yes</td>
-                    <td>Added aria-live to score counter after accessibility review flagged the issue</td>
-                </tr>
-                <tr>
-                    <td>6</td>
-                    <td>10/03/2026, 15:00</td>
-                    <td>Online (Teams)</td>
-                    <td>Final review and server upload</td>
-                    <td>Yes</td>
-                    <td>Confirmed splash → home redirect works on the server; checked AIS on mobile</td>
-                </tr>
-            </tbody>
-        </table>
-    </section>
+                    <h3>content_swornim.html — Clean Energy in Everyday Life</h3>
+                    <p>This content page follows the shared template with four sections and an internal navigation
+                        block. It covers the definition of clean energy, current renewable capacity statistics,
+                        practical student-level actions (switching energy tariff, energy-saving habits), and the
+                        bigger policy picture. All statistics are sourced from the IEA and IRENA. Images use the
+                        shared <code>.content-img</code> class. The "Go to Top" button uses a fixed anchor pointing
+                        to <code>id="top"</code> on the body element.</p>
+                    <p>Link to live page: <a href="content_swornim.html" target="_blank">content_swornim.html</a> |
+                        <a href="validation_swornim.html">Validation evidence</a></p>
+                </div>
 
-    <section id="references">
-        <h2>References</h2>
-        <ul>
-            <li>International Energy Agency (2024). <em>Renewables 2023 — Analysis and Forecast to 2028.</em> IEA.
-                Available at: https://www.iea.org/reports/renewables-2023</li>
-            <li>IRENA (2023). <em>Renewable Power Generation Costs in 2022.</em> International Renewable Energy Agency.
-                Available at: https://www.irena.org/Publications/2023/Aug/Renewable-Power-Generation-Costs-in-2022</li>
-            <li>United Nations (2015). <em>SDG 13: Climate Action.</em> Available at: https://sdgs.un.org/goals/goal13
-            </li>
-            <li>MDN Web Docs (2024). <em>ARIA live regions.</em> Mozilla. Available at:
-                https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/ARIA_Live_Regions</li>
-            <li>University of Westminster (2025/26). <em>4COSC011W Web Design and Development — Coursework Brief.</em>
-                Module materials.</li>
-        </ul>
-    </section>
+                <div class="article-section" id="challenges">
+                    <span class="section-number">02</span>
+                    <h2>Challenges &amp; Lessons Learned</h2>
+                    <p>Building the AIS score counter required careful state management in plain JavaScript — no
+                        frameworks. The main issue was that rapid button clicks could add points multiple times for
+                        the same action. I fixed this by disabling each button after it is clicked, using
+                        <code>button.disabled = true</code> and adding a visual "Done" state via CSS. This also makes
+                        it clearer to users which actions they have already taken.</p>
+                    <p>The splash screen had a cross-browser issue with <code>min-height: 100vh</code> on mobile,
+                        where the address bar causes the viewport to appear shorter than expected. I resolved this by
+                        testing on a real device and adjusting the layout to not depend on exact viewport height.</p>
+                    <p>Writing the clean energy content concisely was a genuine challenge — the topic is broad and the
+                        temptation is to cover everything. I focused on what a student can actually act on rather than
+                        cataloguing all renewable technologies.</p>
+                </div>
+
+                <div class="article-section" id="accessibility">
+                    <span class="section-number">03</span>
+                    <h2>Accessibility Considerations</h2>
+                    <p>All images on my pages have descriptive <code>alt</code> attributes. The AIS action cards use
+                        <code>&lt;button&gt;</code> elements rather than styled divs, which means they are
+                        keyboard-focusable and announced correctly by screen readers by default.</p>
+                    <p>The score counter area uses <code>aria-live="polite"</code> so screen reader users are
+                        notified when their score updates after taking an action — without interrupting other
+                        announcements.</p>
+                    <p>The splash screen "Enter Site" link is a standard <code>&lt;a&gt;</code> element, so it works
+                        with keyboard navigation and screen readers without any additional ARIA. Colour contrast on
+                        the splash background meets WCAG AA at minimum.</p>
+                </div>
+
+                <div class="article-section" id="compliance">
+                    <span class="section-number">04</span>
+                    <h2>JANET Compliance</h2>
+                    <p>All content on my pages is appropriate for an educational setting. The climate action data in
+                        the AIS is based on publicly available research from peer-reviewed sources. No copyrighted
+                        text or images have been reproduced without appropriate licensing.</p>
+                    <p>The AIS does not collect, store, or transmit any user data. Points are tracked only in-memory
+                        (JavaScript variables) and are cleared on page refresh. No cookies or local storage are used.
+                    </p>
+                    <p>This work is original. All code was written by me for this coursework, drawing on module
+                        lecture materials and MDN Web Docs for reference. No AI-generated code has been submitted as
+                        my own without declaration.</p>
+                </div>
+
+                <div class="article-section" id="meetings">
+                    <span class="section-number">05</span>
+                    <h2>Group Meetings &amp; Individual Contribution Log</h2>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Date &amp; Time</th>
+                                    <th>Format</th>
+                                    <th>Objective</th>
+                                    <th>Attended</th>
+                                    <th>Your Contribution</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>20/01/2026, 14:00</td>
+                                    <td>Face-to-face</td>
+                                    <td>Choose SDG topic and assign page roles</td>
+                                    <td>Yes</td>
+                                    <td>Agreed on SDG 13; took responsibility for splash screen and AIS pages</td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>27/01/2026, 15:00</td>
+                                    <td>Online (Teams)</td>
+                                    <td>Review brief and confirm site structure</td>
+                                    <td>Yes</td>
+                                    <td>Reviewed the AIS requirements and sketched initial card layout</td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>03/02/2026, 14:00</td>
+                                    <td>Face-to-face</td>
+                                    <td>Review template and agree colour/typography</td>
+                                    <td>Yes</td>
+                                    <td>Confirmed splash screen design fits shared template style</td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>10/02/2026, 16:00</td>
+                                    <td>Online (Teams)</td>
+                                    <td>Progress check — show draft pages</td>
+                                    <td>Yes</td>
+                                    <td>Demonstrated working AIS score counter; got feedback on button disabled state
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td>24/02/2026, 14:00</td>
+                                    <td>Face-to-face</td>
+                                    <td>Accessibility and validation review</td>
+                                    <td>Yes</td>
+                                    <td>Added aria-live to score counter after accessibility review flagged the issue
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>6</td>
+                                    <td>10/03/2026, 15:00</td>
+                                    <td>Online (Teams)</td>
+                                    <td>Final review and server upload</td>
+                                    <td>Yes</td>
+                                    <td>Confirmed splash → home redirect works on the server; checked AIS on mobile
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="article-section" id="references">
+                    <span class="section-number">06</span>
+                    <h2>References</h2>
+                    <ul class="ref-list">
+                        <li>International Energy Agency (2024). <em>Renewables 2023 — Analysis and Forecast to
+                                2028.</em> IEA. Available at: https://www.iea.org/reports/renewables-2023</li>
+                        <li>IRENA (2023). <em>Renewable Power Generation Costs in 2022.</em> International Renewable
+                            Energy Agency. Available at:
+                            https://www.irena.org/Publications/2023/Aug/Renewable-Power-Generation-Costs-in-2022</li>
+                        <li>United Nations (2015). <em>SDG 13: Climate Action.</em> Available at:
+                            https://sdgs.un.org/goals/goal13</li>
+                        <li>MDN Web Docs (2024). <em>ARIA live regions.</em> Mozilla. Available at:
+                            https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/ARIA_Live_Regions</li>
+                        <li>University of Westminster (2025/26). <em>4COSC011W Web Design and Development —
+                                Coursework Brief.</em> Module materials.</li>
+                    </ul>
+                </div>
+
+            </div><!-- /.article-body -->
+        </div><!-- /.article-layout -->
+    </main>
 
     <a href="#top" id="go-top">&#8679; Top</a>
 
     <footer>
-        <p>Page Editor — Swornim</p>
-        <p><a href="validation_swornim.html">Validation Page</a> | <a href="home.html">Home</a></p>
+        <p>Page Editor — Swornim &nbsp;|&nbsp; 4COSC011W 2025/26</p>
+        <p><a href="validation_swornim.html">Validation Page</a> &nbsp;|&nbsp; <a href="home.html">Home</a></p>
     </footer>
+
 </body>
 
 </html>
