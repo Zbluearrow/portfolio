@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile — Nirjal</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #fff;
+            color: #333;
+        }
+
+        /* ---- Header ---- */
+        header {
+            background: #0d1f10;
+            padding: 20px 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: #c8f135;
+            text-decoration: none;
+        }
+
+        header nav ul {
+            list-style: none;
+            display: flex;
+            gap: 28px;
+        }
+
+        header nav ul li a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            transition: color 0.2s;
+        }
+
+        header nav ul li a:hover,
+        header nav ul li a.active {
+            color: #c8f135;
+        }
+
+        /* ---- Page header ---- */
+        .page-header {
+            background: #0d1f10;
+            padding: 72px 60px 64px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .page-header-eyebrow {
+            font-size: 0.75rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #c8f135;
+            margin-bottom: 24px;
+        }
+
+        .page-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.4rem, 5vw, 4.2rem);
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.05;
+            max-width: 760px;
+            margin-bottom: 16px;
+        }
+
+        .page-header h1 em {
+            font-style: italic;
+            color: #c8f135;
+        }
+
+        .page-header p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1rem;
+            font-weight: 300;
+            line-height: 1.75;
+            max-width: 560px;
+        }
+
+        /* ---- Main layout ---- */
+        .profile-layout {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 64px 60px;
+        }
+
+        /* ---- Progress ---- */
+        .progress-card {
+            background: #faf8f4;
+            border: 1px solid #e5e0d8;
+            padding: 28px 32px;
+            margin-bottom: 40px;
+        }
+
+        .progress-label {
+            font-size: 0.72rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: #aaa;
+            margin-bottom: 12px;
+        }
+
+        .progress-percent {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            font-weight: 900;
+            color: #0d1f10;
+            margin-bottom: 12px;
+        }
+
+        progress {
+            width: 100%;
+            height: 6px;
+            appearance: none;
+            border: none;
+            background: #e5e0d8;
+            border-radius: 3px;
+            display: block;
+            margin-bottom: 16px;
+        }
+
+        progress::-webkit-progress-bar {
+            background: #e5e0d8;
+            border-radius: 3px;
+        }
+
+        progress::-webkit-progress-value {
+            background: #c8f135;
+            border-radius: 3px;
+        }
+
+        progress::-moz-progress-bar {
+            background: #c8f135;
+            border-radius: 3px;
+        }
+
+        .step-status {
+            font-size: 0.82rem;
+            color: #888;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .step-status span {
+            padding: 4px 10px;
+            border: 1px solid #e5e0d8;
+            border-radius: 2px;
+            font-size: 0.75rem;
+            letter-spacing: 0.06em;
+        }
+
+        .step-status span.done {
+            border-color: rgba(26, 107, 60, 0.4);
+            color: #1a6b3c;
+            background: #f0faf5;
+        }
+
+        /* ---- Buttons ---- */
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 48px;
+        }
+
+        button {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 12px 24px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .btn-primary {
+            background: #1a6b3c;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #0d1f10;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #1a6b3c;
+            border: 1px solid rgba(26, 107, 60, 0.4);
+        }
+
+        .btn-secondary:hover {
+            background: #f0faf5;
+        }
+
+        .btn-danger {
+            background: transparent;
+            color: #888;
+            border: 1px solid #e5e0d8;
+        }
+
+        .btn-danger:hover {
+            background: #fff0f0;
+            color: #c0392b;
+            border-color: #c0392b;
+        }
+
+        /* ---- Profile output ---- */
+        #profile-output {
+            display: none;
+        }
+
+        .profile-output-header {
+            font-size: 0.72rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: #aaa;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e5e0d8;
+        }
+
+        .profile-step-card {
+            display: none;
+            background: #faf8f4;
+            border: 1px solid #e5e0d8;
+            padding: 28px 32px;
+            margin-bottom: 20px;
+        }
+
+        .profile-step-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #0d1f10;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e5e0d8;
+        }
+
+        .profile-step-card p {
+            font-size: 0.92rem;
+            line-height: 1.8;
+            color: #3d3d3d;
+            font-weight: 300;
+            margin-bottom: 6px;
+        }
+
+        .profile-step-card p strong {
+            color: #1a6b3c;
+            font-weight: 500;
+            min-width: 140px;
+            display: inline-block;
+        }
+
+        /* ---- Completion ---- */
+        #confirmation {
+            display: none;
+            background: #0d1f10;
+            color: #fff;
+            padding: 32px;
+            margin-top: 20px;
+        }
+
+        #confirmation h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: #c8f135;
+            margin-bottom: 10px;
+        }
+
+        #confirmation p {
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 300;
+        }
+
+        /* ---- Footer ---- */
+        footer {
+            background: #0d1f10;
+            color: rgba(255, 255, 255, 0.6);
+            text-align: center;
+            padding: 32px;
+            font-size: 0.85rem;
+            line-height: 2;
+        }
+
+        footer a {
+            color: #c8f135;
+            text-decoration: none;
+        }
+
+        /* ---- Responsive ---- */
+        @media (max-width: 760px) {
+            header {
+                padding: 16px 24px;
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            header nav ul {
+                gap: 16px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .page-header {
+                padding: 48px 24px;
+            }
+
+            .profile-layout {
+                padding: 40px 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="home.html" class="logo">SDG</a>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="ais.html">Action Simulator</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="profile.html" class="active">User Profile</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="sitemap.html">Sitemap</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="page-header">
+        <div class="page-header-eyebrow">SDG 13 — Climate Action</div>
+        <h1>Build Your <em>Profile</em></h1>
+        <p>Answer a few short questions to build your personalised SDG climate profile. Your answers stay in this
+            session only — nothing is stored or shared.</p>
+    </div>
+
+    <main class="profile-layout">
+
+        <!-- Progress -->
+        <div class="progress-card">
+            <p class="progress-label">Profile Completion</p>
+            <div class="progress-percent"><span id="progress-text">0%</span></div>
+            <progress id="progress-bar" value="0" max="100"></progress>
+            <div class="step-status">
+                <span id="badge1">Step 1: Basics</span>
+                <span id="badge2">Step 2: Interests</span>
+                <span id="badge3">Step 3: Actions</span>
+            </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="btn-group">
+            <button class="btn-primary" onclick="startProfile()">Start / Continue</button>
+            <button class="btn-secondary" onclick="revisitStep(1)">Revisit Step 1</button>
+            <button class="btn-secondary" onclick="revisitStep(2)">Revisit Step 2</button>
+            <button class="btn-secondary" onclick="revisitStep(3)">Revisit Step 3</button>
+            <button class="btn-danger" onclick="resetProfile()">Reset Profile</button>
+        </div>
+
+        <!-- Profile output -->
+        <div id="profile-output">
+            <p class="profile-output-header">Your Profile — Updates as you complete each step</p>
+
+            <div id="step1-output" class="profile-step-card">
+                <h3>Step 1 — Basics</h3>
+                <p><strong>Name:</strong> <span id="out-name"></span></p>
+                <p><strong>Username:</strong> <span id="out-username"></span></p>
+                <p><strong>Local Area:</strong> <span id="out-area"></span></p>
+            </div>
+
+            <div id="step2-output" class="profile-step-card">
+                <h3>Step 2 — Interests</h3>
+                <p><strong>SDG Interest:</strong> <span id="out-sdg"></span></p>
+                <p><strong>Preferred Content:</strong> <span id="out-content"></span></p>
+                <p><strong>Weekly Time:</strong> <span id="out-time"></span></p>
+            </div>
+
+            <div id="step3-output" class="profile-step-card">
+                <h3>Step 3 — Actions</h3>
+                <p><strong>Action Goal:</strong> <span id="out-goal"></span></p>
+                <p><strong>Current Habit:</strong> <span id="out-habit"></span></p>
+                <p><strong>Commitment:</strong> <span id="out-commitment"></span></p>
+            </div>
+
+            <div id="confirmation">
+                <h3>Profile Complete!</h3>
+                <p>Well done — your SDG climate profile has been built successfully.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>Web Design &amp; Development Coursework 2025/26</p>
+        <p>
+            <a href="pageEditor_ST4.html">Page Editor - Nirjal</a> |
+            <a href="validation_ST4.html">Validation</a> |
+            <a href="#">Accessibility</a>
+        </p>
+        <p>Student: Nirjal | Role: User Profile</p>
+    </footer>
+
+    <script src="js/profile.js"></script>
+</body>
+
+</html>

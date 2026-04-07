@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Team | Climate Action</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ---- Team hero ---- */
+        .team-hero {
+            background: #0d1f10;
+            padding: 72px 60px 64px;
+            border-bottom: 1px solid rgba(200, 241, 53, 0.1);
+        }
+
+        .team-hero .eyebrow {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #c8f135;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .team-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.6rem, 5vw, 4.4rem);
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            max-width: 680px;
+            margin-bottom: 24px;
+        }
+
+        .team-hero h1 em {
+            font-style: italic;
+            color: #c8f135;
+        }
+
+        .team-hero p {
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 1rem;
+            font-weight: 300;
+            line-height: 1.75;
+            max-width: 540px;
+        }
+
+        /* ---- Grid ---- */
+        .team-section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 72px 60px;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2px;
+            background: #e5e0d8;
+        }
+
+        /* ---- Member card ---- */
+        .member-block {
+            background: #f7f4ee;
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+            transition: background 0.3s;
+        }
+
+        .member-block:hover,
+        .member-block:focus {
+            background: #0d1f10;
+            outline: none;
+        }
+
+        .member-inner {
+            padding: 36px 28px 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            min-height: 340px;
+            transition: all 0.3s;
+        }
+
+        .member-img-wrap {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid #e5e0d8;
+            margin-bottom: 20px;
+            flex-shrink: 0;
+            transition: border-color 0.3s;
+        }
+
+        .member-block:hover .member-img-wrap,
+        .member-block:focus .member-img-wrap {
+            border-color: #c8f135;
+        }
+
+        .member-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s;
+        }
+
+        .member-block:hover .member-img-wrap img,
+        .member-block:focus .member-img-wrap img {
+            transform: scale(1.08);
+        }
+
+        .member-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #0d1f10;
+            margin-bottom: 4px;
+            transition: color 0.3s;
+        }
+
+        .member-block:hover .member-name,
+        .member-block:focus .member-name {
+            color: #fff;
+        }
+
+        .member-role {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.72rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #1a6b3c;
+            margin-bottom: 20px;
+            transition: color 0.3s;
+        }
+
+        .member-block:hover .member-role,
+        .member-block:focus .member-role {
+            color: #c8f135;
+        }
+
+        /* ---- Detail panel ---- */
+        .member-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.45s ease, opacity 0.3s;
+            opacity: 0;
+            width: 100%;
+        }
+
+        .member-block:hover .member-details,
+        .member-block:focus .member-details {
+            max-height: 220px;
+            opacity: 1;
+        }
+
+        .member-details ul {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+            border-top: 1px solid rgba(200, 241, 53, 0.2);
+            padding-top: 16px;
+        }
+
+        .member-details ul li {
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.6);
+            padding: 5px 0;
+            line-height: 1.5;
+            display: flex;
+            gap: 8px;
+        }
+
+        .member-details ul li::before {
+            content: '→';
+            color: #c8f135;
+            flex-shrink: 0;
+            font-size: 0.75rem;
+            margin-top: 1px;
+        }
+
+        /* ---- Section label ---- */
+        .section-label {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.68rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #999;
+            margin-bottom: 28px;
+            display: block;
+        }
+
+        /* ---- Responsive ---- */
+        @media (max-width: 900px) {
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .team-section {
+                padding: 48px 24px;
+            }
+
+            .team-hero {
+                padding: 48px 24px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="home.html" class="logo">Climate Action</a>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="ais.html">Action Simulator</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="profile.html">User Profile</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="team.html" class="active">Team</a></li>
+                <li><a href="sitemap.html">Sitemap</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="team-hero">
+        <span class="eyebrow">SDG 13 — University of Westminster</span>
+        <h1>The people<br>behind <em>this project</em></h1>
+        <p>Four students. One shared goal: making the case for climate action through design,
+            research, and code. Hover over a member to see their contribution.</p>
+    </div>
+
+    <main>
+        <div class="team-section">
+            <span class="section-label">Group Members — 2025/26 Cohort</span>
+            <div class="team-grid">
+
+                <!-- Member 1: Danis -->
+                <div class="member-block" tabindex="0">
+                    <div class="member-inner">
+                        <div class="member-img-wrap">
+                            <img src="images/ST1.jpg" alt="Photo of Danis">
+                        </div>
+                        <p class="member-name">Danis</p>
+                        <span class="member-role">Template &amp; Home Page</span>
+                        <div class="member-details">
+                            <ul>
+                                <li>Built the shared template and global CSS used by the whole team</li>
+                                <li>Pages: home.html, gallery.html, content_ST1.html</li>
+                                <li>Role: Student 1 — Template Author</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Member 2: Swornim -->
+                <div class="member-block" tabindex="0">
+                    <div class="member-inner">
+                        <div class="member-img-wrap">
+                            <img src="images/swornim.jpg" alt="Photo of Swornim">
+                        </div>
+                        <p class="member-name">Swornim</p>
+                        <span class="member-role">Splash &amp; AIS</span>
+                        <div class="member-details">
+                            <ul>
+                                <li>Designed the splash screen and built the interactive AIS feature</li>
+                                <li>Pages: splash.html, ais.html, content_swornim.html</li>
+                                <li>Role: Student 2 — Interaction Design</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Member 3: Jayan -->
+                <div class="member-block" tabindex="0">
+                    <div class="member-inner">
+                        <div class="member-img-wrap">
+                            <img src="images/MY PHOTO.jpg" alt="Photo of Jayan">
+                        </div>
+                        <p class="member-name">Jayan</p>
+                        <span class="member-role">Feedback &amp; Team</span>
+                        <div class="member-details">
+                            <ul>
+                                <li>Created the feedback form and team page interactions</li>
+                                <li>Pages: feedback.html, team.html, content_jayan.html</li>
+                                <li>Role: Student 3 — Forms &amp; Directory</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Member 4: Nirjal -->
+                <div class="member-block" tabindex="0">
+                    <div class="member-inner">
+                        <div class="member-img-wrap">
+                            <img src="images/ST4.jpeg" alt="Photo of Nirjal">
+                        </div>
+                        <p class="member-name">Nirjal</p>
+                        <span class="member-role">Profile &amp; Sitemap</span>
+                        <div class="member-details">
+                            <ul>
+                                <li>Built the progressive user profile and SVG sitemap</li>
+                                <li>Pages: profile.html, sitemap.html, content_ST4.html</li>
+                                <li>Role: Student 4 — Data &amp; Navigation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- /.team-grid -->
+        </div>
+    </main>
+
+    <footer>
+        <p>Web Design &amp; Development Coursework 2025/26 &nbsp;|&nbsp; Student: Jayan</p>
+        <p>
+            <a href="pageEditor_jayan.html">Page Editor</a> &nbsp;|&nbsp;
+            <a href="validation_jayan.html">Validation</a> &nbsp;|&nbsp;
+            <a href="home.html">Home</a>
+        </p>
+    </footer>
+
+</body>
+
+</html>

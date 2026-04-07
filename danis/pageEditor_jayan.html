@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Editor — Jayan | Climate Action</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ---- Hero ---- */
+        .editor-hero {
+            background: #0d1f10;
+            padding: 64px 60px 56px;
+        }
+
+        .editor-hero .eyebrow {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #c8f135;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .editor-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3.4rem);
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
+        }
+
+        .editor-hero h1 em {
+            font-style: italic;
+            color: #c8f135;
+        }
+
+        .editor-hero .meta-row {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .editor-hero .meta-pill {
+            font-size: 0.78rem;
+            letter-spacing: 0.06em;
+            color: rgba(255,255,255,0.5);
+            border: 1px solid rgba(255,255,255,0.15);
+            padding: 5px 12px;
+            border-radius: 2px;
+        }
+
+        .editor-hero .meta-pill strong {
+            color: rgba(255,255,255,0.8);
+            font-weight: 500;
+        }
+
+        /* ---- Layout ---- */
+        .editor-layout {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 0;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 64px 60px;
+            align-items: start;
+        }
+
+        /* ---- Body ---- */
+        .editor-body {
+            padding-left: 56px;
+            border-left: 1px solid #e5e0d8;
+            min-width: 0;
+        }
+
+        .editor-section {
+            margin-bottom: 64px;
+            padding-bottom: 64px;
+            border-bottom: 1px solid #e5e0d8;
+        }
+
+        .editor-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .section-num {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.68rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #1a6b3c;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .editor-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #0d1f10;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            letter-spacing: -0.01em;
+        }
+
+        .editor-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #0d1f10;
+            margin-top: 28px;
+            margin-bottom: 10px;
+        }
+
+        .editor-section p {
+            font-size: 0.95rem;
+            line-height: 1.85;
+            color: #3d3d3d;
+            margin-bottom: 14px;
+            font-weight: 300;
+        }
+
+        .editor-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        .editor-section a {
+            color: #1a6b3c;
+            text-underline-offset: 3px;
+        }
+
+        .editor-section code {
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+            background: #f0ece4;
+            padding: 1px 5px;
+            border-radius: 2px;
+            color: #1a6b3c;
+        }
+
+        .editor-section ul {
+            padding-left: 0;
+            list-style: none;
+            margin-bottom: 14px;
+        }
+
+        .editor-section ul li {
+            font-size: 0.9rem;
+            color: #3d3d3d;
+            padding: 6px 0 6px 20px;
+            position: relative;
+            border-top: 1px solid #f0ece4;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .editor-section ul li:first-child {
+            border-top: none;
+        }
+
+        .editor-section ul li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: #c8f135;
+            font-size: 0.8rem;
+        }
+
+        /* ---- Table ---- */
+        .meetings-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            margin-top: 16px;
+        }
+
+        .meetings-table th {
+            background: #0d1f10;
+            color: #c8f135;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 12px 14px;
+            text-align: left;
+            font-weight: 500;
+        }
+
+        .meetings-table td {
+            padding: 12px 14px;
+            border-bottom: 1px solid #e5e0d8;
+            color: #3d3d3d;
+            font-weight: 300;
+            vertical-align: top;
+            line-height: 1.5;
+        }
+
+        .meetings-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .meetings-table tr:hover td {
+            background: #f7f4ee;
+        }
+
+        /* ---- Page links ---- */
+        .page-link-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .page-link-row a {
+            font-size: 0.78rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #1a6b3c;
+            border: 1px solid #1a6b3c;
+            padding: 6px 14px;
+            text-decoration: none;
+            border-radius: 2px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .page-link-row a:hover {
+            background: #1a6b3c;
+            color: #fff;
+        }
+
+        /* ---- Responsive ---- */
+        @media (max-width: 760px) {
+            .editor-layout {
+                grid-template-columns: 1fr;
+                padding: 40px 24px;
+            }
+
+            .internal-nav {
+                position: static;
+                margin-bottom: 40px;
+                border-bottom: 1px solid #e5e0d8;
+                padding-bottom: 32px;
+            }
+
+            .editor-body {
+                padding-left: 0;
+                border-left: none;
+            }
+
+            .editor-hero {
+                padding: 48px 24px;
+            }
+        }
+    </style>
+</head>
+
+<body id="top">
+
+    <header>
+        <a href="home.html" class="logo">Climate Action</a>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="ais.html">Action Simulator</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="profile.html">User Profile</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="sitemap.html">Sitemap</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="editor-hero">
+        <span class="eyebrow">Page Editor &mdash; Documentation</span>
+        <h1>Jayan &mdash; <em>Page Editor</em></h1>
+        <div class="meta-row">
+            <span class="meta-pill"><strong>Student:</strong> Jayan</span>
+            <span class="meta-pill"><strong>Role:</strong> Feedback &amp; Program Directory, Team Page, Content (ST3)</span>
+            <span class="meta-pill"><strong>Pages:</strong> feedback.html &nbsp;/ team.html &nbsp;/ content_jayan.html</span>
+        </div>
+    </div>
+
+    <div class="editor-layout">
+
+        <!-- Sidebar -->
+        <nav class="internal-nav" aria-label="Editor sections">
+            <p>Contents</p>
+            <ul>
+                <li><a href="#technical">Technical Description</a></li>
+                <li><a href="#challenges">Challenges &amp; Lessons</a></li>
+                <li><a href="#accessibility">Accessibility</a></li>
+                <li><a href="#compliance">JANET Compliance</a></li>
+                <li><a href="#meetings">Meetings Log</a></li>
+                <li><a href="#references">References</a></li>
+            </ul>
+        </nav>
+
+        <!-- Body -->
+        <div class="editor-body">
+
+            <div class="editor-section" id="technical">
+                <span class="section-num">01</span>
+                <h2>Technical Description of Implemented Pages</h2>
+
+                <h3>feedback.html — Feedback &amp; Programme Directory</h3>
+                <p>
+                    This page has three distinct sections rendered in a two-column layout: a scrollable programme
+                    directory on the left and a sticky feedback form sidebar on the right. The directory uses a
+                    fixed-height <code>div</code> with <code>overflow-y: auto</code> and a custom scrollbar
+                    (lime accent) containing four programme cards in a horizontal-image grid layout. A
+                    <code>&lt;select&gt;</code> sort control sits above; sort logic is handled in
+                    <code>js/feedback.js</code>. The reviews section shows three user review cards styled with
+                    a decorative opening quotation mark via CSS <code>::before</code>. The form uses two
+                    logical sections — personal details and feedback details — separated by an
+                    <code>&lt;hr&gt;</code>. A live character counter for the message field uses a JavaScript
+                    <code>input</code> event listener. Client-side validation checks required fields and displays
+                    inline error messages via a <code>role="alert"</code> div.
+                </p>
+                <div class="page-link-row">
+                    <a href="feedback.html" target="_blank">View: feedback.html</a>
+                    <a href="validation_jayan.html">Validation evidence</a>
+                </div>
+
+                <h3>team.html — Team Page</h3>
+                <p>
+                    The team page uses a four-column CSS Grid with a 2px gap on a dark separator background.
+                    Each member card transitions from the site's warm cream background (<code>#f7f4ee</code>)
+                    to the dark green (<code>#0d1f10</code>) on <code>:hover</code> / <code>:focus</code>.
+                    Inside each card, the portrait image scales subtly with <code>transform: scale(1.08)</code>
+                    and the detail list fades in using <code>max-height</code> + <code>opacity</code>
+                    transitions. Text colours all transition from dark-on-light to light-on-dark. The
+                    <code>tabindex="0"</code> attribute on each block makes the interaction keyboard-accessible.
+                </p>
+                <div class="page-link-row">
+                    <a href="team.html" target="_blank">View: team.html</a>
+                    <a href="validation_jayan.html">Validation evidence</a>
+                </div>
+
+                <h3>content_jayan.html — Sustainable Student Living</h3>
+                <p>
+                    This page matches the shared editorial article layout used by the team. It uses a two-column
+                    grid (<code>220px 1fr</code>) with a sticky sidebar table of contents. Four article sections
+                    cover the student carbon footprint, food choices, travel, and campus action. Each section
+                    uses the shared pull-quote block and adds a custom stat-row component — a two-column dark
+                    grid displaying headline figures with lime accent numbers in Playfair Display. Statistics
+                    are sourced from Oxford University research and the UN Environment Programme.
+                </p>
+                <div class="page-link-row">
+                    <a href="content_jayan.html" target="_blank">View: content_jayan.html</a>
+                    <a href="validation_jayan.html">Validation evidence</a>
+                </div>
+            </div>
+
+            <div class="editor-section" id="challenges">
+                <span class="section-num">02</span>
+                <h2>Challenges &amp; Lessons Learned</h2>
+                <p>
+                    The feedback form validation was the most complex JavaScript task I handled. The challenge
+                    was validating across two logical sections, collecting all error messages, and displaying
+                    them clearly without stopping at the first failure. I solved this by building an array of
+                    error strings and joining them into the alert div at submission rather than aborting early.
+                </p>
+                <p>
+                    The CSS-only hover reveal on the team page initially failed on touch devices where hover
+                    states do not persist after a tap. Adding <code>:focus</code> alongside <code>:hover</code>
+                    and <code>tabindex="0"</code> on each block resolved this, allowing touch users to tap-to-
+                    focus and reveal the detail panel.
+                </p>
+                <p>
+                    Writing climate content for students required balancing being practical with not being
+                    preachy. I kept the focus on specific, quantifiable comparisons — 2.5 kg vs. 0.16 kg CO2e
+                    for a beef vs. veggie burger — rather than vague calls to action.
+                </p>
+            </div>
+
+            <div class="editor-section" id="accessibility">
+                <span class="section-num">03</span>
+                <h2>Accessibility Considerations</h2>
+                <ul>
+                    <li>All form inputs have <code>&lt;label&gt;</code> elements with matching <code>for</code>
+                        attributes so screen readers associate labels with controls correctly.</li>
+                    <li>The character counter is announced to screen reader users via an
+                        <code>aria-live</code> region on the span.</li>
+                    <li>The form error area uses <code>role="alert"</code> so errors are announced
+                        immediately when they appear after submission.</li>
+                    <li>Team card hover/reveal is also accessible via keyboard focus using
+                        <code>:focus</code> selectors and <code>tabindex="0"</code>.</li>
+                    <li>All images have descriptive <code>alt</code> text naming either the person or the
+                        depicted action. Decorative elements use empty alt attributes.</li>
+                    <li>Colour contrast was verified: lime (#c8f135) on dark (#0d1f10) passes WCAG AA for
+                        large text; body text (#3d3d3d) on cream (#f7f4ee) also passes.</li>
+                </ul>
+            </div>
+
+            <div class="editor-section" id="compliance">
+                <span class="section-num">04</span>
+                <h2>JANET Compliance</h2>
+                <p>
+                    The feedback form collects name, email, phone, and address fields for coursework
+                    demonstration purposes only. No data submitted is stored, transmitted, or processed —
+                    validation and success messaging are handled entirely client-side with no server interaction.
+                </p>
+                <p>
+                    All programme descriptions are fictional examples created for coursework and are clearly
+                    framed as such. No real organisations are misrepresented. All content is appropriate for
+                    an educational context. Team member photographs are actual photos of group members or
+                    appropriate placeholder images — no copyrighted portraits of third parties are used.
+                </p>
+            </div>
+
+            <div class="editor-section" id="meetings">
+                <span class="section-num">05</span>
+                <h2>Group Meetings &amp; Individual Contribution Log</h2>
+                <table class="meetings-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Date &amp; Time</th>
+                            <th>Format</th>
+                            <th>Objective</th>
+                            <th>Attended</th>
+                            <th>Your Contribution</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>20/01/2026, 14:00</td>
+                            <td>Face-to-face</td>
+                            <td>Choose SDG topic and assign page roles</td>
+                            <td>Yes</td>
+                            <td>Agreed on SDG 13; took feedback/team page roles</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>27/01/2026, 15:00</td>
+                            <td>Online (Teams)</td>
+                            <td>Review brief and confirm site structure</td>
+                            <td>Yes</td>
+                            <td>Sketched form layout and discussed required feedback form fields</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>03/02/2026, 14:00</td>
+                            <td>Face-to-face</td>
+                            <td>Review template and agree colour/typography</td>
+                            <td>Yes</td>
+                            <td>Confirmed shared card styles work for programme cards; no changes needed</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>10/02/2026, 16:00</td>
+                            <td>Online (Teams)</td>
+                            <td>Progress check — show draft pages</td>
+                            <td>Yes</td>
+                            <td>Demonstrated feedback form validation; got feedback on error display UX</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>24/02/2026, 14:00</td>
+                            <td>Face-to-face</td>
+                            <td>Accessibility and validation review</td>
+                            <td>Yes</td>
+                            <td>Added role="alert" to error div and aria-live to char counter after review</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>10/03/2026, 15:00</td>
+                            <td>Online (Teams)</td>
+                            <td>Final review and server upload</td>
+                            <td>Yes</td>
+                            <td>Tested feedback form on mobile; confirmed team hover/focus works on touch devices</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="editor-section" id="references">
+                <span class="section-num">06</span>
+                <h2>References</h2>
+                <ul>
+                    <li>Poore, J. &amp; Nemecek, T. (2018). Reducing food's environmental impacts through
+                        producers and consumers. <em>Science,</em> 360(6392), 987–992.</li>
+                    <li>Oxford Martin School (2019). <em>Food and Climate Change — Healthy Diets for a
+                        Healthier Planet.</em> University of Oxford.</li>
+                    <li>UN Environment Programme (2021). <em>Food Waste Index Report 2021.</em> UNEP.</li>
+                    <li>MDN Web Docs (2024). <em>Form validation.</em> Mozilla. Available at:
+                        https://developer.mozilla.org/en-US/docs/Learn/Forms/Form_validation</li>
+                    <li>University of Westminster (2025/26). <em>4COSC011W Web Design and Development —
+                        Coursework Brief.</em> Module materials.</li>
+                </ul>
+            </div>
+
+        </div><!-- /.editor-body -->
+    </div><!-- /.editor-layout -->
+
+    <a href="#top" id="go-top">&#8679; Top</a>
+
+    <footer>
+        <p>Web Design &amp; Development Coursework 2025/26 &nbsp;|&nbsp; Page Editor: Jayan</p>
+        <p>
+            <a href="validation_jayan.html">Validation</a> &nbsp;|&nbsp;
+            <a href="home.html">Home</a>
+        </p>
+    </footer>
+
+</body>
+
+</html>

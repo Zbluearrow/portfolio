@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Action Impact Simulator | Climate Action</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f7f4ee;
+            color: #1c1c1c;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* ---- Header ---- */
+        header {
+            background: #0d1f10;
+            padding: 18px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(200, 241, 53, 0.15);
+        }
+
+        .logo {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 500;
+            font-size: 1rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #c8f135;
+            text-decoration: none;
+        }
+
+        header nav ul {
+            list-style: none;
+            display: flex;
+            gap: 4px;
+        }
+
+        nav ul li a {
+            font-size: 0.82rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 6px 12px;
+            border-radius: 2px;
+            color: rgba(255, 255, 255, 0.75);
+            text-decoration: none;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            background: rgba(200, 241, 53, 0.12);
+            color: #c8f135;
+        }
+
+        /* ---- Hero ---- */
+        .ais-hero {
+            background: #0d1f10;
+            padding: 64px 60px 56px;
+        }
+
+        .ais-hero p.meta {
+            font-size: 0.75rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #c8f135;
+            margin-bottom: 20px;
+        }
+
+        .ais-hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
+        }
+
+        .ais-hero h1 em {
+            font-style: italic;
+            color: #c8f135;
+        }
+
+        .ais-hero p.intro {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1rem;
+            font-weight: 300;
+            line-height: 1.75;
+            max-width: 560px;
+        }
+
+        /* ---- Main ---- */
+        main {
+            flex: 1;
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 60px 60px 80px;
+        }
+
+        /* ---- Score panel ---- */
+        #feedback-area {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr) auto;
+            gap: 0;
+            background: #0d1f10;
+            margin-bottom: 48px;
+            border: 1px solid rgba(200, 241, 53, 0.15);
+        }
+
+        .score-cell {
+            padding: 28px 32px;
+            border-right: 1px solid rgba(200, 241, 53, 0.12);
+        }
+
+        .score-cell:last-of-type {
+            border-right: none;
+        }
+
+        .score-label {
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.4);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .score-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            font-weight: 900;
+            color: #fff;
+            line-height: 1;
+        }
+
+        #impact-level {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #c8f135;
+            line-height: 1;
+        }
+
+        #impact-message {
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.5);
+            font-weight: 300;
+            margin-top: 4px;
+            line-height: 1.5;
+        }
+
+        .score-reset {
+            padding: 28px 32px;
+            display: flex;
+            align-items: center;
+        }
+
+        .score-reset button {
+            background: transparent;
+            border: 1px solid rgba(200, 241, 53, 0.35);
+            color: #c8f135;
+            padding: 10px 20px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.78rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 2px;
+            transition: background 0.2s, border-color 0.2s;
+            white-space: nowrap;
+        }
+
+        .score-reset button:hover {
+            background: rgba(200, 241, 53, 0.1);
+            border-color: #c8f135;
+        }
+
+        /* ---- Progress bar ---- */
+        .progress-wrap {
+            height: 3px;
+            background: rgba(200, 241, 53, 0.12);
+            margin-bottom: 48px;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: #c8f135;
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        /* ---- Action grid ---- */
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: #e5e0d8;
+            border: 1px solid #e5e0d8;
+        }
+
+        .action-card {
+            background: #fff;
+            padding: 32px 28px;
+            cursor: pointer;
+            transition: background 0.2s;
+            position: relative;
+            user-select: none;
+        }
+
+        .action-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 2px solid transparent;
+            pointer-events: none;
+            transition: border-color 0.2s;
+        }
+
+        .action-card:hover {
+            background: #faf8f4;
+        }
+
+        .action-card.selected {
+            background: #f0f9f2;
+        }
+
+        .action-card.selected::after {
+            border-color: #1a6b3c;
+        }
+
+        .action-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        .action-card h2,
+        .action-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #0d1f10;
+            line-height: 1.3;
+            margin-bottom: 10px;
+        }
+
+        .action-card p {
+            font-size: 0.9rem;
+            line-height: 1.75;
+            color: #555;
+            font-weight: 300;
+        }
+
+        .points {
+            display: inline-block;
+            margin-top: 16px;
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-weight: 500;
+            color: #1a6b3c;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .action-card.selected .points {
+            color: #0d1f10;
+        }
+
+        /* checkmark indicator */
+        .action-card .check {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #1a6b3c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: scale(0.6);
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .action-card .check::after {
+            content: '✓';
+            color: #c8f135;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .action-card.selected .check {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* ---- Footer ---- */
+        footer {
+            background: #0a1508;
+            color: rgba(255, 255, 255, 0.5);
+            padding: 32px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.78rem;
+            letter-spacing: 0.04em;
+        }
+
+        footer p { margin: 0; }
+
+        footer a {
+            color: rgba(200, 241, 53, 0.7);
+            text-decoration: none;
+        }
+
+        footer a:hover { color: #c8f135; }
+
+        /* ---- Responsive ---- */
+        @media (max-width: 760px) {
+            header { padding: 16px 24px; }
+            .ais-hero { padding: 48px 24px; }
+            main { padding: 40px 24px 60px; }
+
+            #feedback-area {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .action-grid {
+                grid-template-columns: 1fr;
+            }
+
+            footer {
+                padding: 24px;
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="home.html" class="logo">Climate Action</a>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="ais.html" class="active">Action Simulator</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="profile.html">User Profile</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="sitemap.html">Sitemap</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="ais-hero">
+        <p class="meta">SDG 13: Climate Action</p>
+        <h1>Action Impact<br><em>Simulator</em></h1>
+        <p class="intro">Pick the actions you already do — or are willing to try. There are no wrong answers.
+            The score shows how much collective difference these habits can make.</p>
+    </div>
+
+    <main>
+
+        <!-- Score panel -->
+        <div id="feedback-area">
+            <div class="score-cell">
+                <span class="score-label">Actions selected</span>
+                <span class="score-value" id="selected-count">0</span>
+            </div>
+            <div class="score-cell">
+                <span class="score-label">Impact score</span>
+                <span class="score-value" id="impact-score">0</span>
+            </div>
+            <div class="score-cell">
+                <span class="score-label">Impact level</span>
+                <span id="impact-level">—</span>
+                <p id="impact-message"></p>
+            </div>
+            <div class="score-reset">
+                <button onclick="resetActions()">Reset</button>
+            </div>
+        </div>
+
+        <!-- Progress bar (max 18 pts) -->
+        <div class="progress-wrap" aria-hidden="true">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <!-- Action cards -->
+        <div class="action-grid" id="action-grid">
+
+            <div class="action-card" data-points="3" onclick="toggleAction(this)">
+                <div class="check"></div>
+                <img src="images/action-transport.jpg" alt="Person cycling to work instead of driving">
+                <h2>Swap One Car Trip a Week</h2>
+                <p>Walk, cycle, or take the bus for a journey you'd normally drive. Transport is the UK's biggest
+                    source of carbon emissions — even small shifts help.</p>
+                <span class="points">Impact: 3 points</span>
+            </div>
+
+            <div class="action-card" data-points="2" onclick="toggleAction(this)">
+                <div class="check"></div>
+                <img src="images/action-diet.jpg" alt="A plate with vegetables and no meat">
+                <h3>Go Meat-Free Two Days a Week</h3>
+                <p>Livestock farming generates roughly 14.5% of global greenhouse gas emissions. Cutting meat a
+                    couple of days a week is one of the most effective personal changes you can make.</p>
+                <span class="points">Impact: 2 points</span>
+            </div>
+
+            <div class="action-card" data-points="4" onclick="toggleAction(this)">
+                <div class="check"></div>
+                <img src="images/action-energy.jpg" alt="Person switching off lights when leaving a room">
+                <h3>Cut Home Energy Waste</h3>
+                <p>Turn off devices on standby, drop your thermostat by 1°C, and switch to LED bulbs. These three
+                    habits together can reduce a household's energy use by up to 10%.</p>
+                <span class="points">Impact: 4 points</span>
+            </div>
+
+            <div class="action-card" data-points="5" onclick="toggleAction(this)">
+                <div class="check"></div>
+                <img src="images/action-secondhand.jpg" alt="A charity shop clothing rail">
+                <h3>Buy Second-Hand First</h3>
+                <p>Fast fashion is one of the most polluting industries on the planet. Choosing second-hand —
+                    even just for one purchase a month — directly reduces demand for new production.</p>
+                <span class="points">Impact: 5 points</span>
+            </div>
+
+            <div class="action-card" data-points="1" onclick="toggleAction(this)">
+                <div class="check"></div>
+                <img src="images/action-share.jpg" alt="Person sharing a climate article on a phone">
+                <h3>Share What You Know</h3>
+                <p>Talking about climate change — with friends, family, or online — normalises it as a topic and
+                    can shift attitudes around you. Awareness is underrated as a climate tool.</p>
+                <span class="points">Impact: 1 point</span>
+            </div>
+
+            <div class="action-card" data-points="3" onclick="toggleAction(this)">
+                <div class="check"></div>
+                <img src="images/action-volunteer.jpg" alt="Group of volunteers planting trees in a park">
+                <h3>Volunteer Locally</h3>
+                <p>Tree planting, litter picks, community gardens — local environmental volunteering connects you
+                    to people doing real work, and has a measurable impact on local biodiversity and air quality.</p>
+                <span class="points">Impact: 3 points</span>
+            </div>
+
+        </div>
+    </main>
+
+    <a href="#top" id="go-top">&#8679; Top</a>
+
+    <footer>
+        <p>Climate Action &nbsp;|&nbsp; Web Design &amp; Development Coursework 2025/26</p>
+        <p>
+            <a href="pageEditor_swornim.html">Page Editor — Swornim</a> &nbsp;|&nbsp;
+            <a href="validation_swornim.html">Validation</a> &nbsp;|&nbsp;
+            <a href="home.html">Home</a>
+        </p>
+    </footer>
+
+    <script src="js/ais.js"></script>
+    <script>
+        // Extend updateFeedback to also drive the progress bar (max 18 pts)
+        (function () {
+            var orig = updateFeedback;
+            updateFeedback = function () {
+                orig();
+                var score = parseInt(document.getElementById('impact-score').textContent) || 0;
+                document.getElementById('progress-bar').style.width = Math.min(score / 18 * 100, 100) + '%';
+            };
+        })();
+    </script>
+</body>
+
+</html>

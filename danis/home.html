@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - danis</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ---- Hero ---- */
+        .hero {
+            background: #0d1f10;
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 60px 60px 70px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 70% 40%, rgba(26, 107, 60, 0.35) 0%, transparent 65%);
+            pointer-events: none;
+        }
+
+        .hero-eyebrow {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.78rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #c8f135;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hero-eyebrow::before {
+            content: '';
+            display: block;
+            width: 32px;
+            height: 1px;
+            background: #c8f135;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3.2rem, 7vw, 6.5rem);
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.0;
+            letter-spacing: -0.02em;
+            max-width: 820px;
+            margin-bottom: 32px;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: #c8f135;
+        }
+
+        .hero-sub {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.65);
+            max-width: 560px;
+            font-weight: 300;
+        }
+
+        .hero-cta {
+            margin-top: 40px;
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* ---- Stats bar ---- */
+        .stats-bar {
+            background: #1a6b3c;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .stat-item {
+            padding: 32px 40px;
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .stat-item:last-child {
+            border-right: none;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #c8f135;
+            line-height: 1;
+            display: block;
+        }
+
+        .stat-label {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.65);
+            margin-top: 6px;
+            letter-spacing: 0.04em;
+            display: block;
+        }
+
+        /* ---- Cards section ---- */
+        .cards-section {
+            background: #f7f4ee;
+            padding: 80px 60px;
+        }
+
+        .section-label {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #1a6b3c;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-label::before {
+            content: '';
+            display: block;
+            width: 24px;
+            height: 1px;
+            background: #1a6b3c;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            color: #0d1f10;
+            margin-bottom: 48px;
+            max-width: 500px;
+            line-height: 1.15;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 0;
+        }
+
+        /* ---- Topics section ---- */
+        .topics-section {
+            background: #0d1f10;
+            padding: 80px 60px;
+        }
+
+        .topics-section .section-label {
+            color: #c8f135;
+        }
+
+        .topics-section .section-label::before {
+            background: #c8f135;
+        }
+
+        .topics-section .section-title {
+            color: #fff;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2px;
+            margin-top: 0;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 0;
+            cursor: pointer;
+            aspect-ratio: 16/10;
+            display: block;
+            text-decoration: none;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+            filter: brightness(0.55);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.06);
+            filter: brightness(0.4);
+        }
+
+        .label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 32px 28px 24px;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.75) 0%, transparent 100%);
+            color: #fff;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+            transition: padding 0.3s;
+        }
+
+        .gallery-item:hover .label {
+            padding-bottom: 32px;
+        }
+
+        .label-number {
+            display: block;
+            font-size: 0.68rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #c8f135;
+            margin-bottom: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!--
+        ============================================================
+        SHARED TEMPLATE STRUCTURE — DO NOT MODIFY BELOW (teammates)
+        - <header> and its contents (logo + nav)
+        - <footer> and its contents
+        - The nav <ul> link order and href values
+        - Link to style.css in <head>
+        Apply class="active" to the correct <nav> link on your page.
+        Add your page content between <main>...</main> only.
+        ============================================================
+    -->
+    <header>
+        <a href="home.html" class="logo">Climate Action</a>
+        <nav>
+            <ul>
+                <li><a href="home.html" class="active">Home</a></li>
+                <li><a href="ais.html">Action Simulator</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="profile.html">User Profile</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="sitemap.html">Sitemap</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Hero -->
+        <section class="hero">
+            <p class="hero-eyebrow">SDG 13 : University of Westminster 2026</p>
+            <h1>Act Now:<br><em>Climate</em><br>Action.</h1>
+            <p class="hero-sub">
+                Climate change is already reshaping our world : but students can do something about it.
+                This site explores what SDG 13 means for people like us, and what we can actually do starting today.
+            </p>
+            <div class="hero-cta">
+                <a href="ais.html" class="btn-primary">Try the Action Simulator</a>
+                <a href="gallery.html" class="btn-outline">Explore the Gallery</a>
+            </div>
+        </section>
+
+        <!-- Stats bar -->
+        <div class="stats-bar">
+            <div class="stat-item">
+                <span class="stat-number">1.1°C</span>
+                <span class="stat-label">Global temperature rise above pre-industrial levels</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">420+</span>
+                <span class="stat-label">Parts per million CO2 in atmosphere today (was 280 in 1750)</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">13%</span>
+                <span class="stat-label">Arctic sea ice lost per decade since 1979</span>
+            </div>
+        </div>
+
+        <!-- Cards section -->
+        <div class="cards-section">
+            <p class="section-label">Why it matters</p>
+            <h2 class="section-title">Three reasons to care right now.</h2>
+
+            <section class="cards-grid">
+                <div class="card">
+                    <img src="images/climate-overview.jpg" alt="Heatwave affecting a dry landscape">
+                    <div class="card-body">
+                        <h2>Why It Matters Now</h2>
+                        <p>
+                            The last decade was the hottest on record. Floods, wildfires, and droughts are no longer
+                            edge cases : they are happening to real people in real cities, including ours.
+                        </p>
+                        <ul>
+                            <li>Cut your single-use plastic this week</li>
+                            <li>Walk or cycle for journeys under 2 miles</li>
+                            <li>Talk to one person about what you learned here</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="images/students-action.jpg" alt="Students taking part in a campus sustainability event">
+                    <div class="card-body">
+                        <h2>What Students Can Do</h2>
+                        <p>
+                            You do not need to be a policymaker to make a difference. Students account for a significant
+                            chunk of urban energy and food consumption. Small shifts at scale add up fast.
+                        </p>
+                        <ul>
+                            <li>Switch to a plant-heavy diet a few days a week</li>
+                            <li>Pressure your university to divest from fossil fuels</li>
+                            <li>Join or start a sustainability society on campus</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="images/clean-city.jpg" alt="A city with green spaces and solar panels">
+                    <div class="card-body">
+                        <h2>If Everyone Acted</h2>
+                        <p>
+                            Individual action is not the whole answer : but it is part of it, and it changes what feels
+                            normal. Collective action saves more than petitions alone.
+                        </p>
+                        <ul>
+                            <li>Lower urban heat island effects</li>
+                            <li>Reduced pressure on waste and energy infrastructure</li>
+                            <li>A culture shift that influences policy faster</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Topics / Gallery links -->
+        <div class="topics-section">
+            <p class="section-label">Explore our topics</p>
+            <h2 class="section-title">Four perspectives on the climate crisis.</h2>
+
+            <div class="gallery-grid">
+                <a href="content_ST1.html" class="gallery-item">
+                    <img src="images/topic-science.jpg" alt="Graph showing rising global temperatures">
+                    <span class="label">
+                        <span class="label-number">01 : Danis</span>
+                        The Science Behind Climate Change
+                    </span>
+                </a>
+
+                <a href="content_swornim.html" class="gallery-item">
+                    <img src="images/topic-energy.jpg" alt="Solar panels on a rooftop">
+                    <span class="label">
+                        <span class="label-number">02 : Swornim</span>
+                        Clean Energy in Everyday Life
+                    </span>
+                </a>
+
+                <a href="content_jayan.html" class="gallery-item">
+                    <img src="images/topic-campus.jpg" alt="Students cycling on a university campus">
+                    <span class="label">
+                        <span class="label-number">03 : Jayan</span>
+                        Sustainable Student Living
+                    </span>
+                </a>
+
+                <a href="content_ST4.html" class="gallery-item">
+                    <img src="images/topic-community.jpg" alt="Community planting trees in a local park">
+                    <span class="label">
+                        <span class="label-number">04 : Nirjal</span>
+                        Local Action, Global Impact
+                    </span>
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>Web Design &amp; Development Coursework 2026</p>
+        <p>
+            <a href="pageEditor_ST1.html">Page Editor</a> &nbsp;|&nbsp;
+            <a href="validation_ST1.html">Validation</a> &nbsp;|&nbsp;
+            <a href="#">Accessibility</a>
+        </p>
+        <p>Student: Danis : Template &amp; Home Page</p>
+    </footer>
+
+</body>
+
+</html>
