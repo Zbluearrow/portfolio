@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV — Swornim Shrestha</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <style>
+    /* =============================================
+       SCREEN STYLES — matches portfolio dark theme
+       ============================================= */
+    :root {
+      --bg:      #0a0e17;
+      --surface: #111827;
+      --border:  #1e2d3d;
+      --accent:  #00d4ff;
+      --accent2: #7c3aed;
+      --text:    #cbd5e1;
+      --dim:     #64748b;
+      --white:   #f1f5f9;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    /* --- Print / Download Bar --- */
+    .print-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .print-bar p {
+      font-size: 0.82rem;
+      color: var(--dim);
+    }
+
+    .print-bar p span {
+      color: var(--accent);
+    }
+
+    .print-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-print {
+      background: var(--accent);
+      color: #0a0e17;
+      border: none;
+      padding: 9px 22px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-print:hover { opacity: 0.85; }
+
+    .btn-back {
+      background: transparent;
+      color: var(--dim);
+      border: 1px solid var(--border);
+      padding: 9px 18px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+      text-decoration: none;
+    }
+
+    .btn-back:hover { color: var(--white); border-color: var(--dim); }
+
+    /* --- CV Paper --- */
+    .cv-wrapper {
+      max-width: 860px;
+      margin: 32px auto 60px;
+      padding: 0 24px;
+    }
+
+    .cv-paper {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    /* --- CV Header --- */
+    .cv-header {
+      background: linear-gradient(135deg, #0d1220 0%, #111827 60%, #0d1a2e 100%);
+      padding: 48px 56px 40px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .cv-header::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+
+    .cv-name {
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .cv-name span { color: var(--accent); }
+
+    .cv-title {
+      font-size: 0.9rem;
+      color: var(--dim);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      font-family: 'Share Tech Mono', monospace;
+    }
+
+    .cv-contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .cv-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+
+    .cv-contact-item .ico {
+      color: var(--accent);
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .cv-contact-item a { color: var(--text); text-decoration: none; }
+    .cv-contact-item a:hover { color: var(--accent); }
+
+    /* --- CV Body --- */
+    .cv-body {
+      padding: 0 56px 48px;
+    }
+
+    /* --- Section --- */
+    .cv-section {
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+    }
+
+    .cv-section:first-child {
+      border-top: none;
+      margin-top: 0;
+    }
+
+    .cv-section-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    /* --- Entry --- */
+    .cv-entry {
+      margin-bottom: 28px;
+    }
+
+    .cv-entry:last-child { margin-bottom: 0; }
+
+    .cv-entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+
+    .cv-entry-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .cv-entry-date {
+      font-size: 0.8rem;
+      color: var(--dim);
+      font-family: 'Share Tech Mono', monospace;
+      white-space: nowrap;
+    }
+
+    .cv-entry-org {
+      font-size: 0.85rem;
+      color: var(--accent2);
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .cv-entry-desc {
+      font-size: 0.88rem;
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    .cv-entry-desc ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .cv-entry-desc ul li {
+      padding: 3px 0 3px 18px;
+      position: relative;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .cv-entry-desc ul li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.8rem;
+    }
+
+    /* --- Skills grid --- */
+    .skills-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .skill-group h4 {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .skill-tag {
+      background: rgba(0, 212, 255, 0.08);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      color: var(--accent);
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-family: 'Share Tech Mono', monospace;
+    }
+
+    .skill-tag.purple {
+      background: rgba(124, 58, 237, 0.1);
+      border-color: rgba(124, 58, 237, 0.3);
+      color: #a78bfa;
+    }
+
+    /* --- Summary --- */
+    .cv-summary {
+      font-size: 0.92rem;
+      color: var(--text);
+      line-height: 1.85;
+      max-width: 680px;
+    }
+
+    /* =============================================
+       PRINT STYLES — clean black & white for PDF
+       ============================================= */
+    @media print {
+      @page {
+        margin: 18mm 18mm 18mm 18mm;
+        size: A4;
+      }
+
+      .print-bar { display: none !important; }
+
+      body {
+        background: #fff !important;
+        color: #111 !important;
+        font-size: 10pt;
+      }
+
+      .cv-wrapper {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+
+      .cv-paper {
+        border: none;
+        border-radius: 0;
+        background: #fff;
+      }
+
+      .cv-header {
+        background: #fff !important;
+        padding: 0 0 20px 0;
+        border-bottom: 2px solid #111;
+      }
+
+      .cv-header::before { display: none; }
+
+      .cv-name {
+        font-size: 22pt;
+        color: #111 !important;
+      }
+
+      .cv-name span { color: #111 !important; }
+
+      .cv-title { color: #555 !important; }
+
+      .cv-contact-item { color: #111 !important; }
+      .cv-contact-item .ico { color: #111 !important; }
+      .cv-contact-item a { color: #111 !important; }
+
+      .cv-body { padding: 0; }
+
+      .cv-section {
+        padding-top: 16pt;
+        margin-top: 16pt;
+        border-top: 1px solid #ccc;
+        page-break-inside: avoid;
+      }
+
+      .cv-section-label {
+        color: #111 !important;
+        font-size: 7pt;
+      }
+
+      .cv-entry-title { color: #111 !important; }
+
+      .cv-entry-date { color: #444 !important; }
+
+      .cv-entry-org { color: #333 !important; }
+
+      .cv-entry-desc,
+      .cv-entry-desc ul li,
+      .cv-summary { color: #222 !important; }
+
+      .cv-entry-desc ul li::before { color: #111 !important; }
+
+      .skill-tag {
+        background: #f0f0f0 !important;
+        border: 1px solid #ccc !important;
+        color: #111 !important;
+      }
+
+      .skill-tag.purple {
+        background: #f0f0f0 !important;
+        border: 1px solid #ccc !important;
+        color: #111 !important;
+      }
+
+      .skill-group h4 { color: #111 !important; }
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 640px) {
+      .cv-header { padding: 36px 28px 32px; }
+      .cv-body { padding: 0 28px 40px; }
+      .cv-name { font-size: 1.8rem; }
+      .print-bar { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Print / Action Bar -->
+  <div class="print-bar">
+    <p>Swornim Shrestha &mdash; <span>Curriculum Vitae</span> &nbsp;·&nbsp; Print or save as PDF using your browser</p>
+    <div class="print-actions">
+      <a href="portfolio.html" class="btn-back">← Back to Portfolio</a>
+      <button class="btn-print" onclick="window.print()">⬇ Save as PDF</button>
+    </div>
+  </div>
+
+  <div class="cv-wrapper">
+    <div class="cv-paper">
+
+      <!-- Header -->
+      <div class="cv-header">
+        <h1 class="cv-name">Swornim <span>Shrestha</span></h1>
+        <p class="cv-title">CS Student &amp; Digital Marketing Entrepreneur</p>
+        <div class="cv-contact-row">
+          <div class="cv-contact-item">
+            <span class="ico">✉</span>
+            <a href="mailto:Swornim.uchiha@gmail.com">Swornim.uchiha@gmail.com</a>
+          </div>
+          <div class="cv-contact-item">
+            <span class="ico">📞</span>
+            <a href="tel:+9779761799800">+977 976 179 9800</a>
+          </div>
+          <div class="cv-contact-item">
+            <span class="ico">🎓</span>
+            <span>Westminster College</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Body -->
+      <div class="cv-body">
+
+        <!-- Profile Summary -->
+        <div class="cv-section">
+          <p class="cv-section-label">// profile</p>
+          <p class="cv-summary">
+            Computer Science student at Westminster College with a strong entrepreneurial background,
+            currently running a digital marketing agency. Passionate about building technology that
+            makes an impact — from interactive web experiences to data-driven growth campaigns.
+            At the start of my development journey, combining technical curiosity with real-world
+            business experience to create well-rounded solutions.
+          </p>
+        </div>
+
+        <!-- Education -->
+        <div class="cv-section">
+          <p class="cv-section-label">// education</p>
+
+          <div class="cv-entry">
+            <div class="cv-entry-header">
+              <span class="cv-entry-title">BSc Computer Science</span>
+              <span class="cv-entry-date">2025 – Present</span>
+            </div>
+            <p class="cv-entry-org">Westminster College</p>
+            <div class="cv-entry-desc">
+              <ul>
+                <li>Studying core CS fundamentals: algorithms, data structures, software engineering, and web development</li>
+                <li>Module 4COSC011W — Web Design &amp; Development: built a team SDG 13 Climate Action website (HTML, CSS, JavaScript)</li>
+                <li>Responsible for splash screen, interactive Action Impact Simulator (AIS), and content page on clean energy</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Experience -->
+        <div class="cv-section">
+          <p class="cv-section-label">// experience</p>
+
+          <div class="cv-entry">
+            <div class="cv-entry-header">
+              <span class="cv-entry-title">Founder &amp; Owner</span>
+              <span class="cv-entry-date">2024 – Present</span>
+            </div>
+            <p class="cv-entry-org">Marketing Agency (Self-Founded)</p>
+            <div class="cv-entry-desc">
+              <ul>
+                <li>Founded and operate a digital marketing agency serving clients across multiple industries</li>
+                <li>Plan and execute paid advertising campaigns (social media &amp; search) driving measurable ROI for clients</li>
+                <li>Develop brand strategies, content plans, and audience targeting frameworks</li>
+                <li>Manage client relationships, project timelines, and agency operations end-to-end</li>
+                <li>Growing brands' digital presence through data-driven creative and strategy</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Projects -->
+        <div class="cv-section">
+          <p class="cv-section-label">// projects</p>
+
+          <div class="cv-entry">
+            <div class="cv-entry-header">
+              <span class="cv-entry-title">SDG 13 Climate Action Website</span>
+              <span class="cv-entry-date">2025/26</span>
+            </div>
+            <p class="cv-entry-org">Westminster College — 4COSC011W Group Coursework</p>
+            <div class="cv-entry-desc">
+              <ul>
+                <li>Built a multi-page team website focused on UN Sustainable Development Goal 13 (Climate Action)</li>
+                <li>Designed and coded the splash screen (CSS Flexbox, full-viewport layout, accessible anchor-based navigation)</li>
+                <li>Built the Action Impact Simulator (AIS) — an interactive JavaScript feature with score tracking, progress bar, and <code>aria-live</code> announcements for accessibility</li>
+                <li>Authored a content page on clean energy sourcing data from the IEA and IRENA</li>
+                <li>All pages validated against W3C standards and tested for WCAG AA colour contrast</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="cv-entry">
+            <div class="cv-entry-header">
+              <span class="cv-entry-title">Personal Portfolio Website</span>
+              <span class="cv-entry-date">2025 – Present</span>
+            </div>
+            <p class="cv-entry-org">Self-initiated</p>
+            <div class="cv-entry-desc">
+              <ul>
+                <li>Designed and built a dark-themed personal portfolio site from scratch (HTML, CSS, JavaScript)</li>
+                <li>Implemented animated particle canvas background, typed-text effect, and smooth scroll navigation</li>
+                <li>Fully responsive layout with mobile hamburger menu and skill progress bars</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="cv-entry">
+            <div class="cv-entry-header">
+              <span class="cv-entry-title">Agency Website</span>
+              <span class="cv-entry-date">Planned 2026</span>
+            </div>
+            <p class="cv-entry-org">Self-initiated</p>
+            <div class="cv-entry-desc">
+              <ul>
+                <li>Full marketing website for the agency — integrating brand identity, service pages, and lead generation</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skills -->
+        <div class="cv-section">
+          <p class="cv-section-label">// skills</p>
+          <div class="skills-row">
+            <div class="skill-group">
+              <h4>Web Development</h4>
+              <div class="skill-tags">
+                <span class="skill-tag">HTML5</span>
+                <span class="skill-tag">CSS3</span>
+                <span class="skill-tag">JavaScript</span>
+                <span class="skill-tag">Responsive Design</span>
+                <span class="skill-tag">Accessibility (WCAG)</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <h4>Digital Marketing</h4>
+              <div class="skill-tags">
+                <span class="skill-tag purple">Paid Advertising</span>
+                <span class="skill-tag purple">Brand Strategy</span>
+                <span class="skill-tag purple">Campaign Management</span>
+                <span class="skill-tag purple">Content Planning</span>
+                <span class="skill-tag purple">Audience Targeting</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <h4>Business &amp; Soft Skills</h4>
+              <div class="skill-tags">
+                <span class="skill-tag purple">Entrepreneurship</span>
+                <span class="skill-tag purple">Client Management</span>
+                <span class="skill-tag">Problem Solving</span>
+                <span class="skill-tag">Project Planning</span>
+                <span class="skill-tag">Team Collaboration</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /.cv-body -->
+    </div><!-- /.cv-paper -->
+  </div><!-- /.cv-wrapper -->
+
+</body>
+</html>

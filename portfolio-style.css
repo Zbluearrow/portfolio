@@ -111,6 +111,22 @@ body {
 .nav-links a.active { color: var(--accent); }
 .nav-links a:hover::after { width: 100%; }
 
+.nav-cv-link {
+  color: #a78bfa !important;
+  border: 1px solid rgba(124, 58, 237, 0.4);
+  padding: 4px 12px;
+  border-radius: 4px;
+  transition: background var(--transition), border-color var(--transition) !important;
+}
+
+.nav-cv-link:hover {
+  background: rgba(124, 58, 237, 0.12) !important;
+  border-color: #7c3aed !important;
+  color: #c4b5fd !important;
+}
+
+.nav-cv-link::after { display: none !important; }
+
 .hamburger {
   display: none;
   flex-direction: column;
@@ -239,6 +255,18 @@ body {
 .btn-outline:hover {
   background: rgba(0, 212, 255, 0.08);
   box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.btn-cv {
+  background: transparent;
+  color: #a78bfa;
+  border: 1px solid #7c3aed;
+}
+
+.btn-cv:hover {
+  background: rgba(124, 58, 237, 0.12);
+  box-shadow: 0 0 15px rgba(124, 58, 237, 0.3);
   transform: translateY(-2px);
 }
 
